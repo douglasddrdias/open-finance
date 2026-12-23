@@ -121,6 +121,16 @@ export function TransactionFilters({ filters, onFiltersChange }: TransactionFilt
               />
               {t('filterKeys.bankReviewPending')}
             </label>
+            <label className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={!!filters.pendingConfirmation}
+                onChange={event =>
+                  handleChange('pendingConfirmation', event.target.checked || undefined)
+                }
+              />
+              {t('filterKeys.pendingConfirmation')}
+            </label>
           </fieldset>
           {/* Payee filter - using PayeeSelector */}
           <div>

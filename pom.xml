@@ -283,6 +283,19 @@
             <version>1.3.34</version>
         </dependency>
 
+        <!-- Apache PDFBox for PDF statement parsing (e.g., BB Ourocard) -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.4</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
         <!-- OpenCSV for CSV generation -->
         <dependency>
             <groupId>com.opencsv</groupId>

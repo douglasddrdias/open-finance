@@ -207,14 +207,22 @@ public class TransactionRuleServiceImpl implements TransactionRuleService {
     @Transactional(readOnly = true)
     public Set<Integer> applyRules(List<ImportedTransaction> transactions, Long userId) {
         List<TransactionRule> enabledRules =
-                transactionRuleRepository
-                        .findByUserIdAndIsEnabledTrueOrderByPriorityAscCreatedAtAsc(userId);
+                new ArrayList<>(
+                        transactionRuleRepository
+                                .findByUserIdAndIsEnabledTrueOrderByPriorityAscCreatedAtAsc(
+                                        userId));
 
         Set<Integer> matchedIndices = new HashSet<>();
 
         if (enabledRules.isEmpty() || transactions == null || transactions.isEmpty()) {
             return matchedIndices;
         }
+
+        // Tie-break equal-priority rules by specificity: exact match (EQUALS) before CONTAINS.
+        enabledRules.sort(
+                java.util.Comparator.comparingInt(
+                                (TransactionRule r) -> r.getPriority() != null ? r.getPriority() : 0)
+                        .thenComparingInt(this::specificityRank));
 
         log.debug(
                 "Applying {} rules to {} transactions for userId={}",
@@ -393,25 +401,32 @@ public class TransactionRuleServiceImpl implements TransactionRuleService {
         return tx.getAmount().compareTo(BigDecimal.ZERO) >= 0 ? "CREDIT" : "DEBIT";
     }
 
-    /** Evaluates a string-based operator. Requirement: REQ-TR-2.2 */
+    /** Evaluates a string-based operator with accent-insensitive and whitespace normalization. */
     private boolean evaluateStringCondition(
             RuleConditionOperator operator, String actual, String expected) {
-        if (actual == null) {
-            actual = "";
-        }
-        String actualLower = actual.toLowerCase(Locale.ROOT);
-        String expectedLower = expected != null ? expected.toLowerCase(Locale.ROOT) : "";
+        String actualNorm = PendingCategoryConfirmationHelper.normalizeForRuleMatch(actual);
+        String expectedNorm = PendingCategoryConfirmationHelper.normalizeForRuleMatch(expected);
 
         return switch (operator) {
-            case CONTAINS -> actualLower.contains(expectedLower);
-            case NOT_CONTAINS -> !actualLower.contains(expectedLower);
-            case EQUALS -> actualLower.equals(expectedLower);
-            case NOT_EQUALS -> !actualLower.equals(expectedLower);
+            case CONTAINS -> actualNorm.contains(expectedNorm);
+            case NOT_CONTAINS -> !actualNorm.contains(expectedNorm);
+            case EQUALS -> actualNorm.equals(expectedNorm);
+            case NOT_EQUALS -> !actualNorm.equals(expectedNorm);
             default -> {
                 log.warn("Operator {} is not valid for string fields; condition skipped", operator);
                 yield false;
             }
         };
+    }
+
+    private int specificityRank(TransactionRule rule) {
+        if (rule.getConditions() == null || rule.getConditions().isEmpty()) {
+            return 2;
+        }
+        boolean hasExact =
+                rule.getConditions().stream()
+                        .anyMatch(c -> c.getOperator() == RuleConditionOperator.EQUALS);
+        return hasExact ? 0 : 1;
     }
 
     /** Evaluates a numeric operator against a BigDecimal actual value. Requirement: REQ-TR-2.2 */

@@ -44,6 +44,10 @@ public interface TransactionRepository
     List<Transaction> findByUserIdAndIdInAndBankReviewPendingTrueAndIsDeletedFalse(
             Long userId, List<Long> ids);
 
+    List<Transaction> findByUserIdAndIdInAndIsDeletedFalse(Long userId, List<Long> ids);
+
+    List<Transaction> findByUserIdAndPendingConfirmationTrueAndIsDeletedFalse(Long userId);
+
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query(
             """
@@ -470,6 +474,14 @@ public interface TransactionRepository
      * @return count of uncategorized transactions
      */
     Long countByUserIdAndCategoryIdIsNullAndIsDeletedFalse(Long userId);
+
+    /**
+     * Counts active transactions flagged as pending category confirmation.
+     *
+     * @param userId the user ID
+     * @return count of transactions awaiting category confirmation
+     */
+    Long countByUserIdAndPendingConfirmationTrueAndIsDeletedFalse(Long userId);
 
     /**
      * Counts active transactions without a payee for a user.

@@ -29,6 +29,7 @@ import { TransactionList } from '@/components/transactions/TransactionList';
 import { TransactionForm } from '@/components/transactions/TransactionForm';
 import { TransactionFilters } from '@/components/transactions/TransactionFilters';
 import { TransactionDetailModal } from '@/components/transactions/TransactionDetailModal';
+import { CategoryConfirmationDialog } from '@/components/transactions/CategoryConfirmationDialog';
 import { ConfirmBankSelection } from '@/components/bank/ConfirmBankSync';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -70,6 +71,7 @@ const DEEP_LINK_FILTER_KEYS = [
   'excludeTransfers',
   'bankSynced',
   'bankReviewPending',
+  'pendingConfirmation',
   'dateFrom',
   'dateTo',
 ];
@@ -139,6 +141,7 @@ export default function TransactionsPage() {
       excludeTransfers: searchParams.get('excludeTransfers') === 'true' || undefined,
       bankSynced: searchParams.get('bankSynced') === 'true' || undefined,
       bankReviewPending: searchParams.get('bankReviewPending') === 'true' || undefined,
+      pendingConfirmation: searchParams.get('pendingConfirmation') === 'true' || undefined,
       dateFrom: dateFromFilter,
       dateTo: dateToFilter,
     },
@@ -153,6 +156,7 @@ export default function TransactionsPage() {
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [editError, setEditError] = useState(false);
   const [deletingTransaction, setDeletingTransaction] = useState<Transaction | null>(null);
+  const [confirmingTransaction, setConfirmingTransaction] = useState<Transaction | null>(null);
   const [detailId, setDetailId] = useViewState<number | null>(
     'detail',
     recordId ?? highlightId,
@@ -439,6 +443,7 @@ export default function TransactionsPage() {
             transactions={transactions}
             onEdit={handleEdit}
             onDelete={handleDelete}
+            onConfirmCategory={tx => setConfirmingTransaction(tx)}
             highlightedId={highlightId}
             sortDirection={filters.sort?.endsWith(',asc') ? 'asc' : 'desc'}
             onViewDetail={tx => setDetailTransaction(tx)}
@@ -515,6 +520,12 @@ export default function TransactionsPage() {
           }}
         />
       )}
+
+      {/* Pending Category Confirmation Dialog */}
+      <CategoryConfirmationDialog
+        transaction={confirmingTransaction}
+        onClose={() => setConfirmingTransaction(null)}
+      />
     </BulkSelection>
   );
 }

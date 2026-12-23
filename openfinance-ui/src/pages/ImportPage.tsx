@@ -19,7 +19,9 @@ export default function ImportPage() {
   const importConfig = useImportConfig();
   const skroogeJsonEnabled = resolveSkroogeJsonEnabled(importConfig.data, importConfig.isError);
 
-  const formats = skroogeJsonEnabled ? ['qif', 'ofx', 'csv', 'json'] : ['qif', 'ofx', 'csv'];
+  const formats = skroogeJsonEnabled
+    ? ['qif', 'ofx', 'csv', 'json', 'pdf']
+    : ['qif', 'ofx', 'csv', 'pdf'];
   const steps = t(skroogeJsonEnabled ? 'howTo.steps' : 'howTo.stepsNoJson', {
     returnObjects: true,
   });

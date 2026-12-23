@@ -40,6 +40,9 @@ public class TransactionResponse {
     /** Automatically posted from bank sync and awaiting optional user review. */
     private boolean bankReviewPending;
 
+    /** Flagged on import when uncategorized / generic "Other" and awaiting user confirmation. */
+    private boolean pendingConfirmation;
+
     /** ID of the account this transaction belongs to. */
     private Long accountId;
 

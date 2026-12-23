@@ -47,6 +47,8 @@ function resolveActionUrl(type: NotificationType, fallbackUrl: string): string {
       return '/assets';
     case 'UNCATEGORIZED_TRANSACTIONS':
       return '/transactions?noCategory=1';
+    case 'PENDING_CATEGORY_CONFIRMATION':
+      return '/transactions?pendingConfirmation=true';
     case 'UNLINKED_PAYEE':
       return '/transactions?noPayee=1';
     case 'LOW_BALANCE':

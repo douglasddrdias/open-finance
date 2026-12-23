@@ -18,6 +18,10 @@
     "json": {
       "name": "JSON (export Skrooge)",
       "description": "Comptes, virements et transactions ventilées"
+    },
+    "pdf": {
+      "name": "PDF (Relevés de carte)",
+      "description": "Relevés PDF texte natif Banco do Brasil Ourocard"
     }
   },
   "howTo": {
@@ -59,8 +63,8 @@
   "wizard": {
     "upload": {
       "title": "Sélectionner des fichiers",
-      "description": "Sélectionnez des fichiers QIF, OFX/QFX, CSV ou JSON Skrooge à importer",
-      "descriptionNoJson": "Sélectionnez des fichiers QIF, OFX/QFX ou CSV à importer"
+      "description": "Sélectionnez des fichiers QIF, OFX/QFX, CSV, PDF ou JSON Skrooge à importer",
+      "descriptionNoJson": "Sélectionnez des fichiers QIF, OFX/QFX, CSV ou PDF à importer"
     },
     "account": {
       "title": "Sélectionner le compte",

@@ -81,6 +81,25 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class TransactionController {
     private final TransactionService transactionService;
+    private org.openfinance.service.PendingCategoryConfirmationService
+            pendingCategoryConfirmationService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setPendingCategoryConfirmationService(
+            org.openfinance.service.PendingCategoryConfirmationService
+                    pendingCategoryConfirmationService) {
+        this.pendingCategoryConfirmationService = pendingCategoryConfirmationService;
+    }
+
+    /** Confirm categories for pending imported transactions and optionally save a mapping rule. */
+    @PostMapping("/confirm-category")
+    public ResponseEntity<org.openfinance.dto.CategoryConfirmationResponse> confirmCategory(
+            @Valid @RequestBody org.openfinance.dto.CategoryConfirmationRequest request,
+            Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(
+                pendingCategoryConfirmationService.confirmCategories(user.getId(), request));
+    }
 
     /** Acknowledge one or more already posted rows without changing the ledger. */
     @PostMapping("/confirm-bank-sync")
@@ -693,6 +712,7 @@ public class TransactionController {
             @RequestParam(required = false) Long importSessionId,
             @RequestParam(required = false) Boolean bankSynced,
             @RequestParam(required = false) Boolean bankReviewPending,
+            @RequestParam(required = false) Boolean pendingConfirmation,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) Boolean includeSubcategories,
             @RequestParam(required = false) TransactionType type,
@@ -734,6 +754,7 @@ public class TransactionController {
                         .importSessionId(importSessionId)
                         .bankSynced(bankSynced)
                         .bankReviewPending(bankReviewPending)
+                        .pendingConfirmation(pendingConfirmation)
                         .recordId(recordId)
                         .keyword(keyword)
                         .keywordRegex(keywordRegex)

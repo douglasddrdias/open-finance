@@ -31,6 +31,7 @@ import {
   Globe,
   FileText,
   Wallet,
+  CheckCircle2,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { BankSyncBadge } from '@/components/transactions/BankSyncBadge';
@@ -52,6 +53,7 @@ interface TransactionListProps {
   transactions: Transaction[];
   onEdit: (transaction: Transaction) => void;
   onDelete: (transaction: Transaction) => void;
+  onConfirmCategory?: (transaction: Transaction) => void;
   highlightedId?: number | null;
   onViewDetail?: (transaction: Transaction) => void;
   /** Filter the list by the clicked category (in-page — updates filter state directly) */
@@ -240,6 +242,7 @@ function TransactionItem({
   transaction,
   onEdit,
   onDelete,
+  onConfirmCategory,
   isTransferSource,
   isTransferDest,
   showConnector,
@@ -253,6 +256,7 @@ function TransactionItem({
   transaction: Transaction;
   onEdit: (t: Transaction) => void;
   onDelete: (t: Transaction) => void;
+  onConfirmCategory?: (t: Transaction) => void;
   isTransferSource?: boolean;
   isTransferDest?: boolean;
   showConnector?: boolean;
@@ -314,6 +318,7 @@ function TransactionItem({
       className={cn(
         'selection-item grid grid-cols-[auto_minmax(0,1fr)] min-[480px]:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 p-4 bg-surface rounded-[10px] border border-border hover:bg-surface-elevated hover:border-border-strong transition-all duration-300 group relative',
         transaction.bankReviewPending && 'bg-primary/5 border-primary/30',
+        transaction.pendingConfirmation && 'bg-warning/5 border-warning/40',
         isHighlighted &&
           'ring-2 ring-primary ring-offset-2 ring-offset-background bg-primary/5 shadow-plate-lift scale-[1.02] z-30',
         onViewDetail && 'cursor-pointer'
@@ -384,6 +389,20 @@ function TransactionItem({
             <LinkedText text={transaction.description || transaction.payee || t('noDescription')} />
           </p>
           {transaction.bankReviewPending && <BankSyncBadge />}
+          {transaction.pendingConfirmation && (
+            <button
+              type="button"
+              onClick={event => {
+                event.stopPropagation();
+                onConfirmCategory?.(transaction);
+              }}
+              className="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md border border-warning/40 bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning transition-colors hover:bg-warning/25"
+              title={tl('pendingConfirmation.badgeHint')}
+            >
+              <CheckCircle2 className="h-3 w-3" />
+              <span>{tl('list.badges.pendingConfirmation')}</span>
+            </button>
+          )}
           {isFutureDate(transaction.date, today) && (
             <Badge
               variant="warning"
@@ -560,6 +579,15 @@ function TransactionItem({
         <RecordActionsMenu
           name={transaction.description || transaction.payee || t('noDescription')}
           actions={[
+            ...(transaction.pendingConfirmation && onConfirmCategory
+              ? [
+                  {
+                    label: tl('pendingConfirmation.actionLabel'),
+                    icon: CheckCircle2,
+                    onSelect: () => onConfirmCategory(transaction),
+                  },
+                ]
+              : []),
             {
               label: transaction.transferId
                 ? tl('list.aria.editTransfer')
@@ -584,6 +612,7 @@ export function TransactionList({
   transactions,
   onEdit,
   onDelete,
+  onConfirmCategory,
   highlightedId,
   onViewDetail,
   onFilterByCategory,
@@ -693,6 +722,7 @@ export function TransactionList({
                       transaction={transaction}
                       onEdit={onEdit}
                       onDelete={onDelete}
+                      onConfirmCategory={onConfirmCategory}
                       isHighlighted={highlightedId === transaction.id}
                       payeesMap={payeesMap}
                       accountsMap={accountsMap}

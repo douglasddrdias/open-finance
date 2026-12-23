@@ -73,6 +73,9 @@ public class NotificationService {
         // Check for stale exchange rates
         notifications.addAll(checkStaleExchangeRates());
 
+        // Check for transactions pending category confirmation (1+ items)
+        notifications.addAll(checkPendingCategoryConfirmations(userId));
+
         // Check for uncategorized transactions
         notifications.addAll(checkUncategorizedTransactions(userId));
 
@@ -114,6 +117,40 @@ public class NotificationService {
                         .actionLabel(
                                 messageSource.getMessage(
                                         "notification.stale.quotes.action",
+                                        null,
+                                        LocaleContextHolder.getLocale()))
+                        .severity(NotificationSeverity.WARNING)
+                        .build());
+    }
+
+    /** Checks for transactions awaiting category confirmation (threshold = 1). */
+    private List<NotificationResponse> checkPendingCategoryConfirmations(Long userId) {
+        Long count =
+                transactionRepository.countByUserIdAndPendingConfirmationTrueAndIsDeletedFalse(
+                        userId);
+
+        if (count == null || count <= 0) {
+            return List.of();
+        }
+
+        return List.of(
+                NotificationResponse.builder()
+                        .type(NotificationType.PENDING_CATEGORY_CONFIRMATION)
+                        .title(
+                                messageSource.getMessage(
+                                        "notification.pending.category.title",
+                                        null,
+                                        LocaleContextHolder.getLocale()))
+                        .message(
+                                messageSource.getMessage(
+                                        "notification.pending.category.message",
+                                        new Object[] {count},
+                                        LocaleContextHolder.getLocale()))
+                        .count(count.intValue())
+                        .actionUrl("/transactions?pendingConfirmation=true")
+                        .actionLabel(
+                                messageSource.getMessage(
+                                        "notification.pending.category.action",
                                         null,
                                         LocaleContextHolder.getLocale()))
                         .severity(NotificationSeverity.WARNING)

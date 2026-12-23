@@ -29,6 +29,7 @@ import org.openfinance.service.parser.ImportParseContext;
 import org.openfinance.service.parser.OfxParser;
 import org.openfinance.service.parser.QifParser;
 import org.openfinance.service.parser.SkroogeJsonParser;
+import org.openfinance.service.parser.pdf.PdfStatementParserService;
 
 /** Parses one source without persisting a separate session or changing import lifecycle state. */
 @RequiredArgsConstructor
@@ -39,6 +40,7 @@ final class ImportFileParser {
     private final OfxParser ofxParser;
     private final CsvParser csvParser;
     private final SkroogeJsonParser skroogeJsonParser;
+    private final PdfStatementParserService pdfStatementParserService;
     private final UserRepository userRepository;
     private final UserSettingsRepository userSettingsRepository;
     private final AccountRepository accountRepository;
@@ -97,6 +99,18 @@ final class ImportFileParser {
                         null,
                         result.getCurrency() != null ? result.getCurrency() : currency,
                         Map.of("skroogeMetadata", result.getSkroogeMetadata()));
+            }
+            case "PDF" -> {
+                if (pdfStatementParserService == null) {
+                    throw new IllegalArgumentException("PDF import parser is not configured");
+                }
+                ImportParseResult result =
+                        pdfStatementParserService.parseFile(input, name, context);
+                yield statement(
+                        result.getTransactions(),
+                        result.getLedgerBalance(),
+                        result.getLedgerBalances(),
+                        result.getCurrency() != null ? result.getCurrency() : currency);
             }
             default -> throw new IllegalArgumentException(
                     "Unsupported file format: " + session.getFileFormat());

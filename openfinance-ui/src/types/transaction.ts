@@ -114,6 +114,7 @@ export interface TransactionSplitResponse {
 export interface Transaction {
   bankSynced?: boolean;
   bankReviewPending?: boolean;
+  pendingConfirmation?: boolean;
   exactValues?: Record<string, string>;
   id: number;
   userId: number;
@@ -278,6 +279,7 @@ export interface InvestmentQuote {
 export interface TransactionFilters {
   bankSynced?: boolean;
   bankReviewPending?: boolean;
+  pendingConfirmation?: boolean;
   recordId?: number;
   includeSubcategories?: boolean;
   payeeExact?: boolean;
@@ -320,4 +322,24 @@ export interface TransactionSummary {
   expenseAmount: number | null;
   transferNetAmount: number | null;
   netAmount: number | null;
+}
+
+export type CategoryRuleMatchMode = 'EXACT' | 'CONTAINS';
+
+export interface CategoryConfirmationRequest {
+  transactionIds: number[];
+  categoryId?: number;
+  createRule?: {
+    mode: CategoryRuleMatchMode;
+    matchText: string;
+    ruleName?: string;
+    applyToOtherPending?: boolean;
+  };
+}
+
+export interface CategoryConfirmationResponse {
+  confirmedCount: number;
+  autoConfirmedByRuleCount: number;
+  createdRuleId?: number;
+  createdRuleName?: string;
 }

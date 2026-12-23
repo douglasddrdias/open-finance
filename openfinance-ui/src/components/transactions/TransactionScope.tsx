@@ -44,7 +44,14 @@ export function TransactionScope({
         />
       )}
       {(
-        ['noCategory', 'noPayee', 'excludeTransfers', 'bankSynced', 'bankReviewPending'] as const
+        [
+          'noCategory',
+          'noPayee',
+          'excludeTransfers',
+          'bankSynced',
+          'bankReviewPending',
+          'pendingConfirmation',
+        ] as const
       ).map(
         key =>
           filters[key] && (

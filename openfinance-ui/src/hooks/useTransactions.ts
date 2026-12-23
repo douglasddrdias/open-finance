@@ -78,6 +78,7 @@ function transactionSearchParams(filters?: TransactionFilters, paginated = true)
   if (filters?.importSessionId) params.append('importSessionId', String(filters.importSessionId));
   if (filters?.bankSynced) params.append('bankSynced', 'true');
   if (filters?.bankReviewPending) params.append('bankReviewPending', 'true');
+  if (filters?.pendingConfirmation) params.append('pendingConfirmation', 'true');
   if (filters?.accountId) params.append('accountId', filters.accountId.toString());
   if (filters?.type) params.append('type', filters.type);
   if (filters?.excludeTransfers) params.append('excludeTransfers', 'true');
@@ -135,7 +136,7 @@ export function useTransactions(filters?: TransactionFilters) {
   return useQuery<PaginatedResponse<Transaction>>({
     queryKey: ['transactions', filters],
     // Review must start from the latest ledger revision, including changes in another tab.
-    refetchOnMount: filters?.bankReviewPending ? 'always' : true,
+    refetchOnMount: filters?.bankReviewPending || filters?.pendingConfirmation ? 'always' : true,
     queryFn: async () => {
       const endpoint = `/transactions/search?${transactionSearchParams(filters)}`;
 
@@ -450,6 +451,33 @@ export function useUpdateCategory() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard', 'borrowing-capacity'] });
+    },
+  });
+}
+
+/**
+ * Confirm pending transaction categories and optionally create a mapping rule.
+ */
+export function useConfirmPendingCategory() {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    import('@/types/transaction').CategoryConfirmationResponse,
+    Error,
+    import('@/types/transaction').CategoryConfirmationRequest
+  >({
+    mutationFn: async request => {
+      const response = await apiClient.post<
+        import('@/types/transaction').CategoryConfirmationResponse
+      >('/transactions/confirm-category', request, {
+        headers: buildEncryptionHeaders(),
+      });
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['transaction-rules'] });
     },
   });
 }

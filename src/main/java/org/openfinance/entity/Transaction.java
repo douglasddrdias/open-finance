@@ -462,6 +462,14 @@ public class Transaction {
     @Column(name = "bank_review_pending", nullable = false, updatable = false)
     private boolean bankReviewPending;
 
+    /**
+     * Flagged on import when no rule matched and the transaction fell back to uncategorized or a
+     * generic "Other" category. Cleared once confirmed by the user.
+     */
+    @Builder.Default
+    @Column(name = "pending_confirmation", nullable = false)
+    private boolean pendingConfirmation = false;
+
     public boolean isBankSynced() {
         return org.openfinance.util.BankReference.isBank(externalReference);
     }

@@ -161,6 +161,13 @@ public class ImportService {
     private final UserSettingsRepository userSettingsRepository;
     private final OperationHistoryService operationHistoryService;
     private final ImportProgressTracker progressTracker;
+    private org.openfinance.service.parser.pdf.PdfStatementParserService pdfStatementParserService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setPdfStatementParserService(
+            org.openfinance.service.parser.pdf.PdfStatementParserService pdfStatementParserService) {
+        this.pdfStatementParserService = pdfStatementParserService;
+    }
 
     private List<ImportSourceFile> sourceFiles(ImportSession session) {
         return new ImportSessionMetadata(objectMapper).sourceFiles(session);
@@ -514,6 +521,7 @@ public class ImportService {
                         ofxParser,
                         csvParser,
                         skroogeJsonParser,
+                        pdfStatementParserService,
                         userRepository,
                         userSettingsRepository,
                         accountRepository,
@@ -1315,7 +1323,7 @@ public class ImportService {
                 fileName.substring(fileName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
 
         // Validate extension
-        if (!List.of("qif", "ofx", "qfx", "csv", "json").contains(extension)) {
+        if (!List.of("qif", "ofx", "qfx", "csv", "json", "pdf").contains(extension)) {
             throw new IllegalArgumentException("Unsupported file extension: " + extension);
         }
 
@@ -1434,7 +1442,8 @@ public class ImportService {
     private boolean isReferenceAuthoritative(String fileFormat) {
         return BankImportReview.FORMAT.equals(fileFormat)
                 || "OFX".equalsIgnoreCase(fileFormat)
-                || "QFX".equalsIgnoreCase(fileFormat);
+                || "QFX".equalsIgnoreCase(fileFormat)
+                || "PDF".equalsIgnoreCase(fileFormat);
     }
 
     /**
@@ -3295,7 +3304,11 @@ public class ImportService {
             log.debug("Mapped {} tag(s) from import: {}", importedTx.getTags().size(), tagsStr);
         }
 
-        return builder.build();
+        Transaction built = builder.build();
+        built.setPendingConfirmation(
+                PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                        built, importedTx, categoryRepository));
+        return built;
     }
 
     private String transferTags(ImportedTransaction row) {

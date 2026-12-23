@@ -35,7 +35,8 @@
     "excludeTransfers": "Transfers excluded",
     "bankSynced": "Synced from a bank",
     "includeSubcategories": "Include subcategories",
-    "bankReviewPending": "Bank transactions to confirm"
+    "bankReviewPending": "Bank transactions to confirm",
+    "pendingConfirmation": "Pending category confirmation"
   },
   "loadError": "Failed to load transactions. Please try again later.",
   "empty": {
@@ -204,6 +205,7 @@
     "badges": {
       "future": "Future",
       "bankSynced": "Bank sync",
+      "pendingConfirmation": "Pending confirmation",
       "split": "Split",
       "splitHint": "This transaction is split across multiple categories"
     },
@@ -412,5 +414,25 @@
     "empty": "No bank transactions to confirm",
     "complete": "No transactions awaiting confirmation match your current filters.",
     "showAll": "View all transactions"
+  },
+  "pendingConfirmation": {
+    "badgeHint": "Category needs confirmation — click to confirm or create a rule",
+    "actionLabel": "Confirm category",
+    "dialogTitle": "Confirm category",
+    "dialogSubtitle": "Choose the right category and optionally save a rule for future imports.",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select category or subcategory…",
+    "createRuleToggle": "Create a rule for future imports",
+    "matchExact": "Exact name",
+    "matchExactHint": "Matches this exact merchant name",
+    "matchContains": "Contains text",
+    "matchContainsHint": "Matches any merchant containing this text",
+    "matchTextLabel": "Text to match",
+    "matchTextPlaceholder": "e.g. Drogaria Araujo or Drogaria",
+    "applyToOtherPending": "Also apply to other matching pending transactions",
+    "confirmButton": "Confirm category",
+    "selectCategoryForRule": "Select a category to create a rule.",
+    "matchTextRequired": "Enter the text to match for the rule.",
+    "error": "Could not confirm the category. Please try again."
   }
 }

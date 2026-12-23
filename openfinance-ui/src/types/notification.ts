@@ -7,6 +7,7 @@ export type NotificationType =
   | 'STALE_QUOTES'
   | 'STALE_EXCHANGE_RATES'
   | 'UNCATEGORIZED_TRANSACTIONS'
+  | 'PENDING_CATEGORY_CONFIRMATION'
   | 'UNLINKED_PAYEE'
   | 'LOW_BALANCE'
   | 'BUDGET_ALERT';
@@ -36,6 +37,8 @@ export function getNotificationIcon(type: NotificationType): string {
       return '💱';
     case 'UNCATEGORIZED_TRANSACTIONS':
       return '🏷️';
+    case 'PENDING_CATEGORY_CONFIRMATION':
+      return '🔎';
     case 'UNLINKED_PAYEE':
       return '👤';
     case 'LOW_BALANCE':

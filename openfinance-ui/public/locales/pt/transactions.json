@@ -35,7 +35,8 @@
     "excludeTransfers": "Transferências excluídas",
     "bankSynced": "Sincronizada de um banco",
     "includeSubcategories": "Incluir subcategorias",
-    "bankReviewPending": "Transações bancárias para confirmar"
+    "bankReviewPending": "Transações bancárias para confirmar",
+    "pendingConfirmation": "Pendentes de confirmação"
   },
   "loadError": "Falha ao carregar as transações. Tente novamente mais tarde.",
   "empty": {
@@ -204,6 +205,7 @@
     "badges": {
       "future": "Futura",
       "bankSynced": "Sincronização bancária",
+      "pendingConfirmation": "Pendente de confirmação",
       "split": "Dividida",
       "splitHint": "Esta transação está dividida entre várias categorias"
     },
@@ -412,5 +414,25 @@
     "empty": "Nenhuma transação bancária para confirmar",
     "complete": "Nenhuma transação aguardando confirmação corresponde aos seus filtros atuais.",
     "showAll": "Ver todas as transações"
+  },
+  "pendingConfirmation": {
+    "badgeHint": "Categoria pendente de confirmação — clique para confirmar ou criar regra",
+    "actionLabel": "Confirmar categoria",
+    "dialogTitle": "Confirmar categoria",
+    "dialogSubtitle": "Escolha a categoria correta e, se desejar, salve uma regra para futuras importações.",
+    "categoryLabel": "Categoria",
+    "categoryPlaceholder": "Selecione uma categoria ou subcategoria…",
+    "createRuleToggle": "Criar regra para futuras importações",
+    "matchExact": "Nome exato",
+    "matchExactHint": "Aplica somente para este estabelecimento exato",
+    "matchContains": "Contém no nome",
+    "matchContainsHint": "Aplica para qualquer estabelecimento com este trecho",
+    "matchTextLabel": "Texto da regra",
+    "matchTextPlaceholder": "ex.: Drogaria Araujo ou Drogaria",
+    "applyToOtherPending": "Aplicar também às outras transações pendentes compatíveis",
+    "confirmButton": "Confirmar categoria",
+    "selectCategoryForRule": "Selecione uma categoria para criar a regra.",
+    "matchTextRequired": "Informe o texto de correspondência da regra.",
+    "error": "Não foi possível confirmar a categoria. Tente novamente."
   }
 }

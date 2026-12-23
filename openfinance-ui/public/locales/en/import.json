@@ -18,6 +18,10 @@
     "json": {
       "name": "JSON (Skrooge export)",
       "description": "Accounts, transfers and split transactions"
+    },
+    "pdf": {
+      "name": "PDF (Credit card statements)",
+      "description": "Banco do Brasil Ourocard native-text PDF statements"
     }
   },
   "howTo": {
@@ -59,8 +63,8 @@
   "wizard": {
     "upload": {
       "title": "Select Files",
-      "description": "Select QIF, OFX/QFX, CSV, or Skrooge JSON files to import",
-      "descriptionNoJson": "Select QIF, OFX/QFX, or CSV files to import"
+      "description": "Select QIF, OFX/QFX, CSV, PDF, or Skrooge JSON files to import",
+      "descriptionNoJson": "Select QIF, OFX/QFX, CSV, or PDF files to import"
     },
     "account": {
       "title": "Select Account",

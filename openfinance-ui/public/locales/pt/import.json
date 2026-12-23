@@ -18,6 +18,10 @@
     "json": {
       "name": "JSON (Exportação do Skrooge)",
       "description": "Contas, transferências e transações divididas"
+    },
+    "pdf": {
+      "name": "PDF (Faturas de cartão)",
+      "description": "Faturas em PDF com texto nativo do Banco do Brasil Ourocard"
     }
   },
   "howTo": {
@@ -59,8 +63,8 @@
   "wizard": {
     "upload": {
       "title": "Selecionar arquivos",
-      "description": "Selecione arquivos QIF, OFX/QFX, CSV ou JSON do Skrooge para importar",
-      "descriptionNoJson": "Selecione arquivos QIF, OFX/QFX ou CSV para importar"
+      "description": "Selecione arquivos QIF, OFX/QFX, CSV, PDF ou JSON do Skrooge para importar",
+      "descriptionNoJson": "Selecione arquivos QIF, OFX/QFX, CSV ou PDF para importar"
     },
     "account": {
       "title": "Selecionar conta",

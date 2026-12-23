@@ -35,7 +35,8 @@
     "excludeTransfers": "Virements exclus",
     "bankSynced": "Synchronisées avec la banque",
     "includeSubcategories": "Inclure les sous-catégories",
-    "bankReviewPending": "Opérations bancaires à confirmer"
+    "bankReviewPending": "Opérations bancaires à confirmer",
+    "pendingConfirmation": "Catégorie à confirmer"
   },
   "loadError": "Impossible de charger les transactions. Veuillez réessayer ultérieurement.",
   "empty": {
@@ -204,6 +205,7 @@
     "badges": {
       "future": "Futur",
       "bankSynced": "Synchro bancaire",
+      "pendingConfirmation": "À confirmer",
       "split": "Ventilé",
       "splitHint": "Cette opération est répartie entre plusieurs catégories."
     },
@@ -412,5 +414,25 @@
     "empty": "Aucune opération bancaire à confirmer",
     "complete": "Aucune opération à confirmer ne correspond aux filtres actuels.",
     "showAll": "Voir toutes les opérations"
+  },
+  "pendingConfirmation": {
+    "badgeHint": "Catégorie à confirmer — cliquez pour confirmer ou créer une règle",
+    "actionLabel": "Confirmer la catégorie",
+    "dialogTitle": "Confirmer la catégorie",
+    "dialogSubtitle": "Choisissez la bonne catégorie et créez éventuellement une règle pour les prochains imports.",
+    "categoryLabel": "Catégorie",
+    "categoryPlaceholder": "Sélectionner une catégorie ou sous-catégorie…",
+    "createRuleToggle": "Créer une règle pour les prochains imports",
+    "matchExact": "Nom exact",
+    "matchExactHint": "Correspond exactement à ce bénéficiaire",
+    "matchContains": "Contient le texte",
+    "matchContainsHint": "Correspond à tout bénéficiaire contenant ce texte",
+    "matchTextLabel": "Texte à rechercher",
+    "matchTextPlaceholder": "ex. Drogaria Araujo ou Drogaria",
+    "applyToOtherPending": "Appliquer aussi aux autres opérations en attente correspondantes",
+    "confirmButton": "Confirmer la catégorie",
+    "selectCategoryForRule": "Sélectionnez une catégorie pour créer une règle.",
+    "matchTextRequired": "Saisissez le texte à rechercher pour la règle.",
+    "error": "Impossible de confirmer la catégorie. Veuillez réessayer."
   }
 }

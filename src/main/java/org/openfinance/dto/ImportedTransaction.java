@@ -121,6 +121,9 @@ public class ImportedTransaction {
     /** Whether this transaction is a potential duplicate */
     @Builder.Default private boolean potentialDuplicate = false;
 
+    /** Whether this transaction needs user category confirmation after import. */
+    @Builder.Default private boolean pendingConfirmation = false;
+
     /** Import source file name */
     private String sourceFileName;
 
@@ -271,6 +274,7 @@ public class ImportedTransaction {
                     "CATEGORY_SUGGESTION:",
                     "CATEGORY_UNKNOWN:",
                     "DUPLICATE:",
+                    "STATEMENT_RECONCILIATION:",
                     "RULE_MATCH:" // Requirement: REQ-TR-4.6 — informational rule-match annotation
                     // (non-blocking)
                     // Note: "RULE_SKIP:" is intentionally NOT listed here — it IS blocking

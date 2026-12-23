@@ -75,6 +75,9 @@ public class TransactionSpecification {
             if (Boolean.TRUE.equals(criteria.getBankReviewPending())) {
                 predicates.add(criteriaBuilder.isTrue(root.get("bankReviewPending")));
             }
+            if (Boolean.TRUE.equals(criteria.getPendingConfirmation())) {
+                predicates.add(criteriaBuilder.isTrue(root.get("pendingConfirmation")));
+            }
             if (Boolean.TRUE.equals(criteria.getBankSynced())) {
                 // externalReference is encrypted. Use the import's durable, non-sensitive origin.
                 Subquery<Long> bankSessions = query.subquery(Long.class);

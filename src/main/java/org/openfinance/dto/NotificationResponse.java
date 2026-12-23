@@ -53,6 +53,7 @@ public class NotificationResponse {
         STALE_QUOTES,
         STALE_EXCHANGE_RATES,
         UNCATEGORIZED_TRANSACTIONS,
+        PENDING_CATEGORY_CONFIRMATION,
         UNLINKED_PAYEE,
         LOW_BALANCE,
         BUDGET_ALERT

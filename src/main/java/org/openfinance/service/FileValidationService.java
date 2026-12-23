@@ -51,7 +51,7 @@ public class FileValidationService {
      * @param importProperties Import feature toggles (e.g. Skrooge JSON support)
      */
     public FileValidationService(
-            @Value("${application.import.allowed-extensions:.qif,.ofx,.qfx,.csv,.json}")
+            @Value("${application.import.allowed-extensions:.qif,.ofx,.qfx,.csv,.json,.pdf}")
                     String allowedExtensions,
             @Value("${application.import.max-file-size:10MB}") String maxFileSizeString,
             ImportProperties importProperties) {
@@ -154,6 +154,10 @@ public class FileValidationService {
             return ValidationResult.error("File contains invalid JSON");
         }
 
+        if (".pdf".equalsIgnoreCase(extension) && !"pdf".equalsIgnoreCase(detectedFormat)) {
+            return ValidationResult.error("File is not a valid PDF document");
+        }
+
         // Basic security check for malicious content
         if (containsMaliciousContent(file, detectedFormat)) {
             return ValidationResult.error("File contains potentially malicious content");
@@ -185,6 +189,18 @@ public class FileValidationService {
      * @throws IOException if file cannot be read
      */
     public String detectFileFormat(MultipartFile file) throws IOException {
+        try (java.io.InputStream raw = file.getInputStream()) {
+            byte[] header = raw.readNBytes(5);
+            if (header.length >= 5
+                    && header[0] == '%'
+                    && header[1] == 'P'
+                    && header[2] == 'D'
+                    && header[3] == 'F'
+                    && header[4] == '-') {
+                return "pdf";
+            }
+        }
+
         try (BufferedReader reader =
                 new BufferedReader(
                         new InputStreamReader(
@@ -247,6 +263,21 @@ public class FileValidationService {
      * @return true if potentially malicious content is detected
      */
     private boolean containsMaliciousContent(MultipartFile file, String detectedFormat) {
+        if ("pdf".equalsIgnoreCase(detectedFormat)) {
+            try (java.io.InputStream raw = file.getInputStream()) {
+                byte[] header = raw.readNBytes(5);
+                return header.length < 5
+                        || header[0] != '%'
+                        || header[1] != 'P'
+                        || header[2] != 'D'
+                        || header[3] != 'F'
+                        || header[4] != '-';
+            } catch (IOException e) {
+                log.error("Error validating PDF file header", e);
+                return true;
+            }
+        }
+
         try (BufferedReader reader =
                 new BufferedReader(
                         new InputStreamReader(
