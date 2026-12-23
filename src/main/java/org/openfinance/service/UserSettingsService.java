@@ -354,10 +354,18 @@ public class UserSettingsService {
                                             ? currentLocale.getLanguage()
                                             : "en";
 
-                            // French -> DD/MM/YYYY, else MM/DD/YYYY
+                            // French / Portuguese -> DD/MM/YYYY, else MM/DD/YYYY
                             String defaultDateFormat =
-                                    "fr".equalsIgnoreCase(langCode) ? "DD/MM/YYYY" : "MM/DD/YYYY";
-                            String defaultCountry = "fr".equalsIgnoreCase(langCode) ? "FR" : "US";
+                                    "fr".equalsIgnoreCase(langCode)
+                                                    || "pt".equalsIgnoreCase(langCode)
+                                            ? "DD/MM/YYYY"
+                                            : "MM/DD/YYYY";
+                            String defaultCountry =
+                                    "fr".equalsIgnoreCase(langCode)
+                                            ? "FR"
+                                            : "pt".equalsIgnoreCase(langCode) ? "BR" : "US";
+                            String defaultNumberFormat =
+                                    "pt".equalsIgnoreCase(langCode) ? "1.234,56" : "1,234.56";
 
                             // Create settings with default values inferred from locale
                             UserSettings settings =
@@ -365,7 +373,7 @@ public class UserSettingsService {
                                             .user(user)
                                             .theme("dark")
                                             .dateFormat(defaultDateFormat)
-                                            .numberFormat("1,234.56")
+                                            .numberFormat(defaultNumberFormat)
                                             .language(langCode)
                                             .timezone("UTC")
                                             .lastDeviceTimezone(

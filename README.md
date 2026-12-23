@@ -181,3 +181,7 @@ npm run type-check && npm run lint
 [![Elastic License v2](https://img.shields.io/badge/License-Elastic_v2-blue.svg)](LICENSE)
 
 [Elastic License v2 (ELv2)](LICENSE). Free to self-host and modify. Offering OpenFinance as a managed or hosted service to third parties requires a commercial license.
+
+> **Notice of Modification:** This repository is a modified fork of [openfinance-app/open-finance](https://github.com/openfinance-app/open-finance), distributed under the [Elastic License 2.0 (ELv2)](LICENSE). Modifications include Portuguese (`pt`) localization and IDE/build adjustments.
+>
+> **Aviso de Modificação:** Este repositório é um fork modificado de [openfinance-app/open-finance](https://github.com/openfinance-app/open-finance), distribuído sob a [Elastic License 2.0 (ELv2)](LICENSE). As modificações incluem localização em português (`pt`) e ajustes de IDE/build.

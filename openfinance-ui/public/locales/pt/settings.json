@@ -1,0 +1,202 @@
+{
+  "title": "Configurações",
+  "description": "Gerencie as preferências da sua conta e as configurações do aplicativo",
+  "tabs": {
+    "general": "Geral",
+    "security": "Segurança e privacidade",
+    "display": "Exibição",
+    "backup": "Backup"
+  },
+  "general": {
+    "title": "Configurações gerais",
+    "description": "Gerencie as preferências da sua conta",
+    "currencies": {
+      "sectionTitle": "Moedas",
+      "baseCurrency": "Moeda principal",
+      "baseCurrencyDescription": "Sua moeda principal é usada para conversão multimoeda em todo o aplicativo. Todas as moedas estrangeiras serão convertidas para esta moeda em relatórios, painéis e visualizações de carteira.",
+      "baseCurrencyPlaceholder": "Selecione a moeda principal",
+      "current": "Atual:",
+      "new": "Nova:",
+      "secondaryCurrency": "Moeda secundária",
+      "secondaryCurrencyDescription": "Usada como moeda de comparação nas dicas de valores. Selecione \"Nenhuma\" para desativar.",
+      "secondaryAmountsNote": "Os valores mostrarão equivalentes em {{currency}} nas dicas. Selecione “Nenhuma” para desativar.",
+      "none": "Nenhuma",
+      "searchPlaceholder": "Pesquisar moeda",
+      "noMatch": "Nenhuma moeda corresponde à sua pesquisa",
+      "loadingCurrencies": "Carregando moedas...",
+      "loadError": "Falha ao carregar moedas",
+      "noChanges": "Nenhuma alteração para salvar",
+      "saving": "Salvando...",
+      "saveChanges": "Salvar alterações",
+      "updateError": "Falha ao atualizar a moeda principal. Tente novamente.",
+      "updateSuccess": "Moeda principal atualizada com sucesso para {{currency}}",
+      "secondaryUpdateSuccess": "Moeda secundária atualizada para {{currency}}",
+      "secondaryUpdateSuccessNone": "Moeda secundária removida",
+      "unsavedChangesWarning": "Você tem alterações de moeda não salvas. Sair sem salvar?"
+    },
+    "country": {
+      "sectionTitle": "País",
+      "label": "País",
+      "description": "A configuração do seu país é usada para aplicar padrões específicos do país nas ferramentas financeiras (por exemplo, taxas de cartório, taxas de financiamento imobiliário) e para determinar quais ferramentas estão disponíveis para você.",
+      "placeholder": "Selecione seu país",
+      "searchPlaceholder": "Pesquisar país…",
+      "noMatch": "Nenhum país corresponde à sua pesquisa",
+      "updateSuccess": "País atualizado com sucesso",
+      "toolNote": "Algumas ferramentas, como o Simulador de Aluguel de Imóveis, estão disponíveis apenas para países específicos (atualmente apenas França)."
+    }
+  },
+  "display": {
+    "title": "Configurações de exibição",
+    "description": "Personalize como as informações são exibidas",
+    "language": {
+      "label": "Idioma",
+      "english": "English",
+      "french": "Français",
+      "portuguese": "Português (Brasil)"
+    },
+    "theme": {
+      "label": "Tema",
+      "description": "Escolha o tema de cores preferido para o aplicativo",
+      "dark": "Escuro",
+      "darkLabel": "Tema escuro",
+      "darkDescription": "Fundo escuro com texto claro",
+      "light": "Claro",
+      "lightLabel": "Tema claro",
+      "lightDescription": "Fundo claro com texto escuro",
+      "updateSuccess": "Tema atualizado com sucesso"
+    },
+    "dateFormat": {
+      "label": "Formato de data",
+      "description": "Escolha como as datas são exibidas em todo o aplicativo",
+      "example": "Exemplo:",
+      "updateSuccess": "Formato de data atualizado com sucesso",
+      "updateError": "Falha ao atualizar o formato de data. Tente novamente."
+    },
+    "numberFormat": {
+      "label": "Formato de número",
+      "description": "Escolha como números e valores monetários são formatados em todo o aplicativo",
+      "usUkStyle": "Estilo EUA / Reino Unido",
+      "usUkDescription": "Vírgula como separador de milhar, ponto como separador decimal",
+      "europeanStyle": "Estilo europeu",
+      "europeanDescription": "Ponto como separador de milhar, vírgula como separador decimal",
+      "frenchSwissStyle": "Estilo francês / suíço",
+      "frenchSwissDescription": "Espaço como separador de milhar, vírgula como separador decimal",
+      "livePreview": "Pré-visualização ao vivo com a seleção atual",
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande",
+      "updateSuccess": "Formato de número atualizado com sucesso",
+      "updateError": "Não foi possível salvar o formato de número."
+    },
+    "decimalPlaces": {
+      "label": "Casas decimais",
+      "description": "Escolha quantas casas decimais são exibidas para valores monetários. Quando desativado, usa os padrões de cada moeda: iene japonês inteiro, duas casas decimais para euros e oito para criptomoedas. Os valores armazenados não são alterados.",
+      "enableLabel": "Usar um número personalizado de casas decimais",
+      "enableHint": "Escolha de 1 a 8 casas decimais. Isso altera apenas o arredondamento de exibição.",
+      "placesLabel": "Casas decimais",
+      "livePreview": "Pré-visualização ao vivo",
+      "updateSuccess": "Casas decimais atualizadas com sucesso",
+      "updateError": "Não foi possível salvar as casas decimais."
+    },
+    "currencyDisplay": {
+      "label": "Exibição de moeda",
+      "description": "Escolha como os valores monetários são mostrados em todo o aplicativo",
+      "base": "Moeda principal",
+      "baseDescription": "Mostra os valores na sua moeda principal. Passe o cursor para ver o valor na moeda original.",
+      "native": "Moeda original",
+      "nativeDescription": "Mostra os valores na moeda original. Passe o cursor para ver o valor na moeda principal.",
+      "both": "Ambas as moedas",
+      "bothDescription": "Mostra o valor na moeda principal e o valor na moeda original lado a lado.",
+      "updateSuccess": "Modo de exibição de moeda atualizado com sucesso",
+      "updateError": "Não foi possível salvar o modo de exibição de moeda."
+    },
+    "loadError": "Falha ao carregar as configurações. Atualize a página.",
+    "timezone": {
+      "label": "Fuso horário",
+      "description": "Use o fuso horário do seu dispositivo ou escolha um fuso horário para a conta para registros de data e hora, períodos de relatório e a data de hoje. As datas informadas nas transações permanecem inalteradas.",
+      "device": "Fuso horário do dispositivo",
+      "current": "Fuso horário atual: {{timezone}}",
+      "updateSuccess": "Preferência de fuso horário salva.",
+      "updateError": "Não foi possível salvar o fuso horário. Sua configuração anterior continua ativa. Tente novamente."
+    }
+  },
+  "profile": {
+    "title": "Configurações de perfil",
+    "description": "Gerencie as informações da sua conta. Altere suas senhas em <1>Segurança e privacidade</1>.",
+    "documentTitle": "Perfil",
+    "photoSection": "Foto do perfil",
+    "chooseProfilePhoto": "Escolher foto do perfil",
+    "accountInfoSection": "Informações da conta",
+    "updateSection": "Atualizar perfil",
+    "username": "Nome de usuário",
+    "memberSince": "Membro desde",
+    "emailAddress": "Endereço de e-mail",
+    "emailPlaceholder": "seu.email@exemplo.com",
+    "currentPassword": "Senha atual",
+    "currentPasswordPlaceholder": "Digite sua senha atual",
+    "currentPasswordHint": "Obrigatória para verificação de segurança ao atualizar o e-mail",
+    "updating": "Atualizando...",
+    "updateButton": "Atualizar perfil",
+    "updateSuccess": "Perfil atualizado com sucesso!",
+    "noChanges": "Nenhuma alteração para salvar",
+    "uploadHint": "Envie uma imagem JPEG, PNG, GIF ou WebP. Tamanho máximo: 2 MB.",
+    "removePhoto": "Remover foto",
+    "removing": "Removendo…",
+    "uploadSuccess": "Foto de perfil atualizada com sucesso!",
+    "uploadError": "Falha ao enviar a imagem. Tente novamente.",
+    "removeSuccess": "Foto de perfil removida.",
+    "removeError": "Falha ao remover a imagem. Tente novamente.",
+    "unsupportedFileType": "Tipo de arquivo não suportado. Envie uma imagem JPEG, PNG, GIF ou WebP.",
+    "imageTooLarge": "A imagem é muito grande ({{size}} MB). O tamanho máximo permitido é de 2 MB."
+  },
+  "security": {
+    "title": "Segurança e privacidade",
+    "description": "Gerencie suas senhas e escolha quando o assistente pode pesquisar na web.",
+    "webSearch": {
+      "label": "Perguntar antes de pesquisar na web",
+      "hint": "Revise os termos de pesquisa no chat. Você pode aprovar a pesquisa, ignorá-la ou aprovar todas as pesquisas para esta pergunta. Quando esta opção está ativada, os cartões de insights não pesquisam na web, mesmo quando você os atualiza.",
+      "saveError": "Não foi possível salvar sua preferência de pesquisa na web. Tente novamente."
+    },
+    "loginPassword": {
+      "title": "Alterar senha de acesso",
+      "description": "Atualize a senha usada para fazer login na sua conta",
+      "change": "Alterar",
+      "cancel": "Cancelar",
+      "currentPassword": "Senha atual",
+      "currentPasswordPlaceholder": "Digite sua senha atual",
+      "newPassword": "Nova senha",
+      "newPasswordPlaceholder": "Digite sua nova senha (mín. 8 caracteres)",
+      "confirmPassword": "Confirmar nova senha",
+      "confirmPasswordPlaceholder": "Confirme sua nova senha",
+      "submit": "Alterar senha",
+      "submitting": "Alterando senha...",
+      "success": "Senha alterada. Faça login novamente em cada dispositivo."
+    },
+    "masterPassword": {
+      "title": "Alterar senha mestra",
+      "description": "Atualize a senha usada para criptografar seus dados financeiros",
+      "change": "Alterar",
+      "cancel": "Cancelar",
+      "criticalWarningTitle": "Operação crítica",
+      "criticalWarningBody": "Alterar sua senha mestra protege todos os seus dados financeiros com a nova senha. Isso pode levar alguns minutos. Mantenha esta janela aberta até a conclusão.",
+      "currentMasterPassword": "Senha mestra atual",
+      "currentMasterPasswordPlaceholder": "Digite sua senha mestra atual",
+      "newMasterPassword": "Nova senha mestra",
+      "newMasterPasswordPlaceholder": "Digite sua nova senha mestra (mín. 8 caracteres)",
+      "confirmMasterPassword": "Confirmar nova senha mestra",
+      "confirmMasterPasswordPlaceholder": "Confirme sua nova senha mestra",
+      "rememberNote": "Guarde sua nova senha mestra em um local seguro. Se perdê-la, você não conseguirá recuperar seus dados.",
+      "submit": "Alterar senha mestra",
+      "submitting": "Atualizando senha mestra…",
+      "success": "Sua senha mestra foi alterada.",
+      "failedPassword": "Falha ao alterar a senha. Verifique sua senha atual e tente novamente.",
+      "failedMasterPassword": "Falha ao alterar a senha mestra. Verifique sua senha atual e tente novamente."
+    },
+    "twoFactor": {
+      "title": "Autenticação de dois fatores",
+      "description": "Adicione uma camada extra de segurança à sua conta",
+      "comingSoon": "Em breve",
+      "comingSoonNote": "Autenticação de dois fatores usando aplicativos autenticadores (Google Authenticator, Authy) ou códigos SMS."
+    }
+  }
+}

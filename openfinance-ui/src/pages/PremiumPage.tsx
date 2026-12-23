@@ -17,8 +17,9 @@ const benefits = ['hosting', 'backups', 'emails', 'ai'] as const;
 export default function PremiumPage(): ReactElement {
   const { t, i18n } = useTranslation('tools');
   useDocumentTitle(t('premium.title'));
-  const language = i18n.resolvedLanguage === 'fr' ? 'fr' : 'en';
-  const locale = language === 'fr' ? 'fr-FR' : 'en-IE';
+  const language =
+    i18n.resolvedLanguage === 'fr' ? 'fr' : i18n.resolvedLanguage === 'pt' ? 'pt' : 'en';
+  const locale = language === 'fr' ? 'fr-FR' : language === 'pt' ? 'pt-BR' : 'en-IE';
   const euros = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
   const price = (amount: number): string => euros.format(amount / 100);
   const discount = new Intl.NumberFormat(locale, { style: 'percent' }).format(

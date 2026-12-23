@@ -20,7 +20,7 @@ vi.mock('@/components/ui/CurrencySelector', () => ({
       value={value ?? ''}
       onChange={event => onValueChange(event.target.value)}
     >
-      {['', 'USD', 'EUR', 'CAD', 'GBP', 'TWD'].map(code => (
+      {['', 'USD', 'EUR', 'CAD', 'GBP', 'BRL', 'TWD'].map(code => (
         <option key={code} value={code}>
           {code || 'None'}
         </option>
@@ -38,7 +38,7 @@ vi.mock('@/components/common/CountrySelector', () => ({
       value={value}
       onChange={event => onValueChange(event.target.value)}
     >
-      {['', 'US', 'FR', 'GB', 'CA', 'DE', 'TW', 'ZZ'].map(code => (
+      {['', 'US', 'FR', 'GB', 'CA', 'DE', 'BR', 'TW', 'ZZ'].map(code => (
         <option key={code} value={code}>
           {code || 'Choose'}
         </option>
@@ -65,6 +65,8 @@ describe('Onboarding preferences and recovery', () => {
     ['fr-CA', 'CA', 'CAD', 'DD/MM/YYYY', '1 234,56'],
     ['de-DE', 'DE', 'EUR', 'DD/MM/YYYY', '1.234,56'],
     ['fr', 'FR', 'EUR', 'DD/MM/YYYY', '1 234,56'],
+    ['pt-BR', 'BR', 'BRL', 'DD/MM/YYYY', '1.234,56'],
+    ['pt', 'BR', 'BRL', 'DD/MM/YYYY', '1.234,56'],
     ['en', 'US', 'USD', 'MM/DD/YYYY', '1,234.56'],
     ['', 'US', 'USD', 'MM/DD/YYYY', '1,234.56'],
     ['en-ZZ', 'ZZ', DEFAULT_CURRENCY, 'DD/MM/YYYY', '1.234,56'],

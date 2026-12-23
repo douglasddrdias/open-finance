@@ -21,7 +21,8 @@
   "language": {
     "label": "Language",
     "english": "English",
-    "french": "Français"
+    "french": "Français",
+    "portuguese": "Português (Brasil)"
   },
   "dateFormat": {
     "label": "Date Format",

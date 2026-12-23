@@ -161,7 +161,11 @@ export function generatePDFContent(
   baseCurrency: string = DEFAULT_CURRENCY,
   timeZone?: string
 ): string {
-  const lang = i18n.language?.startsWith('fr') ? 'fr-FR' : 'en-US';
+  const lang = i18n.language?.startsWith('fr')
+    ? 'fr-FR'
+    : i18n.language?.startsWith('pt')
+      ? 'pt-BR'
+      : 'en-US';
   const date = new Date().toLocaleDateString(lang, { timeZone });
   const escapedTitle = title.replace(
     /[&<>"']/g,

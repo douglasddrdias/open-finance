@@ -1,0 +1,122 @@
+{
+  "title": "Regras de transação",
+  "description": "Categorize, aplique tags e enriqueça transações automaticamente durante a importação usando regras personalizadas.",
+  "addRule": "Adicionar regra",
+  "summary": {
+    "totalRules": "Total de regras",
+    "activeRules": "Regras ativas",
+    "inactiveRules": "Regras inativas"
+  },
+  "loadError": "Falha ao carregar as regras. Tente novamente.",
+  "list": {
+    "emptyTitle": "Nenhuma regra ainda",
+    "emptyDescription": "Crie sua primeira regra para categorizar e enriquecer automaticamente as transações importadas.",
+    "createFirst": "Criar sua primeira regra",
+    "name": "Nome",
+    "priority": "Prioridade",
+    "status": "Status",
+    "conditions": "Condições",
+    "actions": "Ações",
+    "controls": "Controles",
+    "active": "Ativa",
+    "inactive": "Inativa",
+    "disableRule": "Desativar regra",
+    "enableRule": "Ativar regra",
+    "editRule": "Editar regra",
+    "deleteRule": "Excluir regra",
+    "sortAsc": "Ordenar em ordem crescente",
+    "sortDesc": "Ordenar em ordem decrescente"
+  },
+  "dialogs": {
+    "delete": {
+      "title": "Excluir regra",
+      "description": "Tem certeza de que deseja excluir a regra \"{{name}}\"? Esta ação não pode ser desfeita.",
+      "confirmText": "Excluir"
+    }
+  },
+  "form": {
+    "createTitle": "Criar regra",
+    "editTitle": "Editar regra",
+    "name": "Nome da regra",
+    "namePlaceholder": "ex.: Categorizar supermercado",
+    "priority": "Prioridade",
+    "priorityHint": "Números menores são executados primeiro (0 = prioridade máxima).",
+    "enabled": "Ativada",
+    "active": "Ativa",
+    "inactive": "Inativa",
+    "conditionsLabel": "Condições",
+    "conditionsHint": "Todas as condições devem corresponder para a regra ser aplicada (lógica E).",
+    "actionsLabel": "Ações",
+    "actionsHint": "Ações aplicadas quando todas as condições corresponderem.",
+    "addCondition": "Adicionar condição",
+    "addAction": "Adicionar ação",
+    "removeAction": "Remover ação",
+    "removeCondition": "Remover condição",
+    "cancel": "Cancelar",
+    "create": "Criar regra",
+    "update": "Atualizar regra",
+    "errors": {
+      "nameRequired": "O nome da regra é obrigatório.",
+      "nameTooLong": "O nome da regra não pode exceder 100 caracteres.",
+      "nameDuplicate": "Já existe uma regra com este nome.",
+      "conditionRequired": "É necessária pelo menos uma condição.",
+      "conditionValueRequired": "Todas as condições devem ter um valor.",
+      "actionRequired": "É necessária pelo menos uma ação.",
+      "actionValueRequired": "Todas as ações devem ter um valor.",
+      "priorityNegative": "A prioridade deve ser 0 ou maior.",
+      "saveFailed": "Falha ao salvar a regra. Tente novamente.",
+      "splitAmountRequired": "Cada divisão deve ter um valor positivo."
+    },
+    "conditions": {
+      "fields": {
+        "DESCRIPTION": "Favorecido e observações",
+        "AMOUNT": "Valor",
+        "TRANSACTION_TYPE": "Tipo de transação",
+        "PAYEE": "Favorecido",
+        "MEMO": "Observações"
+      },
+      "operators": {
+        "CONTAINS": "Contém",
+        "NOT_CONTAINS": "Não contém",
+        "EQUALS": "Igual a",
+        "NOT_EQUALS": "Diferente de",
+        "GREATER_THAN": "Maior que",
+        "LESS_THAN": "Menor que",
+        "GREATER_OR_EQUAL": "Maior ou igual a",
+        "LESS_OR_EQUAL": "Menor ou igual a"
+      },
+      "typeValues": {
+        "CREDIT": "Crédito (Receita)",
+        "DEBIT": "Débito (Despesa)"
+      },
+      "empty": "Nenhuma condição adicionada ainda. Adicione pelo menos uma condição.",
+      "selectType": "Selecionar tipo...",
+      "enterValue": "Informar valor..."
+    },
+    "actions": {
+      "types": {
+        "SET_CATEGORY": "Definir categoria",
+        "SET_PAYEE": "Definir favorecido",
+        "ADD_TAG": "Adicionar tag",
+        "SET_DESCRIPTION": "Definir observações",
+        "SET_AMOUNT": "Definir valor",
+        "ADD_SPLIT": "Adicionar divisão",
+        "SKIP_TRANSACTION": "Ignorar transação"
+      },
+      "empty": "Nenhuma ação adicionada ainda. Adicione pelo menos uma ação.",
+      "skipTransactionHint": "A transação será ignorada durante a importação.",
+      "placeholders": {
+        "category": "Nome da categoria...",
+        "payee": "Nome do favorecido...",
+        "tag": "Nome da tag...",
+        "description": "Observações...",
+        "splitCategory": "Categoria da divisão...",
+        "splitAmount": "Valor da divisão...",
+        "splitDescription": "Descrição da divisão (opcional)..."
+      }
+    },
+    "conditionMatchAnd": "TODAS (E)",
+    "conditionMatchOr": "QUALQUER UMA (OU)",
+    "conditionsHintOr": "A transação corresponde se qualquer condição for atendida."
+  }
+}

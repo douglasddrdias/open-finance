@@ -236,7 +236,12 @@ export function useLazyChart() {
  */
 export function useMemoizedFormatter(currency: string = DEFAULT_CURRENCY) {
   const { format, formatCompact } = useFormatCurrency();
-  const locale = (i18n.language ?? 'en').startsWith('fr') ? 'fr-FR' : 'en-US';
+  const activeLang = i18n.language ?? 'en';
+  const locale = activeLang.startsWith('fr')
+    ? 'fr-FR'
+    : activeLang.startsWith('pt')
+      ? 'pt-BR'
+      : 'en-US';
   return useMemo(() => {
     const percentFormatter = new Intl.NumberFormat(locale, {
       style: 'percent',

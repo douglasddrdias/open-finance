@@ -51,7 +51,8 @@
     "language": {
       "label": "Language",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "portuguese": "Português (Brasil)"
     },
     "theme": {
       "label": "Theme",

@@ -1,0 +1,155 @@
+{
+  "title": "Transações recorrentes",
+  "description": "Gerencie transações automatizadas que se repetem de forma programada",
+  "addRecurring": "Adicionar transação recorrente",
+  "filters": {
+    "label": "Filtros",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Pesquisar por descrição...",
+    "account": "Conta",
+    "allAccounts": "Todas as contas",
+    "type": "Tipo",
+    "allTypes": "Todos os tipos",
+    "income": "Receita",
+    "expense": "Despesa",
+    "transfer": "Transferência",
+    "frequency": "Frequência",
+    "allFrequencies": "Todas as frequências",
+    "daily": "Diária",
+    "weekly": "Semanal",
+    "biweekly": "A cada 2 semanas",
+    "monthly": "Mensal",
+    "quarterly": "Trimestral",
+    "yearly": "Anual",
+    "status": "Status",
+    "allStatus": "Todos os status",
+    "activeOnly": "Apenas ativas",
+    "pausedOnly": "Apenas pausadas",
+    "clearFilters": "Limpar filtros"
+  },
+  "badges": {
+    "active_one": "{{count}} ativa",
+    "active_other": "{{count}} ativas",
+    "activeFiltered": "{{filtered}} / {{total}} ativas",
+    "paused_one": "{{count}} pausada",
+    "paused_other": "{{count}} pausadas",
+    "pausedFiltered": "{{filtered}} / {{total}} pausadas",
+    "ended_one": "{{count}} encerrada",
+    "ended_other": "{{count}} encerradas",
+    "endedFiltered": "{{filtered}} / {{total}} encerradas",
+    "due_one": "{{count}} pendente",
+    "due_other": "{{count}} pendentes",
+    "dueFiltered": "{{filtered}} / {{total}} pendentes"
+  },
+  "empty": {
+    "noRecurring": "Nenhuma transação recorrente",
+    "description": "Configure transações automatizadas que se repetem de forma programada",
+    "addFirstCta": "Adicionar sua primeira transação recorrente",
+    "noResults": "Nenhum resultado corresponde aos seus filtros",
+    "noResultsDescription": "Tente ajustar ou limpar seus filtros"
+  },
+  "dialogs": {
+    "editTitle": "Editar transação recorrente",
+    "createTitle": "Adicionar transação recorrente",
+    "delete": {
+      "title": "Excluir transação recorrente",
+      "description": "Tem certeza de que deseja excluir \"{{description}}\"? Isso não afetará as transações já criadas a partir desta transação recorrente.",
+      "confirmText": "Excluir"
+    }
+  },
+  "saveError": "Falha ao salvar a transação recorrente. Verifique os dados informados e tente novamente.",
+  "loadError": "Não foi possível carregar as transações recorrentes. Tente novamente.",
+  "form": {
+    "type": "Tipo",
+    "amount": "Valor",
+    "approx": "Aprox.",
+    "inBaseCurrency": "na sua moeda principal",
+    "currency": "Moeda",
+    "account": "Conta",
+    "fromAccount": "Conta de origem",
+    "toAccount": "Conta de destino",
+    "selectAccount": "Selecionar conta...",
+    "payee": "Favorecido",
+    "payeePlaceholder": "Selecione ou informe um favorecido...",
+    "description": "Descrição",
+    "descriptionPlaceholder": "ex.: Pagamento mensal de aluguel",
+    "category": "Categoria",
+    "selectCategory": "Selecionar categoria...",
+    "frequency": "Frequência",
+    "nextOccurrence": "Próxima ocorrência",
+    "endDate": "Data de término (opcional)",
+    "endDatePlaceholder": "Deixe em branco para indefinido",
+    "notes": "Observações",
+    "notesPlaceholder": "Informações adicionais...",
+    "cancel": "Cancelar",
+    "saving": "Salvando...",
+    "update": "Atualizar",
+    "create": "Criar",
+    "validation": {
+      "accountRequired": "A conta é obrigatória",
+      "amountPositive": "O valor deve ser positivo",
+      "amountInvalid": "Informe um valor válido (ex.: 1234,56)",
+      "currencyLength": "Selecione uma moeda compatível",
+      "descriptionRequired": "A descrição é obrigatória",
+      "descriptionTooLong": "A descrição é muito longa",
+      "notesTooLong": "As observações são muito longas",
+      "nextOccurrenceRequired": "A data da próxima ocorrência é obrigatória",
+      "toAccountRequired": "A conta de destino é obrigatória para transferências",
+      "endDateAfterNext": "A data de término deve ser igual ou posterior à data da próxima ocorrência",
+      "endDatePast": "A data de término não pode estar no passado."
+    }
+  },
+  "status": {
+    "active": "Ativa",
+    "paused": "Pausada",
+    "dueNow": "Vence agora",
+    "dueSoon": "Vence em breve",
+    "ended": "Encerrada"
+  },
+  "types": {
+    "INCOME": "Receita",
+    "EXPENSE": "Despesa",
+    "TRANSFER": "Transferência"
+  },
+  "detail": {
+    "edit": "Editar",
+    "amountLabel": "Valor por ocorrência",
+    "tabs": {
+      "overview": "Visão geral",
+      "attachments": "Anexos"
+    },
+    "sections": {
+      "schedule": "Agendamento",
+      "details": "Detalhes",
+      "notes": "Observações"
+    },
+    "fields": {
+      "frequency": "Frequência",
+      "nextOccurrence": "Próxima ocorrência",
+      "endedOn": "Encerrada em",
+      "endDate": "Data de término",
+      "created": "Criada em",
+      "type": "Tipo",
+      "account": "Conta",
+      "toAccount": "Conta de destino",
+      "payee": "Favorecido",
+      "category": "Categoria",
+      "currency": "Moeda"
+    }
+  },
+  "card": {
+    "next": "Próxima: {{date}}",
+    "endedOn": "Encerrada em {{date}}",
+    "endsOn": "Termina em {{date}}",
+    "aria": {
+      "pause": "Pausar transação recorrente",
+      "resume": "Retomar transação recorrente",
+      "edit": "Editar transação recorrente",
+      "delete": "Excluir transação recorrente"
+    }
+  },
+  "processDue": "Processar pendentes agora",
+  "processing": "Processando…",
+  "processResult": "Processadas: {{count}}. Com falha: {{failed}}.",
+  "processError": "Falha no processamento. Tente novamente."
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Instituições",
+  "description": "Gerencie suas instituições financeiras. As instituições padrão da UE não podem ser modificadas.",
+  "addInstitution": "Adicionar instituição",
+  "searchPlaceholder": "Pesquisar instituições...",
+  "searchInstitution": "Pesquisar instituição",
+  "loadError": "Falha ao carregar as instituições. Tente novamente.",
+  "custom": {
+    "title": "Instituições personalizadas",
+    "empty": "Nenhuma instituição personalizada ainda",
+    "addFirst": "Adicione sua primeira instituição",
+    "noResults": "Nenhuma instituição personalizada corresponde à sua pesquisa"
+  },
+  "system": {
+    "title": "Instituições padrão ({{count}})",
+    "description": "Você pode usar estas instituições padrão, mas não pode editá-las.",
+    "andMore": "E mais {{count}}...",
+    "showFewer": "Mostrar menos"
+  },
+  "form": {
+    "editTitle": "Editar instituição",
+    "addTitle": "Adicionar instituição",
+    "name": "Nome da instituição *",
+    "namePlaceholder": "ex.: Meu Banco",
+    "nameRequired": "O nome da instituição é obrigatório",
+    "bic": "Código BIC",
+    "bicPlaceholder": "ex.: BNPAFRPP",
+    "bicHelp": "Código identificador bancário de 8 ou 11 caracteres (ISO 9362)",
+    "bicLengthError": "O código BIC deve ter exatamente 8 ou 11 caracteres (ISO 9362)",
+    "country": "País",
+    "logo": "Logotipo (opcional)",
+    "logoPreview": "Prévia do logotipo",
+    "changeLogo": "Alterar logotipo",
+    "uploadLogo": "Enviar logotipo",
+    "removeLogo": "Remover",
+    "logoHelp": "PNG, JPEG, WebP ou SVG. Máx. 500 KB. Recomendado: 128x128px.",
+    "logoInvalidType": "Tipo de arquivo inválido. Use PNG, JPEG, WebP ou SVG.",
+    "logoTooLarge": "Arquivo muito grande. O tamanho máximo é 500 KB.",
+    "logoReadError": "Falha ao ler o arquivo. Tente novamente.",
+    "cancel": "Cancelar",
+    "update": "Atualizar",
+    "create": "Criar",
+    "editInstitution": "Editar instituição {{name}}",
+    "deleteInstitution": "Excluir instituição {{name}}"
+  },
+  "deleteDialog": {
+    "title": "Excluir instituição",
+    "description": "Tem certeza de que deseja excluir \"{{name}}\"? Esta ação não pode ser desfeita.",
+    "cancel": "Cancelar",
+    "confirm": "Excluir",
+    "error": "Não é possível excluir esta instituição"
+  }
+}

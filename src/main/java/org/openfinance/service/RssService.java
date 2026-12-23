@@ -60,7 +60,9 @@ public class RssService {
         List<String> targetUrls =
                 "fr".equalsIgnoreCase(locale.getLanguage())
                         ? feedProperties.getFeeds().getFr()
-                        : feedProperties.getFeeds().getEn();
+                        : "pt".equalsIgnoreCase(locale.getLanguage())
+                                ? feedProperties.getFeeds().getPt()
+                                : feedProperties.getFeeds().getEn();
 
         for (String url : targetUrls) {
             try {

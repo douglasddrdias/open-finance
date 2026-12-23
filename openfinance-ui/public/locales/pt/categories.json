@@ -1,0 +1,162 @@
+{
+  "names": {
+    "foodAndDining": "Alimentação e restaurantes",
+    "housing": "Moradia",
+    "transportation": "Transporte",
+    "entertainment": "Lazer e entretenimento",
+    "healthcare": "Saúde",
+    "shopping": "Compras",
+    "education": "Educação",
+    "personalCare": "Cuidados pessoais",
+    "travel": "Viagens",
+    "utilities": "Contas residenciais",
+    "income": "Receita",
+    "salary": "Salário",
+    "business": "Negócios",
+    "investment": "Investimento",
+    "other": "Outros",
+    "groceries": "Supermercado",
+    "restaurants": "Restaurantes",
+    "rent": "Aluguel",
+    "insurance": "Seguros",
+    "subscriptions": "Assinaturas",
+    "savings": "Poupança",
+    "taxes": "Impostos",
+    "gifts": "Presentes",
+    "cashAndSavings": "Dinheiro e poupança"
+  },
+  "title": "Categorias",
+  "description": "Organize receitas e despesas na mesma árvore de categorias",
+  "addCategory": "Adicionar categoria",
+  "summary": {
+    "label": "Resumo de categorias",
+    "totalCategories": "Total de categorias",
+    "rootCategories": "Categorias principais",
+    "subcategories": "Subcategorias",
+    "totalTransactions": "Transações"
+  },
+  "search": {
+    "placeholder": "Pesquisar categorias..."
+  },
+  "list": {
+    "label": "Lista de categorias",
+    "group": "Grupo de categorias",
+    "allGroups": "Todos os grupos",
+    "expandAll": "Expandir tudo",
+    "collapseAll": "Recolher tudo",
+    "hideEmpty": "Ocultar categorias vazias",
+    "hideEmptyHint": "Ocultar categorias sem transações próprias ou em suas subcategorias.",
+    "showEmpty": "Mostrar categorias vazias",
+    "directActivity": "Nesta categoria",
+    "amountHint": "Os totais da categoria principal incluem as subcategorias. “Nesta categoria” exibe apenas as transações diretas da categoria principal."
+  },
+  "select": {
+    "noCategory": "Sem categoria",
+    "createNew": "Criar nova categoria"
+  },
+  "sort": {
+    "label": "Ordenar por",
+    "byName": "Ordenar por nome",
+    "byTransactions": "Ordenar por transações",
+    "byAmount": "Ordenar por valor"
+  },
+  "rail": {
+    "label": "Gavetas",
+    "all": "Todas as gavetas"
+  },
+  "table": {
+    "name": "Nome",
+    "transactionCount": "Quantidade de transações",
+    "totalAmount": "Valor líquido",
+    "txns": "Trans.",
+    "amount": "Total líquido"
+  },
+  "badges": {
+    "system": "Padrão",
+    "expand": "Expandir",
+    "collapse": "Recolher",
+    "subcategory": "Subcategoria"
+  },
+  "aria": {
+    "categoryActions": "Ações para {{name}}",
+    "editCategory": "Editar categoria",
+    "deleteCategory": "Excluir categoria",
+    "viewDirectTransactions": "Ver transações diretas de {{name}}",
+    "viewSubtreeTransactions": "Ver transações incluindo subcategorias de {{name}}",
+    "deleteNamed": "Excluir categoria {{name}}"
+  },
+  "unknownCategory": "Categoria desconhecida",
+  "loadError": {
+    "title": "Falha ao carregar categorias",
+    "description": "Ocorreu um erro ao carregar suas categorias. Tente novamente.",
+    "pageError": "Falha ao carregar as categorias. Tente novamente mais tarde."
+  },
+  "empty": {
+    "noMatch": "Nenhuma categoria encontrada",
+    "noCategories": "Nenhuma categoria ainda",
+    "noActivity": "Nenhuma categoria com transações",
+    "hiddenEmpty": "Categorias vazias estão ocultas. Exiba-as para incluir categorias sem transações.",
+    "adjustSearch": "Tente outro termo de pesquisa.",
+    "addFirst": "Crie sua primeira categoria para organizar suas transações."
+  },
+  "form": {
+    "editTitle": "Editar categoria",
+    "addTitle": "Adicionar categoria",
+    "name": "Nome",
+    "parentCategory": "Categoria principal (opcional)",
+    "selectParentCategory": "Selecione a categoria principal...",
+    "color": "Cor",
+    "icon": "Ícone",
+    "cancel": "Cancelar",
+    "update": "Atualizar",
+    "create": "Criar",
+    "saving": "Salvando...",
+    "saveError": "Falha ao salvar a categoria. Verifique os dados informados e tente novamente.",
+    "chooseIcon": "Escolher ícone {{icon}}",
+    "colors": {
+      "red": "Vermelho",
+      "orange": "Laranja",
+      "amber": "Âmbar",
+      "lime": "Lima",
+      "green": "Verde",
+      "teal": "Verde-azulado",
+      "cyan": "Ciano",
+      "blue": "Azul",
+      "indigo": "Índigo",
+      "violet": "Violeta",
+      "purple": "Roxo",
+      "pink": "Rosa",
+      "rose": "Rosé",
+      "gray": "Cinza",
+      "emerald": "Esmeralda"
+    }
+  },
+  "dialogs": {
+    "delete": {
+      "title": "Excluir categoria",
+      "description": "Excluir \"{{name}}\"?",
+      "confirmText": "Excluir",
+      "checking": "Verificando registros vinculados…",
+      "checkFailed": "Não foi possível verificar os registros vinculados. Tente novamente antes de excluir.",
+      "retry": "Tentar novamente",
+      "failed": "Não foi possível excluir esta categoria.",
+      "budgets_one": "O orçamento vinculado e seus alertas também serão excluídos.",
+      "budgets_other": "Todos os {{count}} orçamentos vinculados e seus alertas também serão excluídos.",
+      "blocked": "Esta categoria ainda está em uso. Reatribua ou remova esses vínculos antes de excluí-la.",
+      "system": "Não é possível excluir uma categoria padrão.",
+      "children": "Subcategorias",
+      "transactions_one": "{{count}} transação",
+      "transactions_other": "{{count}} transações",
+      "splits_one": "{{count}} divisão de transação",
+      "splits_other": "{{count}} divisões de transação",
+      "recurring_one": "{{count}} modelo recorrente (incluindo modelos pausados)",
+      "recurring_other": "{{count}} modelos recorrentes (incluindo modelos pausados)",
+      "payees_one": "{{count}} favorecido usa esta como categoria padrão",
+      "payees_other": "{{count}} favorecidos usam esta como categoria padrão"
+    }
+  },
+  "transactionCount_one": "{{count}} transação",
+  "transactionCount_other": "{{count}} transações",
+  "directAmount": "Valor direto",
+  "includingSubcategories": "Incluindo subcategorias"
+}

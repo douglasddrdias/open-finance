@@ -8,7 +8,11 @@ export function preferredNumberFormat(): NumberFormat {
   } catch {
     /* storage unavailable */
   }
-  return i18n.language?.startsWith('fr') ? '1 234,56' : '1,234.56';
+  return i18n.language?.startsWith('fr')
+    ? '1 234,56'
+    : i18n.language?.startsWith('pt')
+      ? '1.234,56'
+      : '1,234.56';
 }
 
 export function numberLocale(): string {

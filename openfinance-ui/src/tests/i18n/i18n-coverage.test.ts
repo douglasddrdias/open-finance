@@ -52,21 +52,20 @@ function getNamespaces(locale: string): string[] {
 }
 
 describe('i18n Translation Coverage', () => {
-  const supportedLocales = ['en', 'fr'];
+  const supportedLocales = ['en', 'fr', 'pt'];
+  const translatedLocales = ['fr', 'pt'];
 
-  it('should have both English and French locale directories', () => {
-    const enDir = join(LOCALES_DIR, 'en');
-    const frDir = join(LOCALES_DIR, 'fr');
-
-    expect(() => readdirSync(enDir)).not.toThrow();
-    expect(() => readdirSync(frDir)).not.toThrow();
+  it('should have English, French, and Portuguese locale directories', () => {
+    supportedLocales.forEach(locale => {
+      expect(() => readdirSync(join(LOCALES_DIR, locale))).not.toThrow();
+    });
   });
 
-  it('should have the same namespaces in English and French', () => {
+  it('should have the same namespaces across all supported locales', () => {
     const enNamespaces = getNamespaces('en').sort();
-    const frNamespaces = getNamespaces('fr').sort();
-
-    expect(enNamespaces).toEqual(frNamespaces);
+    translatedLocales.forEach(locale => {
+      expect(getNamespaces(locale).sort()).toEqual(enNamespaces);
+    });
   });
 
   describe('Key Parity Across Locales', () => {
@@ -75,25 +74,25 @@ describe('i18n Translation Coverage', () => {
     namespaces.forEach(namespace => {
       it(`should have matching keys in ${namespace}.json for all locales`, () => {
         const enTranslations = loadTranslations('en', namespace);
-        const frTranslations = loadTranslations('fr', namespace);
-
         const enKeys = extractKeys(enTranslations).sort();
-        const frKeys = extractKeys(frTranslations).sort();
 
-        // Check for missing keys in French
-        const missingInFrench = enKeys.filter(key => !frKeys.includes(key));
-        if (missingInFrench.length > 0) {
-          console.error(`Missing French translations in ${namespace}:`, missingInFrench);
-        }
+        translatedLocales.forEach(locale => {
+          const localizedTranslations = loadTranslations(locale, namespace);
+          const localizedKeys = extractKeys(localizedTranslations).sort();
 
-        // Check for extra keys in French (typos or orphaned keys)
-        const extraInFrench = frKeys.filter(key => !enKeys.includes(key));
-        if (extraInFrench.length > 0) {
-          console.warn(`Extra French keys in ${namespace} (not in English):`, extraInFrench);
-        }
+          const missing = enKeys.filter(key => !localizedKeys.includes(key));
+          if (missing.length > 0) {
+            console.error(`Missing ${locale} translations in ${namespace}:`, missing);
+          }
 
-        expect(missingInFrench).toEqual([]);
-        expect(extraInFrench).toEqual([]);
+          const extra = localizedKeys.filter(key => !enKeys.includes(key));
+          if (extra.length > 0) {
+            console.warn(`Extra ${locale} keys in ${namespace} (not in English):`, extra);
+          }
+
+          expect(missing, `Missing ${locale} keys in ${namespace}.json`).toEqual([]);
+          expect(extra, `Extra ${locale} keys in ${namespace}.json`).toEqual([]);
+        });
       });
     });
   });
@@ -138,21 +137,21 @@ describe('i18n Translation Coverage', () => {
     namespaces.forEach(namespace => {
       it(`should have matching plural keys in ${namespace}.json`, () => {
         const enTranslations = loadTranslations('en', namespace);
-        const frTranslations = loadTranslations('fr', namespace);
-
         const enKeys = extractKeys(enTranslations);
-        const frKeys = extractKeys(frTranslations);
-
-        // Find all plural keys in English (ending with _one, _other, _zero)
         const enPluralKeys = enKeys.filter(
           key => key.endsWith('_one') || key.endsWith('_other') || key.endsWith('_zero')
         );
 
-        // Verify French has the same plural keys
-        enPluralKeys.forEach(pluralKey => {
-          expect(frKeys, `Missing plural key "${pluralKey}" in French ${namespace}.json`).toContain(
-            pluralKey
-          );
+        translatedLocales.forEach(locale => {
+          const localizedTranslations = loadTranslations(locale, namespace);
+          const localizedKeys = extractKeys(localizedTranslations);
+
+          enPluralKeys.forEach(pluralKey => {
+            expect(
+              localizedKeys,
+              `Missing plural key "${pluralKey}" in ${locale}/${namespace}.json`
+            ).toContain(pluralKey);
+          });
         });
       });
     });
@@ -164,34 +163,34 @@ describe('i18n Translation Coverage', () => {
     namespaces.forEach(namespace => {
       it(`should preserve interpolation patterns in ${namespace}.json`, () => {
         const enTranslations = loadTranslations('en', namespace);
-        const frTranslations = loadTranslations('fr', namespace);
-
         const enKeys = extractKeys(enTranslations);
 
-        enKeys.forEach(key => {
-          const keyParts = key.split('.');
-          let enValue: unknown = enTranslations;
-          let frValue: unknown = frTranslations;
+        translatedLocales.forEach(locale => {
+          const localizedTranslations = loadTranslations(locale, namespace);
 
-          for (const part of keyParts) {
-            enValue = (enValue as Record<string, unknown>)[part];
-            frValue = (frValue as Record<string, unknown>)?.[part];
-          }
+          enKeys.forEach(key => {
+            const keyParts = key.split('.');
+            let enValue: unknown = enTranslations;
+            let localizedValue: unknown = localizedTranslations;
 
-          if (typeof enValue === 'string' && typeof frValue === 'string') {
-            // Extract interpolation patterns like {{variable}}, {count}, etc.
-            const enPatterns = enValue.match(/\{\{?\w+\}?\}/g) || [];
-            const frPatterns = frValue.match(/\{\{?\w+\}?\}/g) || [];
+            for (const part of keyParts) {
+              enValue = (enValue as Record<string, unknown>)[part];
+              localizedValue = (localizedValue as Record<string, unknown>)?.[part];
+            }
 
-            // Verify French has the same interpolation variables
-            const enVariables = enPatterns.map(p => p.replace(/[{}]/g, '')).sort();
-            const frVariables = frPatterns.map(p => p.replace(/[{}]/g, '')).sort();
+            if (typeof enValue === 'string' && typeof localizedValue === 'string') {
+              const enPatterns = enValue.match(/\{\{?\w+\}?\}/g) || [];
+              const localizedPatterns = localizedValue.match(/\{\{?\w+\}?\}/g) || [];
 
-            expect(
-              frVariables,
-              `Interpolation mismatch for key "${key}" in ${namespace}.json\nEN: ${enValue}\nFR: ${frValue}`
-            ).toEqual(enVariables);
-          }
+              const enVariables = enPatterns.map(p => p.replace(/[{}]/g, '')).sort();
+              const localizedVariables = localizedPatterns.map(p => p.replace(/[{}]/g, '')).sort();
+
+              expect(
+                localizedVariables,
+                `Interpolation mismatch for key "${key}" in ${locale}/${namespace}.json\nEN: ${enValue}\n${locale.toUpperCase()}: ${localizedValue}`
+              ).toEqual(enVariables);
+            }
+          });
         });
       });
     });

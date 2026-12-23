@@ -1,0 +1,58 @@
+{
+  "title": "Bem-vindo ao Open Finance!",
+  "subtitle": "Vamos configurar suas preferências. Você pode alterá-las a qualquer momento em Configurações.",
+  "step": "Etapa {{current}} de {{total}}",
+  "country": {
+    "label": "País",
+    "placeholder": "Selecione seu país",
+    "searchPlaceholder": "Pesquisar país…",
+    "noMatch": "Nenhum país corresponde à sua pesquisa"
+  },
+  "baseCurrency": {
+    "label": "Moeda principal",
+    "hint": "Todos os valores serão exibidos nesta moeda.",
+    "placeholder": "Selecione a moeda principal"
+  },
+  "secondaryCurrency": {
+    "label": "Moeda secundária",
+    "hint": "Exibida como dica ao lado de valores convertidos. Opcional.",
+    "placeholder": "Nenhuma (opcional)"
+  },
+  "language": {
+    "label": "Idioma",
+    "english": "English",
+    "french": "Français",
+    "portuguese": "Português (Brasil)"
+  },
+  "dateFormat": {
+    "label": "Formato de data",
+    "hint": "Escolha como as datas serão exibidas no aplicativo."
+  },
+  "numberFormat": {
+    "label": "Formato de número",
+    "hint": "Escolha como os números e valores serão formatados.",
+    "usUkStyle": "Estilo EUA / Reino Unido",
+    "usUkDescription": "Vírgula como separador de milhar, ponto como decimal (1,234.56)",
+    "europeanStyle": "Estilo europeu",
+    "europeanDescription": "Ponto como separador de milhar, vírgula como decimal (1.234,56)",
+    "frenchSwissStyle": "Estilo francês / suíço",
+    "frenchSwissDescription": "Espaço como separador de milhar, vírgula como decimal (1 234,56)"
+  },
+  "amountDisplayMode": {
+    "label": "Exibição de valores",
+    "hint": "Escolha como os valores monetários serão exibidos no aplicativo.",
+    "base": "Moeda principal",
+    "base_description": "Exibir valores na sua moeda principal. Passe o cursor para ver o valor original.",
+    "native": "Moeda original",
+    "native_description": "Exibir valores na sua moeda original. Passe o cursor para ver o valor na moeda principal.",
+    "both": "Ambas as moedas",
+    "both_description": "Exibir os valores na moeda principal e na moeda original lado a lado."
+  },
+  "submit": "Começar",
+  "submitting": "Salvando suas preferências…",
+  "error": "Algo deu errado. Tente novamente.",
+  "sections": {
+    "profile": "Sua região e moeda",
+    "formats": "Formatos de exibição"
+  }
+}

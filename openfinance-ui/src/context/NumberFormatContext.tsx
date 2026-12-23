@@ -41,6 +41,7 @@ const DEFAULT_FORMAT: NumberFormat = '1,234.56';
 /** Map from i18next language codes to locale-appropriate default number formats. */
 const LOCALE_DEFAULT_FORMAT: Record<string, NumberFormat> = {
   fr: '1 234,56',
+  pt: '1.234,56',
   en: '1,234.56',
 };
 

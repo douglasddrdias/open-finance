@@ -94,6 +94,27 @@ class RssServiceTest {
         assertThat(items.getFirst().getPubDate()).isNull();
     }
 
+    @Test
+    void portugueseReadersUseConfiguredPortugueseSources() {
+        RestTemplate client = mock(RestTemplate.class);
+        org.openfinance.config.RssFeedProperties properties =
+                new org.openfinance.config.RssFeedProperties();
+        properties.getFeeds().setPt(List.of("https://example.invalid/pt"));
+        String xml =
+                "<rss version=\"2.0\"><channel><title>Economia BR</title><item><title>Manchete</title></item></channel></rss>";
+        when(client.exchange(
+                        eq("https://example.invalid/pt"),
+                        eq(HttpMethod.GET),
+                        any(HttpEntity.class),
+                        eq(byte[].class)))
+                .thenReturn(ResponseEntity.ok(xml.getBytes(StandardCharsets.UTF_8)));
+        List<RssFeedItem> items =
+                new RssService(client, properties).getFinanceFeeds(Locale.forLanguageTag("pt-BR"));
+        assertThat(items).hasSize(1);
+        assertThat(items.getFirst().getTitle()).isEqualTo("Manchete");
+        assertThat(items.getFirst().getSource()).isEqualTo("Economia BR");
+    }
+
     @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(ints = {99, 100, 101})
     void limitsTheMergedFeedAfterSortingNewestFirst(int count) {

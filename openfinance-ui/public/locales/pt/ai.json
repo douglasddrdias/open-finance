@@ -1,0 +1,117 @@
+{
+  "searchReview": {
+    "closed": "Esta revisão de pesquisa foi encerrada. Pergunte novamente se ainda precisar da informação.",
+    "terms": "Termos de pesquisa",
+    "acceptOnce": "Aceitar uma vez",
+    "acceptQuestion": "Aceitar para esta pergunta",
+    "skip": "Ignorar"
+  },
+  "title": "Consultor Financeiro de IA",
+  "subtitle": "Pergunte sobre suas finanças",
+  "newConversation": "Nova Conversa",
+  "minimize": "Minimizar chat",
+  "closeChat": "Fechar chat",
+  "openChat": "Abrir Assistente de IA",
+  "unavailable": {
+    "title": "O assistente está indisponível",
+    "description": "Verifique sua conexão e tente novamente.",
+    "retry": "Tentar Reconectar"
+  },
+  "welcome": {
+    "title": "Boas-vindas ao Seu Consultor Financeiro de IA",
+    "description": "Posso ajudar você a analisar seus gastos, criar orçamentos, otimizar investimentos e oferecer orientações financeiras personalizadas com base nos seus dados reais."
+  },
+  "prompt": {
+    "spending": "Analisar meus gastos",
+    "budget": "Dicas de orçamento",
+    "summary": "Resumo financeiro",
+    "savings": "Dicas de economia"
+  },
+  "suggestedQuestions": "Perguntas Sugeridas",
+  "inputPlaceholder": "Pergunte sobre suas finanças...",
+  "sendError": "Falha ao enviar mensagem. Tente novamente.",
+  "processingError": "Não consegui responder a essa pergunta. Tente novamente.",
+  "networkError": "O serviço de IA está temporariamente inacessível. Verifique sua conexão e tente novamente.",
+  "serverError": "O assistente está temporariamente indisponível. Tente novamente em instantes.",
+  "prompts": {
+    "analyzeSpending": {
+      "label": "Analisar Meus Gastos",
+      "question": "Você pode analisar meus padrões de gastos e me dizer para onde vai a maior parte do meu dinheiro?"
+    },
+    "budgetRecommendations": {
+      "label": "Recomendações de Orçamento",
+      "question": "Com base nas minhas receitas e despesas, quais recomendações de orçamento você tem para mim?"
+    },
+    "investmentPerformance": {
+      "label": "Desempenho dos Investimentos",
+      "question": "Como está o desempenho da minha carteira de investimentos? Quais são meus melhores e piores ativos?"
+    },
+    "debtStrategy": {
+      "label": "Estratégia de Dívidas",
+      "question": "Qual estratégia devo seguir para quitar minhas dívidas da forma mais eficiente?"
+    },
+    "savingsGoals": {
+      "label": "Metas de Economia",
+      "question": "Quanto devo poupar por mês para atingir minhas metas financeiras?"
+    },
+    "cashFlowAnalysis": {
+      "label": "Análise de Fluxo de Caixa",
+      "question": "Como está o meu fluxo de caixa? Estou gastando mais do que ganho?"
+    },
+    "financialSummary": {
+      "label": "Resumo Financeiro",
+      "question": "Você pode me dar um resumo geral da minha situação financeira atual?"
+    },
+    "moneySavingTips": {
+      "label": "Dicas para Economizar",
+      "question": "Quais são algumas dicas práticas para reduzir minhas despesas e economizar mais dinheiro?"
+    }
+  },
+  "input": {
+    "send": "Enviar mensagem (Enter)",
+    "tooLong": "Mensagem muito longa",
+    "help": "Pressione Enter para enviar, Shift+Enter para nova linha"
+  },
+  "history": {
+    "label": "Histórico de conversas",
+    "untitled": "Conversa sem título",
+    "delete": "Excluir conversa",
+    "error": "Não foi possível carregar ou atualizar o histórico de conversas. Tente novamente.",
+    "offline": "A IA está indisponível. Você ainda pode ler suas conversas salvas.",
+    "loading": "Carregando conversa…",
+    "hiddenTitle": "Conversa {{id}}"
+  },
+  "contentHidden": "O conteúdo do chat fica oculto enquanto os valores estiverem ocultos.",
+  "activity": {
+    "title": "Atividade da resposta",
+    "thinking": "Analisando sua pergunta",
+    "review": "Verificando os dados",
+    "writing": "Preparando a resposta",
+    "retry": "Tentando novamente",
+    "summary": "Resumo do raciocínio",
+    "tool": "Consulta financeira",
+    "tools": {
+      "overview": "Visão geral financeira",
+      "accounts": "Contas",
+      "spending": "Receitas e despesas",
+      "budgets": "Orçamentos",
+      "holdings": "Ativos e dívidas",
+      "transactions": "Transações",
+      "insights": "Insights salvos",
+      "recurring_bills": "Agendamentos recorrentes",
+      "financial_history": "Histórico financeiro",
+      "web_search": "Pesquisa na web",
+      "property_portfolio": "Imóveis e carteira"
+    },
+    "status": {
+      "running": "Lendo",
+      "done": "Lido",
+      "unavailable": "Indisponível",
+      "reused": "Já lido",
+      "interrupted": "Interrompido"
+    }
+  },
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "copyTitle": "Copiar para a área de transferência"
+}

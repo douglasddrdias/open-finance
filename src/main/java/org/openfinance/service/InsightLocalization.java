@@ -11,6 +11,7 @@ import java.text.ParsePosition;
 import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
+import org.openfinance.config.LocalizationConfig;
 import org.openfinance.dto.InsightResponse;
 import org.openfinance.entity.InsightType;
 import org.springframework.context.MessageSource;
@@ -20,14 +21,14 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class InsightLocalization {
+    private static final List<Locale> SUPPORTED_LOCALES =
+            List.of(Locale.ENGLISH, Locale.FRENCH, LocalizationConfig.PORTUGUESE);
+
     private final MessageSource messages;
     private final ObjectMapper mapper;
 
     public InsightResponse localize(InsightResponse insight, Locale locale) {
-        Locale target =
-                Locale.FRENCH.getLanguage().equals(locale.getLanguage())
-                        ? Locale.FRENCH
-                        : Locale.ENGLISH;
+        Locale target = resolveTarget(locale);
         if (insight.getMessageData() != null) {
             try {
                 JsonNode pair =
@@ -46,13 +47,42 @@ public class InsightLocalization {
                 // An older or unknown message format can still display its saved text.
             }
         }
-        Locale source = target.equals(Locale.FRENCH) ? Locale.ENGLISH : Locale.FRENCH;
         List<String> topics = topics(insight.getType());
         if (topics.isEmpty()) return insight;
+        List<Locale> sources =
+                SUPPORTED_LOCALES.stream().filter(candidate -> !candidate.equals(target)).toList();
         return insight.toBuilder()
-                .title(translate(insight.getTitle(), topics, ".title", source, target))
-                .description(translateDescription(insight.getDescription(), topics, source, target))
+                .title(translateAny(insight.getTitle(), topics, ".title", sources, target))
+                .description(
+                        translateDescriptionAny(insight.getDescription(), topics, sources, target))
                 .build();
+    }
+
+    private static Locale resolveTarget(Locale locale) {
+        if (locale == null) return Locale.ENGLISH;
+        if (Locale.FRENCH.getLanguage().equals(locale.getLanguage())) return Locale.FRENCH;
+        if (LocalizationConfig.PORTUGUESE.getLanguage().equals(locale.getLanguage())) {
+            return LocalizationConfig.PORTUGUESE;
+        }
+        return Locale.ENGLISH;
+    }
+
+    private String translateAny(
+            String text, List<String> topics, String suffix, List<Locale> sources, Locale target) {
+        for (Locale source : sources) {
+            String translated = translate(text, topics, suffix, source, target);
+            if (!java.util.Objects.equals(translated, text)) return translated;
+        }
+        return text;
+    }
+
+    private String translateDescriptionAny(
+            String text, List<String> topics, List<Locale> sources, Locale target) {
+        for (Locale source : sources) {
+            String translated = translateDescription(text, topics, source, target);
+            if (!java.util.Objects.equals(translated, text)) return translated;
+        }
+        return text;
     }
 
     private static List<String> topics(InsightType type) {

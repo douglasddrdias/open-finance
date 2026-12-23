@@ -38,17 +38,19 @@ function detectDefaults(): {
   // Locale tags may contain a script before the region (for example zh-Hant-TW).
   let countryCode = locale.region ?? '';
   if (!countryCode) {
-    countryCode = langCode === 'fr' ? 'FR' : 'US';
+    countryCode = langCode === 'fr' ? 'FR' : langCode === 'pt' ? 'BR' : 'US';
   }
 
   const baseCurrency = COUNTRY_CURRENCY_MAP[countryCode] ?? DEFAULT_CURRENCY;
 
-  // Language — only en/fr are supported
-  const language: string = langCode === 'fr' ? 'fr' : 'en';
+  // Language — en, fr, and pt are supported
+  const language: string = langCode === 'fr' ? 'fr' : langCode === 'pt' ? 'pt' : 'en';
 
   // Date format
   const dateFormat: OnboardingRequest['dateFormat'] =
-    langCode === 'fr' || (countryCode && !['US', 'CA'].includes(countryCode) && langCode !== 'en')
+    langCode === 'fr' ||
+    langCode === 'pt' ||
+    (countryCode && !['US', 'CA'].includes(countryCode) && langCode !== 'en')
       ? 'DD/MM/YYYY'
       : countryCode === 'US'
         ? 'MM/DD/YYYY'
@@ -58,9 +60,11 @@ function detectDefaults(): {
   const numberFormat: OnboardingRequest['numberFormat'] =
     langCode === 'fr'
       ? '1 234,56'
-      : countryCode === 'US' || countryCode === 'CA' || countryCode === 'GB'
-        ? '1,234.56'
-        : '1.234,56';
+      : langCode === 'pt'
+        ? '1.234,56'
+        : countryCode === 'US' || countryCode === 'CA' || countryCode === 'GB'
+          ? '1,234.56'
+          : '1.234,56';
 
   return { country: countryCode, baseCurrency, language, dateFormat, numberFormat };
 }
@@ -303,14 +307,18 @@ export default function OnboardingPage() {
 
               <Section title={t('language.label')}>
                 <div className="flex flex-wrap gap-1 rounded-lg border border-border p-0.5">
-                  {(['en', 'fr'] as const).map(lang => (
+                  {(['en', 'fr', 'pt'] as const).map(lang => (
                     <FilterChoice
                       className="flex-1"
                       key={lang}
                       selected={language === lang}
                       onClick={() => void i18n.changeLanguage(lang)}
                     >
-                      {lang === 'en' ? t('language.english') : t('language.french')}
+                      {lang === 'en'
+                        ? t('language.english')
+                        : lang === 'fr'
+                          ? t('language.french')
+                          : t('language.portuguese')}
                     </FilterChoice>
                   ))}
                 </div>

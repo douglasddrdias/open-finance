@@ -191,6 +191,29 @@ describe('Language Switching', () => {
         expect(screen.getByTestId('current-locale')).toHaveTextContent('en');
       });
     });
+
+    it('should switch to Portuguese (Brazil) and update translated strings', async () => {
+      render(
+        <>
+          <TestLocaleChanger targetLocale="pt" />
+          <TestTranslatedComponent />
+        </>,
+        { wrapper: I18nTestWrapper }
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('translated-text')).toHaveTextContent('Dashboard');
+      });
+
+      fireEvent.click(screen.getByTestId('change-locale-button'));
+
+      await waitFor(() => {
+        expect(screen.getByTestId('current-locale')).toHaveTextContent('pt');
+        expect(screen.getByTestId('translated-text')).toHaveTextContent('Painel');
+        expect(screen.getByTestId('assets-text')).toHaveTextContent('Ativos');
+        expect(document.documentElement.lang).toBe('pt');
+      });
+    });
   });
 
   describe('Locale Persistence', () => {

@@ -8,7 +8,7 @@ import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
 import { formatDistanceToNow, type Locale } from 'date-fns';
 import { useDateFormatter } from '@/hooks/useDateFormatter';
-import { fr, enUS } from 'date-fns/locale';
+import { fr, enUS, ptBR } from 'date-fns/locale';
 import { useTranslation } from 'react-i18next';
 import DOMPurify from 'dompurify';
 
@@ -34,7 +34,11 @@ function publicationDate(
 function FeedItem({ item, onClick, onDiscard }: FeedItemProps) {
   const { date } = useDateFormatter();
   const { t, i18n } = useTranslation('dashboard');
-  const dateLocale = i18n.language === 'fr' ? fr : enUS;
+  const dateLocale = i18n.language?.startsWith('fr')
+    ? fr
+    : i18n.language?.startsWith('pt')
+      ? ptBR
+      : enUS;
 
   // Sometimes RSS feeds contain HTML entities in titles
   const cleanTitle = DOMPurify.sanitize(item.title, { ALLOWED_TAGS: [] });
@@ -91,7 +95,11 @@ function FeedItem({ item, onClick, onDiscard }: FeedItemProps) {
 export default function RssFeedCard() {
   const { date } = useDateFormatter();
   const { t, i18n } = useTranslation('dashboard');
-  const dateLocale = i18n.language === 'fr' ? fr : enUS;
+  const dateLocale = i18n.language?.startsWith('fr')
+    ? fr
+    : i18n.language?.startsWith('pt')
+      ? ptBR
+      : enUS;
   const { data: feeds, isLoading, error, refetch, isFetching } = useFinanceNews(i18n.language);
   const [selectedItem, setSelectedItem] = useState<RssFeedItem | null>(null);
   const [discardedLinks, setDiscardedLinks] = useState<string[]>([]);

@@ -9,7 +9,7 @@ import {
   eachDayOfInterval,
   getDay,
 } from 'date-fns';
-import { enUS, fr } from 'date-fns/locale';
+import { enUS, fr, ptBR } from 'date-fns/locale';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/Tooltip';
 import { ConvertedAmount } from '@/components/ui/ConvertedAmount';
 import { decimalValue, ExactDecimal } from '@/utils/exact-decimal';
@@ -32,7 +32,7 @@ export default function DailyCashFlowGrid({
   const today = useToday();
   const { t, i18n } = useTranslation('dashboard');
   const navigate = useNavigate();
-  const locale = i18n.language.startsWith('fr') ? fr : enUS;
+  const locale = i18n.language.startsWith('fr') ? fr : i18n.language.startsWith('pt') ? ptBR : enUS;
 
   const calendarDays = useMemo(() => {
     const start = startOfMonth(currentDate);

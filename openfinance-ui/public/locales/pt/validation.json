@@ -1,0 +1,42 @@
+{
+  "password": {
+    "minLength": "A senha deve ter pelo menos 8 caracteres",
+    "uppercase": "A senha deve conter pelo menos uma letra maiúscula",
+    "lowercase": "A senha deve conter pelo menos uma letra minúscula",
+    "number": "A senha deve conter pelo menos um número",
+    "special": "A senha deve conter pelo menos um caractere especial",
+    "required": "A senha é obrigatória",
+    "confirm": "Confirme sua senha",
+    "mismatch": "As senhas não coincidem",
+    "dontMatch": "As senhas não coincidem",
+    "changingPassword": "Alterando senha...",
+    "changePassword": "Alterar senha"
+  },
+  "masterPassword": {
+    "minLength": "A senha mestra deve ter pelo menos 12 caracteres",
+    "uppercase": "A senha mestra deve conter pelo menos uma letra maiúscula",
+    "lowercase": "A senha mestra deve conter pelo menos uma letra minúscula",
+    "number": "A senha mestra deve conter pelo menos um número",
+    "special": "A senha mestra deve conter pelo menos um caractere especial",
+    "required": "A senha mestra atual é obrigatória",
+    "confirm": "Confirme sua senha mestra",
+    "mismatch": "As senhas mestras não coincidem",
+    "dontMatch": "As senhas mestras não coincidem",
+    "minLengthShort": "A senha mestra deve ter pelo menos 8 caracteres"
+  },
+  "username": {
+    "minLength": "O nome de usuário deve ter pelo menos 3 caracteres",
+    "maxLength": "O nome de usuário deve ter no máximo 50 caracteres",
+    "pattern": "O nome de usuário pode conter apenas letras, números, hífens e sublinhados",
+    "required": "O nome de usuário é obrigatório"
+  },
+  "email": {
+    "required": "O e-mail é obrigatório",
+    "invalid": "Endereço de e-mail inválido",
+    "provide": "Informe um e-mail para atualizar"
+  },
+  "currentPassword": {
+    "required": "A senha atual é obrigatória",
+    "requiredForVerification": "A senha atual é obrigatória para verificação"
+  }
+}

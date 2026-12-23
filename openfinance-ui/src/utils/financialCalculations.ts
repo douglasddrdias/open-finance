@@ -195,7 +195,7 @@ export function formatCurrency(
   return sharedFormatCurrency(value, currency, {
     numberFormat: locale.startsWith('fr')
       ? '1 234,56'
-      : locale.startsWith('de')
+      : locale.startsWith('de') || locale.startsWith('pt')
         ? '1.234,56'
         : '1,234.56',
   });

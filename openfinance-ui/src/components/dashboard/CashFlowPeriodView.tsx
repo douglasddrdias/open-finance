@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { endOfMonth, endOfYear, format, parseISO } from 'date-fns';
-import { enUS, fr } from 'date-fns/locale';
+import { enUS, fr, ptBR } from 'date-fns/locale';
 import { useTranslation } from 'react-i18next';
 import {
   Bar,
@@ -66,7 +66,7 @@ export default function CashFlowPeriodView({
   const navigate = useNavigate();
   const { isAmountsVisible } = useVisibility();
   const { format: formatCurrency } = useFormatCurrency();
-  const locale = i18n.language.startsWith('fr') ? fr : enUS;
+  const locale = i18n.language.startsWith('fr') ? fr : i18n.language.startsWith('pt') ? ptBR : enUS;
   const chartData = useMemo(
     () =>
       data.map(period => ({

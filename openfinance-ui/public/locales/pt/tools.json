@@ -1,0 +1,285 @@
+{
+  "financialFreedom": {
+    "title": "Calculadora de Independência Financeira",
+    "description": "Planeje seu caminho para a independência financeira. Calcule quando suas economias poderão sustentar seu estilo de vida.",
+    "calculator": {
+      "title": "Calculadora de Independência Financeira",
+      "reset": "Redefinir",
+      "calculate": "Calcular",
+      "calculating": "Calculando...",
+      "useActualData": {
+        "title": "Usar seus dados financeiros reais",
+        "description": "Economias atuais: <savings></savings> • Despesas mensais médias: <expenses></expenses>",
+        "button": "Usar meus dados"
+      },
+      "loadingData": "Carregando seus dados financeiros...",
+      "dataLoadError": "Não foi possível carregar seus dados financeiros. Você ainda pode inserir os valores manualmente.",
+      "fields": {
+        "currentSavings": {
+          "label": "Economias atuais",
+          "description": "Total atual das suas economias e investimentos"
+        },
+        "monthlyExpenses": {
+          "label": "Despesas mensais",
+          "description": "Suas despesas mensais esperadas na aposentadoria"
+        },
+        "expectedReturn": {
+          "label": "Retorno anual esperado (%)",
+          "description": "Média histórica: ~7% (ações), ~3% (títulos).",
+          "learnMore": "Saiba mais sobre juros compostos"
+        },
+        "monthlyContribution": {
+          "label": "Aporte mensal",
+          "description": "Economias mensais adicionais"
+        },
+        "withdrawalRate": {
+          "label": "Taxa de retirada (%)",
+          "description": "Regra dos 4%: taxa segura de retirada (ajuste conforme sua tolerância ao risco).",
+          "learnMore": "Saiba mais sobre a regra dos 4%"
+        },
+        "inflationRate": {
+          "label": "Taxa de inflação (%)",
+          "description": "Usar retornos reais (após a inflação).",
+          "learnMore": "Saiba mais sobre retornos reais vs. nominais"
+        },
+        "adjustForInflation": "Ajustar pela inflação"
+      }
+    },
+    "results": {
+      "timeToFreedom": "Tempo até a independência financeira",
+      "achievable": "Alcançável!",
+      "notAchievable": "Não alcançável em até 50 anos",
+      "savingsWillLast": "Duração das economias",
+      "forever": "Para sempre",
+      "returnsExceedExpenses": "Os rendimentos superam as despesas",
+      "yearsPlural": "{{count}} anos",
+      "until": "Até {{year}}",
+      "pathToFreedom": "Caminho para a independência financeira",
+      "yearByYear": "Projeção ano a ano",
+      "whatIf": "Análise de cenários",
+      "progressToGoal": "Progresso em direção à meta",
+      "percentOfGoal": "{{pct}}% da meta",
+      "targetAmount": {
+        "title": "Valor-alvo",
+        "description": "Para renda de <income></income>/ano"
+      },
+      "passiveIncome": {
+        "title": "Renda passiva",
+        "description": "Com taxa de retirada de {{rate}}%"
+      },
+      "timeToFreedom_years_one": "{{count}} ano",
+      "timeToFreedom_years_other": "{{count}} anos",
+      "timeToFreedom_months_one": "{{count}} mês",
+      "timeToFreedom_months_other": "{{count}} meses",
+      "beyondProjection": "Pelo menos {{years}} anos",
+      "projectionFunded": "Ainda restam economias ao final da projeção; nenhuma data de esgotamento foi determinada."
+    }
+  },
+  "compoundInterest": {
+    "title": "Calculadora de Juros Compostos",
+    "description": "Visualize o poder dos juros compostos. Calcule como seus investimentos crescem ao longo do tempo com aportes regulares.",
+    "calculator": {
+      "title": "Calculadora de Juros Compostos",
+      "calculate": "Calcular",
+      "calculating": "Calculando...",
+      "reset": "Redefinir",
+      "fields": {
+        "principal": {
+          "label": "Valor inicial",
+          "description": "Valor inicial do seu investimento"
+        },
+        "annualRate": {
+          "label": "Taxa de juros anual (%)",
+          "description": "Taxa de retorno anual esperada (ex.: 7 para 7%)"
+        },
+        "frequency": {
+          "label": "Frequência de capitalização",
+          "description": "Com que frequência os juros são capitalizados por ano",
+          "options": {
+            "annually": "Anual (1x/ano)",
+            "semiAnnually": "Semestral (2x/ano)",
+            "quarterly": "Trimestral (4x/ano)",
+            "monthly": "Mensal (12x/ano)",
+            "weekly": "Semanal (52x/ano)",
+            "daily": "Diária (365x/ano)"
+          }
+        },
+        "years": {
+          "label": "Duração (anos)",
+          "description": "Por quanto tempo você planeja investir"
+        },
+        "contribution": {
+          "label": "Aporte regular",
+          "description": "Valor adicionado a cada período de capitalização"
+        },
+        "contributionTiming": "Aportar no início do período",
+        "contributionTimingDescription": "Ativar esta opção capitaliza seu aporte por um período extra (série antecipada)"
+      }
+    },
+    "results": {
+      "finalBalance": "Saldo final",
+      "totalInterest": "Total de juros",
+      "totalInvested": "Total investido",
+      "effectiveAnnualRate": "Taxa anual efetiva",
+      "growthChart": "Crescimento do investimento ao longo do tempo",
+      "yearlyBreakdown": "Detalhamento ano a ano",
+      "table": {
+        "year": "Ano",
+        "startBalance": "Saldo inicial",
+        "contributions": "Aportes",
+        "interest": "Juros recebidos",
+        "endBalance": "Saldo final",
+        "totalInterest": "Juros acumulados"
+      }
+    },
+    "chart": {
+      "principal": "Principal",
+      "contributions": "Aportes",
+      "interest": "Juros"
+    }
+  },
+  "common": {
+    "calculate": "Calcular",
+    "reset": "Redefinir"
+  },
+  "loanCalculator": {
+    "title": "Calculadora de Empréstimo",
+    "description": "Calcule suas parcelas mensais, o total de juros e visualize a tabela de amortização do seu empréstimo.",
+    "calculator": {
+      "title": "Calculadora de Empréstimo"
+    },
+    "fields": {
+      "principal": "Valor do empréstimo",
+      "rate": "Taxa de juros anual (%)",
+      "years": "Prazo do empréstimo (anos)"
+    },
+    "results": {
+      "monthlyPayment": "Parcela mensal",
+      "totalInterest": "Total de juros",
+      "totalPayment": "Pagamento total",
+      "chartTitle": "Saldo ao longo do tempo",
+      "schedule": "Tabela de amortização (anual)",
+      "table": {
+        "year": "Ano",
+        "payment": "Pagamento total",
+        "principal": "Principal pago",
+        "interest": "Juros pagos",
+        "balance": "Saldo restante"
+      }
+    }
+  },
+  "earlyPayoff": {
+    "title": "Calculadora de Quitação Antecipada de Financiamento Imobiliário",
+    "description": "Calcule o impacto de amortizações extraordinárias no seu financiamento imobiliário. Compare a redução do prazo do empréstimo com a redução da parcela mensal.",
+    "fields": {
+      "loanBalance": "Saldo devedor restante",
+      "annualRate": "Taxa de juros anual (%)",
+      "remainingYears": "Anos restantes",
+      "remainingMonthsExtra": "Meses adicionais (0–11)",
+      "country": "País",
+      "applyIRA": "Aplicar multa por quitação antecipada (IRA – França)",
+      "lumpSumPayments": "Amortizações extraordinárias pontuais",
+      "addPayment": "Adicionar pagamento",
+      "removePayment": "Remover",
+      "paymentMonth": "Mês",
+      "paymentMonthDescription": "Mês a partir de agora em que o pagamento será feito (ex.: 12 = daqui a um ano)",
+      "paymentAmount": "Valor",
+      "monthlyExtraPayment": "Pagamento mensal extra",
+      "monthlyExtraPaymentDescription": "Valor adicional fixo pago todo mês além da parcela programada"
+    },
+    "scenarios": {
+      "base": "Cronograma atual",
+      "reduceDuration": "Reduzir prazo",
+      "reducePayment": "Reduzir parcela mensal",
+      "comparison": "Comparação de cenários"
+    },
+    "results": {
+      "monthlyPayment": "Parcela mensal",
+      "newMonthlyPayment": "Nova parcela mensal",
+      "remainingTerm": "Prazo restante",
+      "totalInterest": "Total de juros",
+      "totalCost": "Custo total",
+      "interestSaved": "Juros economizados",
+      "timeSaved": "Tempo economizado",
+      "months": "{{count}}m",
+      "years": "{{years}}a {{months}}m",
+      "iraAmount": "Multa IRA",
+      "netSavings": "Economia líquida (após IRA)",
+      "totalLumpSum": "Total amortizado antecipadamente",
+      "schedule": "Tabela de amortização (anual)",
+      "table": {
+        "year": "Ano",
+        "payment": "Parcelas regulares",
+        "principal": "Principal",
+        "interest": "Juros",
+        "lumpSum": "Amortização extra",
+        "ira": "IRA",
+        "balance": "Saldo"
+      }
+    },
+    "noPayments": "Adicione pelo menos uma amortização extraordinária e clique em Calcular para ver os resultados.",
+    "iraInfo": {
+      "title": "Multa Francesa por Quitação Antecipada (IRA)",
+      "body": "Pela legislação francesa (Code de la consommation, art. L313-47), as multas por quitação antecipada são limitadas ao menor valor entre: 6 meses de juros sobre o valor amortizado ou 3% do saldo devedor antes do pagamento.",
+      "waiver": "A IRA pode ser dispensada em certas situações (perda de emprego, mudança forçada por novo emprego, venda da residência principal etc.).",
+      "threshold": "Algumas instituições financeiras exigem uma amortização antecipada mínima de 10% do valor inicial do empréstimo."
+    }
+  },
+  "premium": {
+    "title": "Premium",
+    "description": "Experimente todos os recursos do OpenFinance Cloud, incluindo sincronização bancária, durante o teste gratuito de um mês. A auto-hospedagem continua gratuita.",
+    "monthly": {
+      "name": "Mensal",
+      "period": "por mês",
+      "detail": "Pague mês a mês. Cancele quando quiser."
+    },
+    "founder": {
+      "name": "Membro fundador",
+      "period": "primeiro ano",
+      "limit": "Primeiros {{count}} assinantes.",
+      "detail": "Economize {{discount}} no primeiro ano. Renova por {{yearly}} por ano."
+    },
+    "yearly": {
+      "name": "Anual",
+      "period": "por ano",
+      "detail": "{{monthly}} por mês, cobrado anualmente. Economize {{saving}} por ano em comparação com a cobrança mensal."
+    },
+    "join": "Entrar na lista de espera",
+    "waitlist": "Entrar na lista de espera é gratuito. Seu período de teste começa quando você aceita o convite e conclui o pagamento. O desconto de membro fundador é confirmado no pagamento.",
+    "included": "Incluído em todos os planos",
+    "benefits": {
+      "hosting": "Hospedagem gerenciada e atualizações",
+      "backups": "Backups externos criptografados e suporte à recuperação",
+      "emails": "E-mails opcionais de resumo financeiro e alertas",
+      "ai": "Assistente de IA gerenciado com cota mensal de solicitações"
+    },
+    "bankSync": "Sincronização bancária para até 3 contas",
+    "syncDetails": "As atualizações diárias de transações em bancos compatíveis começam no primeiro dia do seu teste. Contas dos EUA contam com até 4 atualizações de saldo por conta por mês, incluindo atualizações manuais."
+  },
+  "community": {
+    "title": "Comunidade",
+    "description": "Aprenda, compartilhe e conecte-se com outros usuários do Open Finance",
+    "comingSoon": "Recursos da comunidade em breve",
+    "comingSoonDescription": "Fóruns de discussão, dicas e insights compartilhados estarão disponíveis aqui em breve."
+  },
+  "financialData": {
+    "conversionUnavailable": "Os dados financeiros não podem ser convertidos para sua moeda de relatório."
+  },
+  "validation": {
+    "principal": "Informe um valor inicial igual ou maior que zero.",
+    "loanPrincipal": "Informe um saldo de empréstimo maior que zero.",
+    "rate": "Informe uma taxa de juros anual entre 0% e 100%.",
+    "wholeYears": "Informe um número inteiro de anos entre 1 e 100.",
+    "frequency": "Selecione uma frequência de capitalização compatível.",
+    "contribution": "Informe um aporte não negativo dentro do limite de valor suportado.",
+    "loanTerm": "Informe um prazo positivo de até 100 anos que corresponda a um número inteiro de meses (por exemplo, 1,5 ano).",
+    "savings": "Informe economias não negativas dentro do limite de valor suportado.",
+    "expenses": "Informe despesas mensais não negativas dentro do limite de valor suportado.",
+    "withdrawal": "Informe uma taxa de retirada entre 0,5% e 10%.",
+    "return": "Informe um retorno esperado entre -10% e 30%.",
+    "inflation": "Informe uma taxa de inflação entre -99% e 100%.",
+    "remainingTerm": "Informe anos restantes inteiros e de 0 a 11 meses adicionais, totalizando de 1 mês a 100 anos.",
+    "lumpSum": "Cada pagamento precisa de um mês inteiro dentro do prazo restante do empréstimo e de um valor não negativo.",
+    "calculationFailed": "Não foi possível calcular. Verifique os valores informados e tente novamente."
+  }
+}

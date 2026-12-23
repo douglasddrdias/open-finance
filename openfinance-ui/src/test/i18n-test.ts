@@ -63,11 +63,38 @@ import errorsFr from '../../public/locales/fr/errors.json';
 import validationFr from '../../public/locales/fr/validation.json';
 import onboardingFr from '../../public/locales/fr/onboarding.json';
 
+import historyPt from '../../public/locales/pt/history.json';
+import commonPt from '../../public/locales/pt/common.json';
+import authPt from '../../public/locales/pt/auth.json';
+import navigationPt from '../../public/locales/pt/navigation.json';
+import dashboardPt from '../../public/locales/pt/dashboard.json';
+import accountsPt from '../../public/locales/pt/accounts.json';
+import bankPt from '../../public/locales/pt/bank.json';
+import transactionsPt from '../../public/locales/pt/transactions.json';
+import assetsPt from '../../public/locales/pt/assets.json';
+import liabilitiesPt from '../../public/locales/pt/liabilities.json';
+import budgetsPt from '../../public/locales/pt/budgets.json';
+import categoriesPt from '../../public/locales/pt/categories.json';
+import currenciesPt from '../../public/locales/pt/currencies.json';
+import importPt from '../../public/locales/pt/import.json';
+import recurringPt from '../../public/locales/pt/recurring.json';
+import realEstatePt from '../../public/locales/pt/realEstate.json';
+import rulesPt from '../../public/locales/pt/rules.json';
+import backupPt from '../../public/locales/pt/backup.json';
+import settingsPt from '../../public/locales/pt/settings.json';
+import payeesPt from '../../public/locales/pt/payees.json';
+import institutionsPt from '../../public/locales/pt/institutions.json';
+import aiPt from '../../public/locales/pt/ai.json';
+import toolsPt from '../../public/locales/pt/tools.json';
+import errorsPt from '../../public/locales/pt/errors.json';
+import validationPt from '../../public/locales/pt/validation.json';
+import onboardingPt from '../../public/locales/pt/onboarding.json';
+
 // Initialize i18n with preloaded resources
 i18n.use(initReactI18next).init({
   lng: 'en',
   fallbackLng: 'en',
-  supportedLngs: ['en', 'fr'],
+  supportedLngs: ['en', 'fr', 'pt'],
   defaultNS: 'common',
   ns: [
     'history',
@@ -153,6 +180,34 @@ i18n.use(initReactI18next).init({
       errors: errorsFr,
       validation: validationFr,
       onboarding: onboardingFr,
+    },
+    pt: {
+      history: historyPt,
+      common: commonPt,
+      auth: authPt,
+      navigation: navigationPt,
+      dashboard: dashboardPt,
+      accounts: accountsPt,
+      bank: bankPt,
+      transactions: transactionsPt,
+      assets: assetsPt,
+      liabilities: liabilitiesPt,
+      budgets: budgetsPt,
+      categories: categoriesPt,
+      currencies: currenciesPt,
+      import: importPt,
+      recurring: recurringPt,
+      realEstate: realEstatePt,
+      rules: rulesPt,
+      backup: backupPt,
+      settings: settingsPt,
+      payees: payeesPt,
+      institutions: institutionsPt,
+      ai: aiPt,
+      tools: toolsPt,
+      errors: errorsPt,
+      validation: validationPt,
+      onboarding: onboardingPt,
     },
   },
   interpolation: {

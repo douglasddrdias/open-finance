@@ -32,6 +32,7 @@ interface Language {
 const SUPPORTED_LANGUAGES: Language[] = [
   { code: 'en', labelKey: 'display.language.english', flagCode: 'gb' },
   { code: 'fr', labelKey: 'display.language.french', flagCode: 'fr' },
+  { code: 'pt', labelKey: 'display.language.portuguese', flagCode: 'br' },
 ];
 
 export function LanguageSelector() {

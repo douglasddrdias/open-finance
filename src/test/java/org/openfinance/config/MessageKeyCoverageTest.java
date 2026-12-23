@@ -13,149 +13,109 @@ import org.springframework.core.io.ClassPathResource;
 
 /**
  * Test that verifies all i18n message keys in English files have corresponding translations in
- * French. This ensures translation completeness and prevents missing translations at runtime.
+ * French and Portuguese (Brazil). This ensures translation completeness and prevents missing
+ * translations at runtime.
  */
 class MessageKeyCoverageTest {
 
     @Test
     void shouldHaveAllMessagesKeysInFrench() throws IOException {
-        // Load English messages
-        Properties englishMessages = loadProperties("i18n/messages.properties");
+        assertLocaleHasAllKeys("i18n/messages.properties", "i18n/messages_fr.properties");
+    }
 
-        // Load French messages
-        Properties frenchMessages = loadProperties("i18n/messages_fr.properties");
-
-        // Get all keys from both
-        Set<String> englishKeys = englishMessages.stringPropertyNames();
-        Set<String> frenchKeys = frenchMessages.stringPropertyNames();
-
-        // Find missing keys in French
-        Set<String> missingInFrench = new HashSet<>(englishKeys);
-        missingInFrench.removeAll(frenchKeys);
-
-        // Assert no missing keys
-        assertThat(missingInFrench)
-                .withFailMessage(
-                        "The following %d message keys exist in messages.properties but are missing in messages_fr.properties:%n%s",
-                        missingInFrench.size(), formatKeyList(missingInFrench))
-                .isEmpty();
+    @Test
+    void shouldHaveAllMessagesKeysInPortuguese() throws IOException {
+        assertLocaleHasAllKeys("i18n/messages.properties", "i18n/messages_pt.properties");
     }
 
     @Test
     void shouldHaveAllValidationKeysInFrench() throws IOException {
-        // Load English validation messages
-        Properties englishValidation = loadProperties("ValidationMessages.properties");
+        assertLocaleHasAllKeys("ValidationMessages.properties", "ValidationMessages_fr.properties");
+    }
 
-        // Load French validation messages
-        Properties frenchValidation = loadProperties("ValidationMessages_fr.properties");
-
-        // Get all keys from both
-        Set<String> englishKeys = englishValidation.stringPropertyNames();
-        Set<String> frenchKeys = frenchValidation.stringPropertyNames();
-
-        // Find missing keys in French
-        Set<String> missingInFrench = new HashSet<>(englishKeys);
-        missingInFrench.removeAll(frenchKeys);
-
-        // Assert no missing keys
-        assertThat(missingInFrench)
-                .withFailMessage(
-                        "The following %d validation keys exist in ValidationMessages.properties but are missing in ValidationMessages_fr.properties:%n%s",
-                        missingInFrench.size(), formatKeyList(missingInFrench))
-                .isEmpty();
+    @Test
+    void shouldHaveAllValidationKeysInPortuguese() throws IOException {
+        assertLocaleHasAllKeys("ValidationMessages.properties", "ValidationMessages_pt.properties");
     }
 
     @Test
     void shouldHaveNoExtraKeysInFrench() throws IOException {
-        // Load English messages
-        Properties englishMessages = loadProperties("i18n/messages.properties");
+        assertLocaleHasNoExtraKeys("i18n/messages.properties", "i18n/messages_fr.properties");
+    }
 
-        // Load French messages
-        Properties frenchMessages = loadProperties("i18n/messages_fr.properties");
-
-        // Get all keys from both
-        Set<String> englishKeys = englishMessages.stringPropertyNames();
-        Set<String> frenchKeys = frenchMessages.stringPropertyNames();
-
-        // Find extra keys in French (keys that don't exist in English)
-        Set<String> extraInFrench = new HashSet<>(frenchKeys);
-        extraInFrench.removeAll(englishKeys);
-
-        // Assert no extra keys
-        assertThat(extraInFrench)
-                .withFailMessage(
-                        "The following %d message keys exist in messages_fr.properties but are missing in messages.properties:%n%s",
-                        extraInFrench.size(), formatKeyList(extraInFrench))
-                .isEmpty();
+    @Test
+    void shouldHaveNoExtraKeysInPortuguese() throws IOException {
+        assertLocaleHasNoExtraKeys("i18n/messages.properties", "i18n/messages_pt.properties");
     }
 
     @Test
     void shouldHaveNoExtraValidationKeysInFrench() throws IOException {
-        // Load English validation messages
-        Properties englishValidation = loadProperties("ValidationMessages.properties");
+        assertLocaleHasNoExtraKeys(
+                "ValidationMessages.properties", "ValidationMessages_fr.properties");
+    }
 
-        // Load French validation messages
-        Properties frenchValidation = loadProperties("ValidationMessages_fr.properties");
-
-        // Get all keys from both
-        Set<String> englishKeys = englishValidation.stringPropertyNames();
-        Set<String> frenchKeys = frenchValidation.stringPropertyNames();
-
-        // Find extra keys in French (keys that don't exist in English)
-        Set<String> extraInFrench = new HashSet<>(frenchKeys);
-        extraInFrench.removeAll(englishKeys);
-
-        // Assert no extra keys
-        assertThat(extraInFrench)
-                .withFailMessage(
-                        "The following %d validation keys exist in ValidationMessages_fr.properties but are missing in ValidationMessages.properties:%n%s",
-                        extraInFrench.size(), formatKeyList(extraInFrench))
-                .isEmpty();
+    @Test
+    void shouldHaveNoExtraValidationKeysInPortuguese() throws IOException {
+        assertLocaleHasNoExtraKeys(
+                "ValidationMessages.properties", "ValidationMessages_pt.properties");
     }
 
     @Test
     void shouldNotHaveEmptyTranslations() throws IOException {
-        // Load French messages
-        Properties frenchMessages = loadProperties("i18n/messages_fr.properties");
-
-        // Find empty values
-        Set<String> emptyKeys =
-                frenchMessages.stringPropertyNames().stream()
-                        .filter(
-                                key -> {
-                                    String value = frenchMessages.getProperty(key);
-                                    return value == null || value.trim().isEmpty();
-                                })
-                        .collect(Collectors.toSet());
-
-        // Assert no empty translations
-        assertThat(emptyKeys)
-                .withFailMessage(
-                        "The following %d message keys have empty translations in messages_fr.properties:%n%s",
-                        emptyKeys.size(), formatKeyList(emptyKeys))
-                .isEmpty();
+        assertNoEmptyTranslations("i18n/messages_fr.properties");
+        assertNoEmptyTranslations("i18n/messages_pt.properties");
     }
 
     @Test
     void shouldNotHaveEmptyValidationTranslations() throws IOException {
-        // Load French validation messages
-        Properties frenchValidation = loadProperties("ValidationMessages_fr.properties");
+        assertNoEmptyTranslations("ValidationMessages_fr.properties");
+        assertNoEmptyTranslations("ValidationMessages_pt.properties");
+    }
 
-        // Find empty values
+    private void assertLocaleHasAllKeys(String basePath, String localePath) throws IOException {
+        Properties base = loadProperties(basePath);
+        Properties localized = loadProperties(localePath);
+
+        Set<String> missing = new HashSet<>(base.stringPropertyNames());
+        missing.removeAll(localized.stringPropertyNames());
+
+        assertThat(missing)
+                .withFailMessage(
+                        "The following %d keys exist in %s but are missing in %s:%n%s",
+                        missing.size(), basePath, localePath, formatKeyList(missing))
+                .isEmpty();
+    }
+
+    private void assertLocaleHasNoExtraKeys(String basePath, String localePath) throws IOException {
+        Properties base = loadProperties(basePath);
+        Properties localized = loadProperties(localePath);
+
+        Set<String> extra = new HashSet<>(localized.stringPropertyNames());
+        extra.removeAll(base.stringPropertyNames());
+
+        assertThat(extra)
+                .withFailMessage(
+                        "The following %d keys exist in %s but are missing in %s:%n%s",
+                        extra.size(), localePath, basePath, formatKeyList(extra))
+                .isEmpty();
+    }
+
+    private void assertNoEmptyTranslations(String localePath) throws IOException {
+        Properties localized = loadProperties(localePath);
+
         Set<String> emptyKeys =
-                frenchValidation.stringPropertyNames().stream()
+                localized.stringPropertyNames().stream()
                         .filter(
                                 key -> {
-                                    String value = frenchValidation.getProperty(key);
+                                    String value = localized.getProperty(key);
                                     return value == null || value.trim().isEmpty();
                                 })
                         .collect(Collectors.toSet());
 
-        // Assert no empty translations
         assertThat(emptyKeys)
                 .withFailMessage(
-                        "The following %d validation keys have empty translations in ValidationMessages_fr.properties:%n%s",
-                        emptyKeys.size(), formatKeyList(emptyKeys))
+                        "The following %d keys have empty translations in %s:%n%s",
+                        emptyKeys.size(), localePath, formatKeyList(emptyKeys))
                 .isEmpty();
     }
 

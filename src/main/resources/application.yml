@@ -171,6 +171,9 @@ application:
       fr:
         - https://www.lemonde.fr/economie/rss_full.xml
         - https://www.lefigaro.fr/rss/figaro_economie.xml
+      pt:
+        - https://www.infomoney.com.br/feed/
+        - https://g1.globo.com/rss/g1/economia/
   import:
     max-file-size: 10MB
     allowed-extensions: .qif,.ofx,.qfx,.csv,.json

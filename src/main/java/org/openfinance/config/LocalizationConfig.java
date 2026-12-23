@@ -22,8 +22,8 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
  *
  * <p>The {@link LocaleResolver} is an {@link AcceptHeaderLocaleResolver} that reads the {@code
  * Accept-Language} HTTP header sent by the frontend and restricts resolution to the supported
- * locales {@code en} and {@code fr}. Unsupported or missing headers fall back to {@link
- * Locale#ENGLISH}.
+ * locales {@code en}, {@code fr}, and {@code pt}. Unsupported or missing headers fall back to
+ * {@link Locale#ENGLISH}.
  *
  * <p>Requirements: REQ-3.6.1, REQ-3.6.2
  *
@@ -32,6 +32,9 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
  */
 @Configuration
 public class LocalizationConfig {
+
+    /** Supported Portuguese locale (Brazilian Portuguese copy, ISO 639-1 code {@code pt}). */
+    public static final Locale PORTUGUESE = Locale.of("pt");
 
     /**
      * Primary message source for the application.
@@ -57,15 +60,15 @@ public class LocalizationConfig {
     /**
      * Locale resolver that honours the {@code Accept-Language} request header.
      *
-     * <p>Only {@code en} and {@code fr} are supported; any other (or absent) value resolves to
-     * {@link Locale#ENGLISH}.
+     * <p>Only {@code en}, {@code fr}, and {@code pt} are supported; any other (or absent) value
+     * resolves to {@link Locale#ENGLISH}.
      *
      * @return configured {@link LocaleResolver} bean
      */
     @Bean
     public LocaleResolver localeResolver() {
         AcceptHeaderLocaleResolver resolver = new AcceptHeaderLocaleResolver();
-        resolver.setSupportedLocales(List.of(Locale.ENGLISH, Locale.FRENCH));
+        resolver.setSupportedLocales(List.of(Locale.ENGLISH, Locale.FRENCH, PORTUGUESE));
         resolver.setDefaultLocale(Locale.ENGLISH);
         return resolver;
     }

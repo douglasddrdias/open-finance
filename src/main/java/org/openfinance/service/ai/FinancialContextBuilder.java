@@ -119,7 +119,12 @@ public class FinancialContextBuilder {
                 categories.stream()
                         .filter(
                                 c ->
-                                        List.of(Locale.ENGLISH, Locale.FRENCH).stream()
+                                        List.of(
+                                                        Locale.ENGLISH,
+                                                        Locale.FRENCH,
+                                                        org.openfinance.config.LocalizationConfig
+                                                                .PORTUGUESE)
+                                                .stream()
                                                 .anyMatch(
                                                         language ->
                                                                 sameName(

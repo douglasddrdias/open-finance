@@ -8,7 +8,8 @@ import { resolveTimezone } from '@/utils/timezone';
 export function useDateFormatter() {
   const { data: settings } = useUserSettings();
   const { locale } = useLocale();
-  const dateFormat = settings?.dateFormat ?? (locale === 'fr' ? 'DD/MM/YYYY' : 'MM/DD/YYYY');
+  const dateFormat =
+    settings?.dateFormat ?? (locale === 'fr' || locale === 'pt' ? 'DD/MM/YYYY' : 'MM/DD/YYYY');
   const timeZone = resolveTimezone(settings?.timezone, settings?.useDeviceTimezone ?? true);
   const date = useCallback(
     (value: string | Date): string =>

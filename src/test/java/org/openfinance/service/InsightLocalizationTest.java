@@ -53,6 +53,11 @@ class InsightLocalizationTest {
         InsightResponse english = localization.localize(french, Locale.ENGLISH);
         assertThat(english.getTitle()).isEqualTo(stored.getTitle());
         assertThat(english.getDescription()).isEqualTo(stored.getDescription());
+        InsightResponse portuguese = localization.localize(snapshot, LocalizationConfig.PORTUGUESE);
+        assertThat(portuguese.getTitle()).isEqualTo("Novo favorecido detectado: " + payee);
+        assertThat(portuguese.getDescription())
+                .startsWith("Foi detectada uma transação de 19,95 EUR")
+                .contains(payee);
         assertThat(snapshot.getTitle()).startsWith("New Payee Detected");
     }
 

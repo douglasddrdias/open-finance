@@ -34,6 +34,11 @@ public class RssFeedProperties {
                         "https://www.lemonde.fr/economie/rss_full.xml",
                         "https://www.lefigaro.fr/rss/figaro_economie.xml");
 
+        private List<String> pt =
+                List.of(
+                        "https://www.infomoney.com.br/feed/",
+                        "https://g1.globo.com/rss/g1/economia/");
+
         public List<String> getEn() {
             return en;
         }
@@ -48,6 +53,14 @@ public class RssFeedProperties {
 
         public void setFr(List<String> fr) {
             this.fr = fr;
+        }
+
+        public List<String> getPt() {
+            return pt;
+        }
+
+        public void setPt(List<String> pt) {
+            this.pt = pt;
         }
     }
 }

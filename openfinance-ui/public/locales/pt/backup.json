@@ -1,0 +1,109 @@
+{
+  "title": "Backup e Restauração",
+  "description": "Faça backup dos seus dados financeiros ou restaure-os no OpenFinance.",
+  "createBackup": "Criar Backup",
+  "uploadBackup": "Enviar Backup",
+  "table": {
+    "filename": "Nome do arquivo",
+    "size": "Tamanho",
+    "date": "Data",
+    "type": "Tipo",
+    "status": "Status",
+    "actions": "Ações"
+  },
+  "status": {
+    "completed": "Concluído",
+    "failed": "Falhou",
+    "inProgress": "Em Andamento",
+    "pending": "Pendente"
+  },
+  "type": {
+    "manual": "Manual",
+    "automatic": "Automático"
+  },
+  "actions": {
+    "download": "Baixar backup",
+    "restore": "Restaurar a partir deste backup",
+    "delete": "Excluir backup"
+  },
+  "loadError": "Falha ao carregar backups. Tente novamente mais tarde.",
+  "empty": {
+    "noBackups": "Nenhum backup ainda",
+    "description": "Crie seu primeiro backup para proteger seus dados",
+    "createCta": "Criar Backup"
+  },
+  "createDialog": {
+    "title": "Criar Backup",
+    "description": "Crie um backup portátil dos seus dados, incluindo anexos e configurações.",
+    "descriptionLabel": "Descrição (opcional)",
+    "descriptionPlaceholder": "ex.: Antes da declaração do imposto de renda",
+    "cancel": "Cancelar",
+    "creating": "Criando...",
+    "create": "Criar Backup"
+  },
+  "uploadDialog": {
+    "title": "Enviar e Restaurar Backup",
+    "description": "Escolha um arquivo de backup do OpenFinance (.ofbak) para restaurar seus dados.",
+    "selectFile": "Clique para selecionar o arquivo de backup",
+    "fileRestriction": "Apenas arquivos .ofbak de até 100 MB",
+    "warning": "Isso substitui seus dados atuais. O OpenFinance salvará uma cópia antes.",
+    "cancel": "Cancelar",
+    "restoring": "Restaurando...",
+    "upload": "Enviar e Restaurar"
+  },
+  "restoreDialog": {
+    "title": "Restaurar Backup?",
+    "description": "Substituir seus dados atuais pelo backup de {{date}}? O OpenFinance salvará uma cópia dos seus dados atuais antes.",
+    "confirmText": "Restaurar Backup"
+  },
+  "deleteDialog": {
+    "title": "Excluir Backup?",
+    "description": "Tem certeza de que deseja excluir \"{{filename}}\"? Esta ação não pode ser desfeita.",
+    "confirmText": "Excluir"
+  },
+  "alerts": {
+    "invalidFileType": "Tipo de arquivo inválido. Selecione um arquivo .ofbak.",
+    "fileTooLarge": "O arquivo é muito grande. O tamanho máximo é de 100 MB.",
+    "restoreSuccess": "Seus dados foram restaurados.",
+    "restoreRefreshFailed": "Seus dados foram restaurados, mas não foi possível atualizar as preferências. Saia e entre novamente para recarregá-las.",
+    "restoreFailed": "Falha na restauração. Verifique o arquivo de backup e a senha mestra usada quando ele foi criado.",
+    "downloadFailed": "Não foi possível baixar este backup. Tente novamente ou crie um novo backup.",
+    "createFailed": "Não foi possível criar este backup. Tente criar um novo."
+  },
+  "overview": {
+    "sectionTitle": "Backup e Restauração",
+    "sectionDescription": "Gerencie backups dos seus dados financeiros",
+    "cardTitle": "Visão Geral de Backups",
+    "cardDescription": "Salve uma cópia dos seus dados financeiros, anexos e configurações para poder restaurá-los depois.",
+    "totalBackups": "Total de Backups",
+    "automatic": "{{count}} automático(s)",
+    "lastBackup": "Último Backup",
+    "never": "Nunca",
+    "automatic_type": "Automático",
+    "manual_type": "Manual",
+    "storageUsed": "Armazenamento Usado",
+    "average": "Média: {{size}}",
+    "tip": "Dica",
+    "tipText": "Backups automáticos são criados diariamente por padrão. Você pode criar backups manuais a qualquer momento e restaurar versões anteriores.",
+    "manageBackups": "Gerenciar Backups",
+    "aboutTitle": "Sobre os Backups",
+    "aboutGzip": "Os backups são compactados para economizar espaço",
+    "aboutChecksum": "O OpenFinance verifica a integridade dos backups salvos antes de restaurá-los",
+    "aboutSafety": "Um backup de segurança é criado automaticamente antes de restaurar",
+    "aboutRetention": "Os backups automáticos são mantidos pelas últimas 7 versões por padrão",
+    "aboutDownload": "Você pode baixar os backups para armazená-los externamente",
+    "timeAgo": {
+      "justNow": "Agora mesmo",
+      "minuteAgo_one": "há {{count}} minuto",
+      "minuteAgo_other": "há {{count}} minutos",
+      "hourAgo_one": "há {{count}} hora",
+      "hourAgo_other": "há {{count}} horas",
+      "dayAgo_one": "há {{count}} dia",
+      "dayAgo_other": "há {{count}} dias"
+    }
+  },
+  "masterPassword": {
+    "label": "Senha mestra do backup (se criptografado)",
+    "help": "Informe a senha mestra usada quando este backup foi criado. Sua conta de destino mantém o login e a senha mestra atuais."
+  }
+}

@@ -1,7 +1,7 @@
 import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { useReportingCalendar } from '@/hooks/useReportingCalendar';
 import { addMonths, addYears, format, isSameMonth, isSameYear, startOfMonth } from 'date-fns';
-import { enUS, fr } from 'date-fns/locale';
+import { enUS, fr, ptBR } from 'date-fns/locale';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -38,7 +38,7 @@ export default function CashFlowCalendar({
     isError,
     refetch,
   } = useCashFlowHistory(granularity, year, currentDate.getMonth() + 1);
-  const locale = i18n.language.startsWith('fr') ? fr : enUS;
+  const locale = i18n.language.startsWith('fr') ? fr : i18n.language.startsWith('pt') ? ptBR : enUS;
   const periodLabel =
     granularity === 'DAY'
       ? format(currentDate, 'MMMM yyyy', { locale })

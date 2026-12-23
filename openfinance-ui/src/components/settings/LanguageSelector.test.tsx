@@ -28,6 +28,7 @@ vi.mock('@/components/ui/Select', () => ({
       >
         <option value="en">English</option>
         <option value="fr">French</option>
+        <option value="pt">Português (Brasil)</option>
       </select>
     </div>
   ),
@@ -69,6 +70,13 @@ describe('LanguageSelector', () => {
     mockLocale = 'fr';
     renderWithProviders(<LanguageSelector />);
     expect(screen.getByText('French')).toBeInTheDocument();
+  });
+
+  it('shows Portuguese (Brazil) label and flag when locale is pt', () => {
+    mockLocale = 'pt';
+    renderWithProviders(<LanguageSelector />);
+    expect(screen.getAllByText('Português (Brasil)').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.flag-br')).toBeInTheDocument();
   });
 
   it('shows globe icon when not changing locale', () => {

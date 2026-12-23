@@ -1,0 +1,497 @@
+{
+  "title": "Painel",
+  "assetAllocation": {
+    "title": "Alocação de ativos",
+    "tooltip": "O mapa de árvore de alocação de ativos mostra como seu patrimônio está distribuído entre diferentes classes de ativos, como ações, imóveis e criptomoedas. O tamanho de cada bloco representa seu valor proporcional na sua carteira total.",
+    "empty": "Nenhum ativo para exibir.",
+    "emptySub": "Adicione ativos para visualizar a distribuição da alocação.",
+    "viewAssetType": "Ver ativos de {{type}}",
+    "portfolioShare": "{{percentage}} da carteira",
+    "assetCount_one": "{{count}} ativo",
+    "assetCount_other": "{{count}} ativos"
+  },
+  "subtitle": "Seu resumo financeiro em {{date}}",
+  "addTransaction": "Adicionar transação",
+  "cardsButton": "Cartões",
+  "showCards": "Mostrar cartões do painel",
+  "resetLayout": "Redefinir layout",
+  "period": {
+    "last1d": "último 1d",
+    "last7d": "últimos 7d",
+    "last30d": "últimos 30d",
+    "ytd": "No ano",
+    "last1y": "último 1a",
+    "allTime": "todo o período",
+    "lastNDays": "últimos {{days}}d",
+    "days": "{{days}}d",
+    "selectedRange": "Período selecionado: {{from}} → {{to}}",
+    "custom": "{{from}} → {{to}}",
+    "dataThrough": "Dados até {{date}}"
+  },
+  "accountLiquidity": {
+    "available": "Capital disponível",
+    "locked": "Capital bloqueado",
+    "help": "Capital bloqueado é o saldo combinado das contas abertas do tipo Capital bloqueado. Todas as demais contas abertas contam como capital disponível, incluindo posições de investimento. Saldos negativos reduzem o total do seu grupo. Cada percentual representa a participação do grupo no saldo líquido combinado.",
+    "missingRate": "Taxa de câmbio indisponível",
+    "loading": "Carregando saldos…",
+    "loadError": "Não foi possível carregar os saldos das contas."
+  },
+  "cards": {
+    "accountLiquidity": {
+      "label": "Liquidez das contas",
+      "description": "Capital disponível e bloqueado em suas contas abertas."
+    },
+    "netWorth": {
+      "label": "Patrimônio líquido",
+      "description": "Resumo geral do patrimônio líquido"
+    },
+    "insights": {
+      "label": "Insights de IA",
+      "description": "Insights financeiros personalizados"
+    },
+    "currency": {
+      "label": "Distribuição por moeda",
+      "description": "Distribuição multimoeda"
+    },
+    "institutionBreakdown": {
+      "label": "Por instituição",
+      "description": "Distribuição de saldos por instituição"
+    },
+    "budgetProgress": {
+      "label": "Progresso do orçamento",
+      "description": "Acompanhamento do orçamento do período atual"
+    },
+    "financialMap": {
+      "label": "Mapa financeiro",
+      "description": "Onde suas finanças estão localizadas no mundo"
+    },
+    "budgetCard": {
+      "title": "Progresso do orçamento",
+      "tooltip": "Acompanhe seus gastos em relação aos orçamentos definidos para o mês atual.",
+      "viewAll": "Ver todos",
+      "overall": "Progresso geral",
+      "over": "excedido",
+      "warning": "alerta",
+      "spent": "gasto",
+      "of": "de",
+      "active": "{{count}} orçamentos ativos",
+      "remaining": "restante",
+      "loadError": "Falha ao carregar o resumo do orçamento",
+      "noBudgets": "Nenhum orçamento definido para este período",
+      "setUp": "Configurar orçamentos",
+      "createFirst": "Crie seu primeiro orçamento",
+      "more": "+{{count}} mais",
+      "viewDetails": "Ver detalhes do orçamento"
+    },
+    "cashFlow": {
+      "label": "Fluxo de caixa",
+      "description": "Gráfico de receitas vs. despesas"
+    },
+    "cashflowSankey": {
+      "label": "Fluxo de caixa Sankey",
+      "description": "Diagrama de fluxo de receitas e despesas"
+    },
+    "dailyCashFlow": {
+      "label": "Histórico de fluxo de caixa",
+      "description": "Receitas e despesas diárias, mensais e anuais"
+    },
+    "recentTransactions": {
+      "label": "Transações recentes",
+      "description": "Lista das movimentações mais recentes"
+    },
+    "netWorthTrend": {
+      "label": "Evolução do patrimônio líquido",
+      "description": "Gráfico histórico do patrimônio líquido"
+    },
+    "portfolioPerformance": {
+      "label": "Desempenho da carteira",
+      "description": "Métricas de desempenho e minigráficos"
+    },
+    "assetAllocation": {
+      "label": "Alocação de ativos",
+      "description": "Alocação por classe de ativos"
+    },
+    "borrowingCapacity": {
+      "label": "Capacidade de crédito",
+      "description": "Análise do seu poder de empréstimo"
+    },
+    "netWorthAllocation": {
+      "label": "Alocação do patrimônio líquido",
+      "description": "Distribuição do patrimônio líquido"
+    },
+    "estimatedInterest": {
+      "label": "Juros estimados",
+      "description": "Juros acumulados nas contas"
+    },
+    "rssFeed": {
+      "title": "Notícias financeiras",
+      "loadError": "Falha ao carregar notícias",
+      "empty": "Nenhuma notícia encontrada",
+      "allDiscarded": "Todas as notícias foram descartadas.",
+      "readArticle": "Ler artigo completo",
+      "discard": "Descartar esta notícia",
+      "recently": "Recentemente",
+      "unknownSource": "Fonte desconhecida",
+      "rssTooltip": "As principais manchetes financeiras de diversas fontes de notícias.",
+      "description": "Últimas notícias financeiras das principais fontes"
+    },
+    "balanceVariation": {
+      "label": "Saldo anual",
+      "description": "Variações de saldo ano a ano"
+    }
+  },
+  "stats": {
+    "totalAccounts": "Total de contas",
+    "totalTransactions": "Total de transações",
+    "totalAssets": "Total de ativos",
+    "totalLiabilities": "Total de passivos"
+  },
+  "errors": {
+    "cannotDecrypt": {
+      "title": "Não foi possível desbloquear suas contas",
+      "description": "Saia e tente novamente com sua senha mestra."
+    },
+    "loadFailed": "Erro ao carregar o painel",
+    "unexpected": "Verifique sua conexão e tente novamente."
+  },
+  "metrics": {
+    "netWorth": "Patrimônio líquido",
+    "netWorthTooltip": "Valor total de todos os seus ativos menos os passivos",
+    "totalAssets": "Total de ativos",
+    "totalAssetsTooltip": "Valor total de todas as suas contas e investimentos",
+    "totalLiabilities": "Total de passivos",
+    "totalLiabilitiesTooltip": "Valor total devido em empréstimos e cartões de crédito",
+    "vsPeriod": "vs. {{period}}",
+    "noComparisonData": "Novo",
+    "noPeriodComparison": "Sem variação disponível para este período."
+  },
+  "insightsCard": {
+    "title": "Insights de IA",
+    "priority": {
+      "low": "Baixa",
+      "medium": "Média",
+      "high": "Alta"
+    },
+    "total": "{{count, number}} no total",
+    "shownOfTotal": "{{shown, number}} de {{total, number}}",
+    "generate": "Gerar insights",
+    "generateShort": "Gerar",
+    "retry": "Tentar novamente",
+    "refresh": "Atualizar",
+    "noInsights": "Nenhum insight disponível",
+    "generatePrompt": "Gere insights para analisar suas transações e gastos.",
+    "dismiss": "Dispensar insight",
+    "loadFailed": "Falha ao carregar insights",
+    "tooltip": "Os insights com IA analisam suas transações e padrões de gastos para oferecer recomendações personalizadas, alertas e oportunidades.",
+    "refreshFailed": "Falha ao atualizar. Seus insights anteriores foram mantidos.",
+    "dismissFailed": "Não foi possível dispensar este insight. Tente novamente.",
+    "partialRefresh": "Alguns insights de IA não puderam ser atualizados. Você ainda pode ver os resultados anteriores.",
+    "clearAll": "Limpar todos os insights",
+    "clearTitle": "Limpar todos os insights?",
+    "clearDescription": "Dispensar todos os insights atuais, incluindo os que não aparecem neste cartão.",
+    "clearConfirm": "Limpar tudo",
+    "clearFailed": "Não foi possível limpar os insights. Tente novamente."
+  },
+  "calendar": {
+    "title": "Histórico de fluxo de caixa",
+    "income": "Receita",
+    "expense": "Despesa",
+    "net": "Líquido",
+    "today": "Hoje",
+    "loadError": "Falha ao carregar os dados de fluxo de caixa",
+    "days": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "viewDayTransactions": "Ver transações de {{date}}",
+    "subtitles": {
+      "DAY": "Receitas e despesas diárias",
+      "MONTH": "Receitas e despesas mensais",
+      "YEAR": "Receitas e despesas anuais"
+    },
+    "groupBy": "Agrupamento do fluxo de caixa",
+    "granularity": {
+      "DAY": "Diário",
+      "MONTH": "Mensal",
+      "YEAR": "Anual"
+    },
+    "previous": {
+      "DAY": "Mês anterior",
+      "MONTH": "Ano anterior",
+      "YEAR": "10 anos anteriores"
+    },
+    "next": {
+      "DAY": "Próximo mês",
+      "MONTH": "Próximo ano",
+      "YEAR": "Próximos 10 anos"
+    },
+    "netTrend": "Fluxo de caixa líquido",
+    "chartTitle": "Receitas, despesas e fluxo de caixa líquido",
+    "viewPeriodTransactions": "Ver transações de {{period}}",
+    "loading": "Carregando fluxo de caixa",
+    "retry": "Tentar novamente"
+  },
+  "accountsCard": {
+    "title": "Contas",
+    "count": "{{count}} contas",
+    "empty": "Nenhuma conta ainda",
+    "emptySub": "Crie sua primeira conta para começar",
+    "viewDetails": "Ver detalhes da conta {{name}}"
+  },
+  "transactions": {
+    "title": "Transações",
+    "viewAll": "Ver todas",
+    "empty": {
+      "title": "Nenhuma transação encontrada",
+      "period": "Nenhuma movimentação em {{period}}",
+      "first": "Adicione sua primeira transação para ver movimentações"
+    },
+    "future": {
+      "title": "Agendada para {{date}}",
+      "badge": "Futura"
+    },
+    "viewTransaction": "Ver detalhes da transação",
+    "filterByAccount": "Filtrar transações por {{account}}",
+    "filterByCategory": "Filtrar transações por {{category}}"
+  },
+  "cashFlowChart": {
+    "title": "Fluxo de caixa",
+    "lastDays": "Últimos {{days}} dias",
+    "net": "Fluxo de caixa líquido",
+    "income": "Receitas",
+    "expenses": "Despesas",
+    "tooltip": "O fluxo de caixa mostra o total de receitas vs. despesas no período selecionado. Fluxo de caixa líquido = receitas menos despesas.",
+    "viewIncome": "Ver transações de receita",
+    "viewExpenses": "Ver transações de despesa"
+  },
+  "contributors": {
+    "ACCOUNT_one": "{{count}} conta",
+    "ACCOUNT_other": "{{count}} contas",
+    "ASSET_one": "{{count}} ativo",
+    "ASSET_other": "{{count}} ativos",
+    "LIABILITY_one": "{{count}} passivo",
+    "LIABILITY_other": "{{count}} passivos"
+  },
+  "currencyBreakdown": {
+    "viewHoldings": "Ver posições em {{currency}}",
+    "empty": "Nenhum ativo ainda",
+    "title": "Ativos por moeda",
+    "total": "Total de ativos",
+    "item": "item",
+    "item_one": "item",
+    "item_other": "itens",
+    "item_plural": "itens",
+    "account": "conta",
+    "account_one": "conta",
+    "account_other": "contas",
+    "account_plural": "contas",
+    "percentOfTotal": "{{percent}}% do total",
+    "converting": "Convertendo...",
+    "valuationUnavailable": "Avaliação indisponível: falta uma taxa de câmbio.",
+    "footer": "Valores em moeda estrangeira convertidos pelas taxas de câmbio atuais",
+    "loadError": "Falha ao carregar a distribuição por moeda",
+    "rate": "Taxa: {{rate}}"
+  },
+  "institutionBreakdown": {
+    "title": "Distribuição por instituição",
+    "total": "Total (moeda principal)",
+    "noInstitution": "Direto / Sem instituição",
+    "percentOfTotal": "{{percent}}% do total",
+    "loading": "Carregando instituições…",
+    "missingRates": "Alguns saldos em moeda estrangeira não puderam ser convertidos e foram excluídos.",
+    "loadError": "Não foi possível carregar os saldos por instituição."
+  },
+  "financialMap": {
+    "title": "Mapa financeiro",
+    "empty": "Adicione instituições ou imóveis com localização para visualizar suas finanças no mapa.",
+    "loadError": "Não foi possível carregar o mapa financeiro.",
+    "you": "Você",
+    "toggleLegend": "Alternar legenda",
+    "institutions": "Instituições",
+    "realEstate": "Imóveis",
+    "total": "Total",
+    "institutionsLine": "{{count}} de instituições",
+    "institutionsLine_one": "{{count}} conta de instituições",
+    "institutionsLine_other": "{{count}} contas de instituições",
+    "realEstateLine": "{{count}} imóveis",
+    "realEstateLine_one": "{{count}} imóvel",
+    "realEstateLine_other": "{{count}} imóveis",
+    "unmapped": "{{count}} imóvel sem localização conhecida",
+    "unmapped_one": "{{count}} imóvel sem localização conhecida",
+    "unmapped_other": "{{count}} imóveis sem localização conhecida"
+  },
+  "cashflowSankey": {
+    "title": "Fluxo de caixa",
+    "lastDays": "Últimos {{days}} dias",
+    "income": "Receitas",
+    "expenses": "Despesas",
+    "surplus": "Superávit",
+    "deficit": "Déficit",
+    "other": "Outros",
+    "noData": "Nenhum dado de fluxo de caixa disponível",
+    "zoomHint": "Role para dar zoom; arraste para mover. Teclado: + / − para zoom, Home para redefinir.",
+    "resetZoom": "Redefinir zoom",
+    "uncategorized": "Sem categoria",
+    "unspecified": "NÃO ESPECIFICADO",
+    "centerLabel": "FLUXO DE CAIXA",
+    "viewFlow": "Ver transações de {{name}}",
+    "viewIncome": "Ver transações de receita",
+    "viewExpenses": "Ver transações de despesa",
+    "chartLabel": "Diagrama de fluxo de caixa",
+    "categoryDetails": "Detalhes da categoria",
+    "toggleVariations": "Mostrar/ocultar variações",
+    "comparedWith": "Comparado com {{from}} → {{to}}",
+    "loadingComparison": "Carregando comparação…",
+    "comparisonUnavailable": "Comparação indisponível",
+    "noComparisonPeriod": "Selecione um período para comparar",
+    "allTime": "Todo o período"
+  },
+  "netWorthAllocation": {
+    "title": "Alocação do patrimônio líquido",
+    "description": "Distribuição de ativos e passivos",
+    "tooltip": "Ativos e dívidas exibidos conforme sua participação no total de saldos absolutos. Células vermelhas representam dívidas deduzidas no cálculo do patrimônio líquido.",
+    "noData": "Nenhum dado disponível",
+    "emptyDescription": "Nenhum dado de ativo ou passivo encontrado.",
+    "asset": "Ativo",
+    "liability": "Passivo"
+  },
+  "portfolioPerformance": {
+    "title": "Desempenho da carteira",
+    "subtitle": "Principais métricas e tendências de 30 dias",
+    "metricsForPeriod": "Principais métricas para {{period}}",
+    "empty": "Nenhum dado de desempenho disponível",
+    "emptySub": "Adicione ativos para acompanhar o desempenho da carteira.",
+    "noData": "Sem dados históricos",
+    "labels": {
+      "Total Value": "Valor total",
+      "Unrealized Gain": "Ganho não realizado",
+      "Cost Basis": "Custo de aquisição"
+    },
+    "periodUnavailable": "Retorno do período indisponível: aportes em ativos não são registrados separadamente."
+  },
+  "netWorthTrend": {
+    "title": "Evolução do patrimônio líquido",
+    "periodTrend": "Evolução em {{period}}",
+    "dataPointsDays": "{{count}} pontos de dados em {{days}} dias",
+    "dataPointsDays_one": "{{count}} ponto de dados em {{days}} dias",
+    "dataPointsDays_other": "{{count}} pontos de dados em {{days}} dias",
+    "noComparison": "É necessário mais histórico para calcular uma variação.",
+    "noHistory": "Nenhum dado histórico disponível para exibir a evolução."
+  },
+  "borrowingCapacity": {
+    "missingPayments": "Adicione uma parcela mensal ou os termos completos do empréstimo para cada dívida em aberto para calcular a capacidade de crédito.",
+    "title": "Capacidade de crédito",
+    "subtitle_zero": "Sem histórico de receitas ou despesas",
+    "subtitle_one": "Sem salário registrado · média de receita de 1 mês",
+    "subtitle_other": "Sem salário registrado · média de receita de {{count}} meses",
+    "salarySource": "Último pagamento de salário · {{date}}",
+    "ceiling": "Teto de comprometimento de {{percent}}% da renda",
+    "estimateTerm": {
+      "PERSONAL_LOAN_one": "Empréstimo pessoal · {{count}} ano a {{rate}}% fixo",
+      "PERSONAL_LOAN_other": "Empréstimo pessoal · {{count}} anos a {{rate}}% fixo",
+      "MORTGAGE_one": "Financiamento imobiliário · {{count}} ano a {{rate}}% fixo",
+      "MORTGAGE_other": "Financiamento imobiliário · {{count}} anos a {{rate}}% fixo",
+      "PERSONAL_LOAN_fallback_one": "Empréstimo pessoal · {{count}} ano · taxa fixa padrão de {{rate}}%",
+      "PERSONAL_LOAN_fallback_other": "Empréstimo pessoal · {{count}} anos · taxa fixa padrão de {{rate}}%",
+      "MORTGAGE_fallback_one": "Financiamento imobiliário · {{count}} ano · taxa fixa padrão de {{rate}}%",
+      "MORTGAGE_fallback_other": "Financiamento imobiliário · {{count}} anos · taxa fixa padrão de {{rate}}%"
+    },
+    "totalRepayable": "Total a pagar",
+    "excludedCosts": "excl. taxas e seguros",
+    "available": "Principal estimado",
+    "ratio": "Comprometimento de renda",
+    "monthlyIncome": "Receita mensal",
+    "monthlyExpenses": "Despesas mensais",
+    "monthlyDebt": "Parcelas mensais de dívidas",
+    "recommended": "Nova parcela mensal máxima",
+    "insight": "Insight",
+    "status": {
+      "EXCELLENT": "EXCELENTE",
+      "GOOD": "BOM",
+      "FAIR": "REGULAR",
+      "POOR": "BAIXO",
+      "INSUFFICIENT_DATA": "Dados insuficientes"
+    },
+    "insights": {
+      "excellent": "Excelente situação financeira! Você tem forte capacidade de crédito.",
+      "good": "Boa saúde financeira, com capacidade de crédito moderada disponível.",
+      "fair": "Nível de endividamento regular. Considere reduzir dívidas antes de contratar novos empréstimos.",
+      "poor": "Alto comprometimento de renda com dívidas. Recomenda-se focar na redução do endividamento.",
+      "insufficientData": "Adicione transações de receita e despesa para avaliar sua capacidade de crédito."
+    }
+  },
+  "estimatedInterest": {
+    "title": "Juros estimados",
+    "subtitle": "Juros acumulados em {{period}}",
+    "period": {
+      "1M": "último mês",
+      "1Y": "último ano",
+      "YTD": "acumulado no ano",
+      "default": "período selecionado"
+    },
+    "totalEarned": "Total recebido",
+    "filter": {
+      "label": "Filtrar juros por origem",
+      "all": "Todos",
+      "accounts": "Contas",
+      "liabilities": "Passivos"
+    },
+    "noData": "Nenhum dado de juros disponível para este período.",
+    "projShort": "Proj.",
+    "viewDetails": "Ver detalhes de {{account}}",
+    "projectedCurrentYear": "Projetado para {{year}}"
+  },
+  "assetTypes": {
+    "STOCK": "Ação",
+    "ETF": "ETF",
+    "MUTUAL_FUND": "Fundo de investimento",
+    "BOND": "Título de renda fixa",
+    "CRYPTO": "Criptomoeda",
+    "COMMODITY": "Commodity",
+    "REAL_ESTATE": "Imóveis",
+    "VEHICLE": "Veículo",
+    "JEWELRY": "Joias",
+    "COLLECTIBLE": "Colecionável",
+    "ELECTRONICS": "Eletrônicos",
+    "FURNITURE": "Móveis",
+    "OTHER": "Outro"
+  },
+  "allocationCategories": {
+    "Real_Estate": "Imóveis",
+    "Locked_Capital": "Capital bloqueado",
+    "Cash___Savings": "Dinheiro e poupança",
+    "Equities": "Ações",
+    "Fixed_Income": "Renda fixa",
+    "Crypto": "Criptomoedas",
+    "Commodities": "Commodities",
+    "Other": "Outros",
+    "Other_Assets": "Outros ativos",
+    "Bonds": "Títulos",
+    "Money_Market": "Mercado monetário",
+    "Mortgages": "Financiamentos imobiliários",
+    "Investments": "Investimentos",
+    "Other_Liabilities": "Outros passivos",
+    "Credit_Cards": "Cartões de crédito",
+    "Checking": "Conta corrente",
+    "Savings": "Poupança",
+    "Pension": "Previdência",
+    "Vehicles": "Veículos"
+  },
+  "balanceVariation": {
+    "title": "Variação anual de saldo",
+    "tooltip": "Evolução do saldo ano a ano, desde o ano da sua primeira transação até o mais recente. Mostra o valor total por ano e a variação percentual em relação ao ano anterior.",
+    "noData": "Nenhum dado de saldo anual disponível",
+    "viewNetWorth": "Patrimônio líquido total",
+    "viewAccounts": "Contas individuais",
+    "viewInstitutions": "Instituições",
+    "chartBar": "Gráfico de barras",
+    "chartLine": "Gráfico de linhas",
+    "averageIncrease": "Variação média anual",
+    "perYear": "por ano"
+  }
+}

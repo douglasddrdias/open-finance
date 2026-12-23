@@ -409,7 +409,11 @@ public class AICategorizationService {
                 .distinct()
                 .filter(
                         category ->
-                                java.util.stream.Stream.of(Locale.ENGLISH, Locale.FRENCH)
+                                java.util.stream.Stream.of(
+                                                Locale.ENGLISH,
+                                                Locale.FRENCH,
+                                                org.openfinance.config.LocalizationConfig
+                                                        .PORTUGUESE)
                                         .map(locale -> words(resolveDisplayName(category, locale)))
                                         .anyMatch(
                                                 names ->

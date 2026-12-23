@@ -1,0 +1,32 @@
+{
+  "generic": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado. Tente novamente.",
+    "retry": "Tentar novamente"
+  },
+  "search": {
+    "failed": "Falha na pesquisa",
+    "error": "Verifique sua conexão e tente pesquisar novamente.",
+    "noResults": "Nenhum resultado encontrado",
+    "noResultsDescription": "Nenhum resultado encontrado para \"{{query}}\". Tente outro termo de pesquisa ou ajuste seus filtros.",
+    "found_one": "{{count}} resultado encontrado",
+    "found_other": "{{count}} resultados encontrados",
+    "placeholder": "Pesquise em todos os seus dados financeiros",
+    "types": {
+      "TRANSACTION": "Transações",
+      "ACCOUNT": "Contas",
+      "ASSET": "Ativos",
+      "REAL_ESTATE": "Imóveis",
+      "LIABILITY": "Passivos",
+      "BUDGET": "Orçamentos",
+      "CATEGORY": "Categorias",
+      "RECURRING_TRANSACTION": "Recorrentes",
+      "DEFAULT": "Resultados"
+    }
+  },
+  "profile": {
+    "loadError": "Falha ao carregar o perfil. Tente novamente mais tarde.",
+    "updateError": "Falha ao atualizar o perfil. Tente novamente.",
+    "loading": "Carregando perfil..."
+  }
+}

@@ -12,7 +12,7 @@
  */
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { enUS, fr } from 'date-fns/locale';
+import { enUS, fr, ptBR } from 'date-fns/locale';
 import type { Locale as DateFnsLocale } from 'date-fns';
 import { useQueryClient } from '@tanstack/react-query';
 import apiClient from '@/services/apiClient';
@@ -23,6 +23,7 @@ import type { UserSettings } from '@/types/user';
 const DATE_FNS_LOCALES: Record<string, DateFnsLocale> = {
   en: enUS,
   fr: fr,
+  pt: ptBR,
 };
 
 interface LocaleContextValue {

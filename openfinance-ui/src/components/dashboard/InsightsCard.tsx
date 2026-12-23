@@ -44,7 +44,7 @@ import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
 import { InsightType, InsightPriority, type Insight } from '@/types/insight';
 import { formatDistanceToNow } from 'date-fns';
-import { fr, enUS } from 'date-fns/locale';
+import { fr, enUS, ptBR } from 'date-fns/locale';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -113,7 +113,8 @@ interface InsightItemProps {
 function InsightItem({ insight, onDismiss, onClick, isDismissing, t }: InsightItemProps) {
   const [isExiting, setIsExiting] = useState(false);
   const { i18n } = useTranslation('dashboard');
-  const dateLocale = (i18n.resolvedLanguage ?? i18n.language)?.startsWith('fr') ? fr : enUS;
+  const activeLang = i18n.resolvedLanguage ?? i18n.language;
+  const dateLocale = activeLang?.startsWith('fr') ? fr : activeLang?.startsWith('pt') ? ptBR : enUS;
 
   const handleDismiss = () => {
     setIsExiting(true);
@@ -189,7 +190,8 @@ function InsightItem({ insight, onDismiss, onClick, isDismissing, t }: InsightIt
  */
 export default function InsightsCard() {
   const { t, i18n } = useTranslation('dashboard');
-  const dateLocale = (i18n.resolvedLanguage ?? i18n.language)?.startsWith('fr') ? fr : enUS;
+  const activeLang = i18n.resolvedLanguage ?? i18n.language;
+  const dateLocale = activeLang?.startsWith('fr') ? fr : activeLang?.startsWith('pt') ? ptBR : enUS;
   const { data, isLoading, error, refetch } = useTopInsights(3);
   const insights = data?.insights;
   const generateInsights = useGenerateInsights();

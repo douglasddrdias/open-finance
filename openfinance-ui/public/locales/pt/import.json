@@ -1,0 +1,356 @@
+{
+  "title": "Importar transações",
+  "description": "Envie arquivos de transações das suas instituições financeiras",
+  "supportedFormats": {
+    "title": "Formatos de arquivo compatíveis",
+    "qif": {
+      "name": "QIF (Quicken Interchange Format)",
+      "description": "Exportações do Quicken e de bancos"
+    },
+    "ofx": {
+      "name": "OFX/QFX (Open Financial Exchange)",
+      "description": "Extratos de bancos e emissores de cartão"
+    },
+    "csv": {
+      "name": "CSV (Valores separados por vírgula)",
+      "description": "Transações em linhas de planilha"
+    },
+    "json": {
+      "name": "JSON (Exportação do Skrooge)",
+      "description": "Contas, transferências e transações divididas"
+    }
+  },
+  "howTo": {
+    "title": "Como obter seus arquivos de transações",
+    "intro": "A maioria dos bancos e instituições financeiras permite baixar o histórico de transações em um dos formatos compatíveis:",
+    "steps": [
+      "Acesse o internet banking ou o site da sua instituição financeira",
+      "Vá até o extrato da conta ou histórico de transações",
+      "Procure pelas opções \"Baixar\" ou \"Exportar\"",
+      "Selecione QIF, OFX/QFX, CSV ou JSON do Skrooge como formato de exportação",
+      "Escolha o período desejado",
+      "Baixe o arquivo e envie-o abaixo"
+    ],
+    "stepsNoJson": [
+      "Acesse o internet banking ou o site da sua instituição financeira",
+      "Vá até o extrato da conta ou histórico de transações",
+      "Procure pelas opções \"Baixar\" ou \"Exportar\"",
+      "Selecione QIF, OFX/QFX ou CSV como formato de exportação",
+      "Escolha o período desejado",
+      "Baixe o arquivo e envie-o abaixo"
+    ]
+  },
+  "privacy": "Seus dados financeiros são criptografados e armazenados com segurança. Os arquivos enviados ficam armazenados temporariamente para processamento e são excluídos automaticamente após 24 horas.",
+  "summary": {
+    "title": "Resumo da importação",
+    "ready": "Prontas para importar",
+    "total": "Total de transações",
+    "duplicates": "Possíveis duplicadas",
+    "errors": "Transações com erros",
+    "skipDuplicates": "Ignorar possíveis duplicadas",
+    "confirm": "Confirmar importação",
+    "categorized": "Categorias atribuídas",
+    "file": "Arquivo",
+    "account": "Conta",
+    "transactionsToImport": "Transações para importar",
+    "confirming": "Confirmando importação…",
+    "excluded": "Excluídas: {{duplicates}} duplicadas, {{rules}} ignoradas por regras, {{invalid}} linhas inválidas."
+  },
+  "wizard": {
+    "upload": {
+      "title": "Selecionar arquivos",
+      "description": "Selecione arquivos QIF, OFX/QFX, CSV ou JSON do Skrooge para importar",
+      "descriptionNoJson": "Selecione arquivos QIF, OFX/QFX ou CSV para importar"
+    },
+    "account": {
+      "title": "Selecionar conta",
+      "description": "Escolha a conta para estas transações"
+    },
+    "review": {
+      "title": "Revisar transações",
+      "description": "Revise, categorize e edite as transações antes de importar"
+    },
+    "confirm": {
+      "title": "Confirmar importação",
+      "description": "Revise o resumo da importação e confirme"
+    },
+    "progress": {
+      "title": "Importando",
+      "description": "Processando sua importação"
+    },
+    "cancelConfirm": {
+      "title": "Cancelar importação?",
+      "description": "Você tem uma importação em andamento. Sair agora irá cancelá-la e todas as alterações feitas durante a revisão serão perdidas.",
+      "stay": "Permanecer",
+      "leave": "Sair mesmo assim",
+      "failed": "Falha ao cancelar. Tente novamente."
+    },
+    "accountSelection": {
+      "description": "Escolha uma conta para estas transações ou deixe em branco para criar uma nova.",
+      "matched": "Conta identificada automaticamente:",
+      "matchedSuffix": "foi pré-selecionada abaixo. Você pode alterá-la se necessário.",
+      "detected": "Conta detectada, mas sem correspondência:",
+      "detectedSuffix": "Selecione uma conta existente abaixo ou deixe em branco para que uma nova conta chamada “{{name}}” seja criada automaticamente.",
+      "noneFound": "Nenhuma informação de conta foi encontrada no arquivo. Selecione uma conta existente abaixo ou deixe em branco para que uma nova conta chamada “{{name}}” seja criada automaticamente.",
+      "parsing": "Procurando dados da conta no seu arquivo…",
+      "uploadFailed": "Falha no envio",
+      "uploadFailedDesc": "Não foi possível iniciar a importação. Verifique sua conexão e tente novamente.",
+      "parsingFailed": "Não foi possível ler este arquivo",
+      "parsingFailedDesc": "Verifique o formato do arquivo ou exporte uma nova cópia e tente novamente.",
+      "startOver": "Recomeçar",
+      "applying": "Aplicando conta…",
+      "autoCreateLabel": "Criar automaticamente: \"{{name}}\"",
+      "leaveBlank": "Deixe em branco para criar automaticamente",
+      "label": "Conta"
+    },
+    "openingDateNotice": "Se uma transação importada for anterior à data de abertura da conta, essa data será ajustada para trás para incluir a transação no histórico de saldo.",
+    "files": {
+      "description": "Verifique a conta associada a cada arquivo e altere se necessário. Todas as transações aparecerão juntas na próxima etapa.",
+      "transactions_one": "{{count}} transação",
+      "transactions_other": "{{count}} transações",
+      "accountFor": "Conta para {{name}}",
+      "title": "Selecionar contas"
+    }
+  },
+  "upload": {
+    "dropHere": "Solte seus arquivos aqui",
+    "orBrowse": "ou clique para selecionar",
+    "browse": "Selecionar arquivos",
+    "acceptedFormats": "Formatos aceitos: {{formats}}",
+    "maxSize": "Tamanho máximo por arquivo: {{size}}MB",
+    "uploading": "Enviando...",
+    "validating": "Verificando seu arquivo…",
+    "success": "Envio concluído!",
+    "successDesc": "Seu arquivo está pronto para importar.",
+    "uploadAnother": "Enviar outro arquivo",
+    "failed": "Falha no envio",
+    "tryAgain": "Tentar novamente",
+    "removeFile": "Remover arquivo",
+    "invalidFormat": "Formato de arquivo inválido. Formatos aceitos: {{formats}}",
+    "fileTooLarge": "O tamanho do arquivo excede o limite de {{max}}MB ({{actual}}MB)",
+    "fileEmpty": "Este arquivo está vazio. Escolha outro arquivo.",
+    "selected_one": "{{count}} arquivo selecionado",
+    "selected_other": "{{count}} arquivos selecionados",
+    "batchHint": "Todos os arquivos são enviados juntos. Verifique as contas associadas e revise todas as transações em uma única prévia.",
+    "startBatch": "Iniciar importação",
+    "addFiles": "Adicionar arquivos",
+    "removeNamedFile": "Remover {{name}}"
+  },
+  "review": {
+    "loadingTitle": "Preparando suas transações para revisão",
+    "loadingDescription": "Você poderá conferir categorias e possíveis duplicadas.",
+    "autoAssignedCount": "Transações categorizadas automaticamente ({{count}})",
+    "autoAssignedDescription": "Verifique as categorias abaixo e altere as que não se encaixarem.",
+    "adjustAny": "Você pode alterar qualquer categoria abaixo.",
+    "categorizationHint": "Transações sem categoria ({{count}})",
+    "stats": {
+      "transactions": "transações",
+      "categorized": "categorizadas",
+      "duplicates_one": "duplicada",
+      "duplicates_other": "duplicadas",
+      "errors_one": "erro",
+      "errors_other": "erros",
+      "transactions_one": "transação",
+      "transactions_other": "transações"
+    },
+    "filters": {
+      "all": "Todas",
+      "duplicates": "Duplicadas ({{count}})",
+      "errors": "Erros ({{count}})",
+      "uncategorized": "Sem categoria ({{count}})",
+      "viewThese": "Ver estas",
+      "showAll": "Mostrar todas"
+    },
+    "mappings": {
+      "title": "Atribuições de categorias ({{count}} categorias únicas)",
+      "notMapped": "nenhuma categoria selecionada",
+      "help": "Confirme a importação para aplicar suas escolhas. Transações sem correspondência ficarão sem categoria."
+    },
+    "categoryAssignments": {
+      "title": "Atribuições de categorias ({{count}} categorias únicas)",
+      "notMapped": "nenhuma categoria selecionada",
+      "footer": "As categorias selecionadas são reutilizadas. Novas categorias são criadas apenas para as transações importadas.",
+      "title_one": "Atribuições de categorias ({{count}} categoria única)",
+      "title_other": "Atribuições de categorias ({{count}} categorias únicas)"
+    },
+    "bulk": {
+      "selected": "{{count}} selecionadas",
+      "setCategory": "Definir categoria...",
+      "setPayee": "Definir favorecido...",
+      "applyTo": "Aplicar a {{count}}"
+    },
+    "bulkAction": {
+      "clearDescription": "Limpar descrição",
+      "clearNotes": "Limpar observações",
+      "nativeAmounts": "O valor se aplica na moeda de cada linha.",
+      "transferAmounts": "Editar um lado atualiza a transferência correspondente. Selecionar ambos mantém seus sinais opostos.",
+      "selected": "{{count}} selecionadas",
+      "setCategory": "Definir categoria...",
+      "setPayee": "Definir favorecido...",
+      "applyButton": "Aplicar a {{count}}",
+      "addTags": "Adicionar tags, separadas por vírgula"
+    },
+    "table": {
+      "sharedTransferAmount": "Também atualiza o valor da transferência correspondente.",
+      "sharedTransferDirection": "Alterar o sinal também inverte a transferência correspondente.",
+      "noMatches": "Nenhuma transação corresponde ao filtro selecionado.",
+      "noResults": "Nenhuma transação corresponde ao filtro selecionado.",
+      "assign": "+ Atribuir",
+      "noCategory": "Sem categoria",
+      "selectAll": "Selecionar todas",
+      "date": "Data",
+      "payee": "Favorecido",
+      "amount": "Valor",
+      "category": "Categoria",
+      "description": "Descrição",
+      "notes": "Observações",
+      "status": "Status",
+      "validationErrors": "O que corrigir",
+      "splitLines": "Linhas de divisão",
+      "missingDate": "Data ausente",
+      "missingAmount": "Valor ausente",
+      "source": "Arquivo / Conta"
+    },
+    "autoAssignedCount_one": "{{count}} transação categorizada automaticamente.",
+    "autoAssignedCount_other": "{{count}} transações categorizadas automaticamente.",
+    "categorizationHint_one": "{{count}} transação ainda está sem categoria.",
+    "categorizationHint_other": "{{count}} transações ainda estão sem categoria.",
+    "labels": {
+      "mapExisting": "Mapear para existente",
+      "willCreate": "Será criada",
+      "duplicate": "Duplicada",
+      "error": "Erro",
+      "matched": "Correspondida",
+      "ai": "IA",
+      "skipped": "Ignorada",
+      "split": "Dividida",
+      "toCreate_one": "{{count}} a criar",
+      "toCreate_other": "{{count}} a criar"
+    },
+    "actions": {
+      "mapExisting": "Mapear para uma categoria existente",
+      "keepNew": "Cancelar — manter como será criada",
+      "removeSelected": "Remover selecionadas da importação",
+      "clearSelection": "Limpar seleção",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "edit": "Editar transação",
+      "hideErrors": "Ocultar erros",
+      "showErrors": "Mostrar erros",
+      "collapse": "Recolher",
+      "expandSplits": "Expandir divisões",
+      "selectTransaction": "Selecionar transação {{number}}"
+    },
+    "aiUnavailable": "Não foi possível gerar sugestões de IA para algumas transações. Você pode escolher as categorias manualmente e continuar a importação.",
+    "aiProcessing": "Categorização por IA em andamento ({{current}}/{{total}})...",
+    "aiProcessingDescription": "Sugerindo categorias para as transações restantes. Isso pode levar alguns minutos.",
+    "details": {
+      "editCategories": "Editar categorias da divisão",
+      "title": "Tags e divisões",
+      "tags": "Tags da transação",
+      "tagPlaceholder": "Digite uma tag",
+      "splitAmounts": "Informe pelo menos dois valores positivos para a divisão, com até 18 casas decimais.",
+      "tagLength": "Use até 50 caracteres por tag e 500 caracteres no total."
+    }
+  },
+  "progress": {
+    "preparing": "Preparando importação...",
+    "parsing": "Lendo transações…",
+    "importing": "Importando transações ({{current}}/{{total}})...",
+    "success": "Importação concluída com sucesso!",
+    "failed": "Falha na importação",
+    "cancelled": "Importação cancelada",
+    "processing": "Processando...",
+    "skipped": "{{count}} linhas ignoradas devido a duplicadas, regras ou informações ausentes ou incorretas.",
+    "viewTransactions": "Ver transações",
+    "completedAt": "Concluída em {{date}}",
+    "stats": {
+      "total": "Total",
+      "imported": "Importadas",
+      "duplicates": "Duplicadas",
+      "errors": "Erros"
+    },
+    "finalizing": "Finalizando importação...",
+    "pendingCommit": "As alterações são salvas quando a importação é concluída.",
+    "failedHelp": "Verifique o arquivo e a conta selecionada e tente importar novamente."
+  },
+  "validation": {
+    "dateRequired": "A data da transação é obrigatória",
+    "amountRequired": "O valor da transação é obrigatório",
+    "amountZero": "O valor da transação não pode ser zero",
+    "dateFuture": "A data da transação não pode estar no futuro",
+    "splitInvalid": "Divisão inválida: informe pelo menos dois valores positivos cujo total corresponda à transação. Corrija a transação ou sua regra de divisão antes de importar esta linha.",
+    "ruleActionInvalid": "Uma regra correspondida possui uma ação incompleta ou inválida. Edite a regra e importe este arquivo novamente.",
+    "ruleConditionInvalid": "A regra \"{{rule}}\" usa um operador incompatível com sua condição. Edite ou desative a regra e importe este arquivo novamente."
+  },
+  "categoryMapping": {
+    "title": "Mapear categorias",
+    "description": "Mapeie as categorias importadas para suas categorias existentes",
+    "unmapped": "{{count}} sem mapeamento",
+    "selectCategory": "Selecionar categoria...",
+    "createNew": "+ Criar nova categoria",
+    "skip": "Ignorar (sem categoria)",
+    "createNewTitle": "Criar nova categoria",
+    "mappedTo": "Usar categoria",
+    "notMapped": "Nenhuma categoria selecionada",
+    "unknown": "Desconhecida",
+    "createDialogTitle": "Criar nova categoria",
+    "categoryName": "Nome da categoria",
+    "enterCategoryName": "Digite o nome da categoria",
+    "type": "Tipo",
+    "expense": "Despesa",
+    "income": "Receita",
+    "cancel": "Cancelar",
+    "createCategory": "Criar categoria",
+    "summaryFound": "categorias únicas encontradas.",
+    "summaryMapped": "mapeadas",
+    "summaryUnmapped": "sem mapeamento",
+    "summaryNote": "Categorias sem mapeamento não serão atribuídas às transações. Você pode ignorá-las ou criar novas categorias."
+  },
+  "errors": {
+    "session": "Não foi possível carregar esta importação. Você pode iniciar uma nova importação ou tentar carregar esta página novamente.",
+    "start": "Não foi possível iniciar a importação. Tente novamente ou selecione outro arquivo.",
+    "account": "Não foi possível salvar a conta selecionada. Tente novamente.",
+    "reviewSave": "Não foi possível salvar sua revisão. Suas edições ainda estão aqui; tente novamente.",
+    "confirm": "Não foi possível confirmar a importação. Sua revisão foi preservada. Tente novamente."
+  },
+  "skroogeRules": {
+    "title": "Regras do Skrooge",
+    "preview": "{{source}} regras de origem: {{ready}} regras do Open Finance prontas, {{skipped}} regras de origem ignoradas.",
+    "stats": {
+      "source": "Regras de origem",
+      "imported": "Regras importadas",
+      "existing": "Já existentes",
+      "skipped": "Regras de origem ignoradas"
+    },
+    "scope": "As regras são salvas na confirmação e usadas em futuras importações. O Open Finance aplica a primeira regra correspondente.",
+    "details": "Revisar regras importadas",
+    "rule": "Regra {{id}}",
+    "warnings": {
+      "importScope": "Esta regra só será executada quando você importar transações.",
+      "unsupportedAction": "Ignorada porque uma ação, como definir método de pagamento, não é compatível.",
+      "unsupportedCondition": "Ignorada porque uma condição não é compatível.",
+      "emptyCondition": "Ignorada porque não há condições utilizáveis.",
+      "invalidXml": "Não foi possível ler esta regra. Verifique-a no Skrooge e exporte novamente.",
+      "unresolvedCategory": "Ignorada porque a categoria não foi encontrada."
+    }
+  },
+  "skroogeInterest": {
+    "title": "Configurações de juros do Skrooge",
+    "preview": "{{source}} taxas encontradas · {{ready}} prontas para importar · {{skipped}} ignoradas",
+    "scope": "O histórico de taxas, as datas-valor de crédito/débito e as bases de cálculo são importados. O cálculo de juros é habilitado nas contas correspondentes. Taxas existentes com um valor diferente na mesma data são mantidas.",
+    "details": "Revisar avisos da importação de juros",
+    "rate": "Taxa #{{id}}",
+    "stats": {
+      "source": "Total",
+      "imported": "Importadas ou atualizadas",
+      "existing": "Já existentes",
+      "skipped": "Ignoradas"
+    },
+    "warnings": {
+      "unsupported": "Taxa ignorada. Verifique as configurações de juros no Skrooge.",
+      "accountMissing": "Não foi possível associar a conta de origem.",
+      "conflict": "Já existe uma taxa diferente para esta data de vigência; ela foi mantida."
+    }
+  }
+}

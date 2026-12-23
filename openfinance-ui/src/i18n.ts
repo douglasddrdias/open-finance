@@ -14,7 +14,8 @@ export const i18nReady = i18n.isInitialized
       .use(initReactI18next) // Wire to React
       .init({
         fallbackLng: 'en',
-        supportedLngs: ['en', 'fr'],
+        supportedLngs: ['en', 'fr', 'pt'],
+        load: 'languageOnly',
         defaultNS: 'common',
         ns: [
           'common',
@@ -59,7 +60,7 @@ export const i18nReady = i18n.isInitialized
           escapeValue: false, // React already escapes
         },
         // Preload all namespaces for the current language to avoid delays
-        preload: ['en', 'fr'],
+        preload: ['en', 'fr', 'pt'],
         // Suppress the "Locize" support banner in test console output
         showSupportNotice: false,
         // Development: log missing keys (never during tests — too noisy)

@@ -56,7 +56,11 @@ export function formatDate(date: string | Date, dateFormat?: string, timeZone?: 
   // Ensures default rendering is aware of the user's localized session (e.g. FR)
   const inferredLocale = (() => {
     try {
-      return i18next.language?.startsWith('fr') ? 'fr-FR' : 'en-US';
+      return i18next.language?.startsWith('fr')
+        ? 'fr-FR'
+        : i18next.language?.startsWith('pt')
+          ? 'pt-BR'
+          : 'en-US';
     } catch {
       return 'en-US';
     }
