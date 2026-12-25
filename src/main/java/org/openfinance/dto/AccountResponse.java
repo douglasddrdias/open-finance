@@ -107,6 +107,15 @@ public class AccountResponse {
     /** The period on which interest is compounded. */
     private org.openfinance.entity.InterestPeriod interestPeriod;
 
+    /** Credit limit for CREDIT_CARD accounts (nullable). */
+    private BigDecimal creditLimit;
+
+    /** Day of month (1-31) when the credit card statement closes. */
+    private Integer statementClosingDay;
+
+    /** Day of month (1-31) when the credit card statement is due. */
+    private Integer statementDueDay;
+
     // === Currency Conversion Fields (Requirement REQ-2.1) ===
 
     /**

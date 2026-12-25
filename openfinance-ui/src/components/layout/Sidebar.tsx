@@ -52,6 +52,7 @@ const BASE_NAV_ITEMS: NavItem[] = [
     href: '/institutions',
     children: [
       { labelKey: 'accounts', icon: Wallet, href: '/accounts' },
+      { labelKey: 'creditCards', icon: CreditCard, href: '/credit-cards' },
       { labelKey: 'assets', icon: TrendingUp, href: '/assets' },
       { labelKey: 'realEstate', icon: Building2, href: '/real-estate' },
       { labelKey: 'liabilities', icon: CreditCard, href: '/liabilities' },

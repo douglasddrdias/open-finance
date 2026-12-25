@@ -30,6 +30,7 @@ import org.openfinance.service.parser.OfxParser;
 import org.openfinance.service.parser.QifParser;
 import org.openfinance.service.parser.SkroogeJsonParser;
 import org.openfinance.service.parser.pdf.PdfStatementParserService;
+import org.openfinance.service.parser.xlsx.XlsxStatementParserService;
 
 /** Parses one source without persisting a separate session or changing import lifecycle state. */
 @RequiredArgsConstructor
@@ -41,6 +42,7 @@ final class ImportFileParser {
     private final CsvParser csvParser;
     private final SkroogeJsonParser skroogeJsonParser;
     private final PdfStatementParserService pdfStatementParserService;
+    private final XlsxStatementParserService xlsxStatementParserService;
     private final UserRepository userRepository;
     private final UserSettingsRepository userSettingsRepository;
     private final AccountRepository accountRepository;
@@ -110,7 +112,21 @@ final class ImportFileParser {
                         result.getTransactions(),
                         result.getLedgerBalance(),
                         result.getLedgerBalances(),
-                        result.getCurrency() != null ? result.getCurrency() : currency);
+                        result.getCurrency() != null ? result.getCurrency() : currency,
+                        result.getStatementMetadata());
+            }
+            case "XLSX" -> {
+                if (xlsxStatementParserService == null) {
+                    throw new IllegalArgumentException("XLSX import parser is not configured");
+                }
+                ImportParseResult result =
+                        xlsxStatementParserService.parseFile(input, name, context);
+                yield statement(
+                        result.getTransactions(),
+                        result.getLedgerBalance(),
+                        result.getLedgerBalances(),
+                        result.getCurrency() != null ? result.getCurrency() : currency,
+                        result.getStatementMetadata());
             }
             default -> throw new IllegalArgumentException(
                     "Unsupported file format: " + session.getFileFormat());
@@ -122,14 +138,23 @@ final class ImportFileParser {
             BigDecimal balance,
             Map<String, BigDecimal> balances,
             String currency) {
-        return new ParsedFile(
-                rows,
-                balance,
-                currency,
-                Map.of(
-                        "ledgerBalances", balances == null ? Map.of() : balances,
-                        "statementNetAmounts", ImportStatementPositions.netAmounts(rows),
-                        "statementOpeningDates", ImportStatementPositions.openingDates(rows)));
+        return statement(rows, balance, balances, currency, null);
+    }
+
+    private ParsedFile statement(
+            List<ImportedTransaction> rows,
+            BigDecimal balance,
+            Map<String, BigDecimal> balances,
+            String currency,
+            ImportParseResult.StatementMetadata statementMetadata) {
+        Map<String, Object> extra = new HashMap<>();
+        extra.put("ledgerBalances", balances == null ? Map.of() : balances);
+        extra.put("statementNetAmounts", ImportStatementPositions.netAmounts(rows));
+        extra.put("statementOpeningDates", ImportStatementPositions.openingDates(rows));
+        if (statementMetadata != null) {
+            extra.put("statementMetadata", statementMetadata);
+        }
+        return new ParsedFile(rows, balance, currency, extra);
     }
 
     private String defaultCurrency(Long userId) {

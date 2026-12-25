@@ -105,6 +105,10 @@
     "createAccount": "Criar Conta",
     "updateAccount": "Atualizar Conta",
     "cancel": "Cancelar",
+    "creditCardSettings": "Configurações de fatura do cartão",
+    "creditLimit": "Limite de crédito",
+    "statementClosingDay": "Dia de fechamento",
+    "statementDueDay": "Dia de vencimento",
     "types": {
       "CHECKING": "Conta corrente",
       "SAVINGS": "Poupança",
@@ -135,7 +139,9 @@
     "totalEarned": "Total ganho",
     "cash": "Dinheiro",
     "holdings": "Posições",
-    "totalValue": "Valor total"
+    "totalValue": "Valor total",
+    "creditLimit": "Limite de crédito",
+    "viewStatement": "Ver fatura"
   },
   "detail": {
     "currentBalance": "Saldo Atual",
@@ -222,7 +228,8 @@
     "taxRateMustBePositive": "A alíquota de imposto deve ser positiva",
     "taxRateMax": "A alíquota de imposto não pode exceder 100",
     "effectiveDateRequired": "A data de vigência é obrigatória",
-    "duplicateName": "Já existe uma conta com este nome"
+    "duplicateName": "Já existe uma conta com este nome",
+    "statementDayRange": "O dia deve estar entre 1 e 31"
   },
   "allAccountsTotal": "Todas as contas · {{currency}}",
   "totalUnavailable": "Total indisponível: alguns saldos não puderam ser convertidos.",

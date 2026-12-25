@@ -266,10 +266,12 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                                         : "Cartão " + currentCardLastFour);
                     }
 
+                    Integer currentParcel = null;
+                    Integer totalParcels = null;
                     Matcher installmentMatcher = INSTALLMENT_PATTERN.matcher(rawDescription);
                     if (installmentMatcher.find()) {
-                        int currentParcel = Integer.parseInt(installmentMatcher.group(1));
-                        int totalParcels = Integer.parseInt(installmentMatcher.group(2));
+                        currentParcel = Integer.parseInt(installmentMatcher.group(1));
+                        totalParcels = Integer.parseInt(installmentMatcher.group(2));
                         tags.add("parcelado");
                         memoParts.add("Parcela " + currentParcel + "/" + totalParcels);
                     }
@@ -310,6 +312,10 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                                     .qifAccountType("CCard")
                                     .institutionName(INSTITUTION_NAME)
                                     .paymentMethod("CREDIT_CARD")
+                                    .statementReferenceMonth(
+                                            referenceMonth != null ? referenceMonth.toString() : null)
+                                    .installmentNumber(currentParcel)
+                                    .installmentTotal(totalParcels)
                                     .lineNumber(globalLineNumber)
                                     .rawData(line)
                                     .sourceFileName(document.fileName())
@@ -321,11 +327,42 @@ public class BbOurocardPdfParser implements PdfStatementParser {
             }
         }
 
+        LocalDate dueDate = detectDueDate(document);
+        ImportParseResult.StatementMetadata statementMetadata =
+                ImportParseResult.StatementMetadata.builder()
+                        .referenceMonth(referenceMonth != null ? referenceMonth.toString() : null)
+                        .dueDate(dueDate)
+                        .declaredTotal(totalFatura != null ? totalFatura.abs() : null)
+                        .openStatement(Boolean.FALSE)
+                        .build();
+
         return ImportParseResult.builder()
                 .transactions(transactions)
                 .currency(CURRENCY_BRL)
                 .ledgerBalance(totalFatura != null ? totalFatura.negate() : null)
+                .statementMetadata(statementMetadata)
                 .build();
+    }
+
+    private LocalDate detectDueDate(PdfDocumentText document) {
+        if (document == null || document.fullText() == null) {
+            return null;
+        }
+        Matcher refMatcher = STATEMENT_REF_DATE_PATTERN.matcher(document.fullText());
+        while (refMatcher.find()) {
+            String matched = refMatcher.group(0).toLowerCase(Locale.ROOT);
+            if (matched.contains("vencimento")) {
+                int day = Integer.parseInt(refMatcher.group(1));
+                int month = Integer.parseInt(refMatcher.group(2));
+                int year = Integer.parseInt(refMatcher.group(3));
+                try {
+                    return LocalDate.of(year, month, day);
+                } catch (Exception ignored) {
+                    return null;
+                }
+            }
+        }
+        return null;
     }
 
     private void validateCardSubtotal(

@@ -105,6 +105,10 @@
     "createAccount": "Create Account",
     "updateAccount": "Update Account",
     "cancel": "Cancel",
+    "creditCardSettings": "Credit card billing settings",
+    "creditLimit": "Credit limit",
+    "statementClosingDay": "Closing day",
+    "statementDueDay": "Due day",
     "types": {
       "CHECKING": "Checking",
       "SAVINGS": "Savings",
@@ -135,7 +139,9 @@
     "totalEarned": "Total earned",
     "cash": "Cash",
     "holdings": "Holdings",
-    "totalValue": "Total value"
+    "totalValue": "Total value",
+    "creditLimit": "Credit limit",
+    "viewStatement": "View statement"
   },
   "detail": {
     "currentBalance": "Current Balance",
@@ -222,7 +228,8 @@
     "taxRateMustBePositive": "Tax rate must be positive",
     "taxRateMax": "Tax rate cannot exceed 100",
     "effectiveDateRequired": "Effective date is required",
-    "duplicateName": "An account with this name already exists"
+    "duplicateName": "An account with this name already exists",
+    "statementDayRange": "Day must be between 1 and 31"
   },
   "allAccountsTotal": "All accounts · {{currency}}",
   "totalUnavailable": "Total unavailable: some balances could not be converted.",

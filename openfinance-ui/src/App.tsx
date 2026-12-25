@@ -20,6 +20,7 @@ import './index.css';
 // ---------------------------------------------------------------------------
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const AccountsPage = lazy(() => import('./pages/AccountsPage'));
+const CreditCardsPage = lazy(() => import('./pages/CreditCardsPage'));
 const BankConnectionsPage = lazy(() => import('./pages/BankConnectionsPage'));
 const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
 const AssetsPage = lazy(() => import('./pages/AssetsPage'));
@@ -142,6 +143,14 @@ function App() {
                               element={
                                 <ProtectedRoute>
                                   <AccountsPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path={ROUTES.CREDIT_CARDS}
+                              element={
+                                <ProtectedRoute>
+                                  <CreditCardsPage />
                                 </ProtectedRoute>
                               }
                             />

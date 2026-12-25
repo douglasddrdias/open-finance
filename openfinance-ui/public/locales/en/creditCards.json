@@ -1,0 +1,81 @@
+{
+  "title": "Credit Cards & Statements",
+  "subtitle": "Track billing cycles, credit limits, payments, and future installments",
+  "emptyTitle": "No credit card accounts yet",
+  "emptyDescription": "Create an account of type Credit Card to manage statements, credit limits, and installments.",
+  "createCard": "Go to Accounts",
+  "importStatement": "Import statement",
+  "selectCard": "Select card",
+  "limit": {
+    "title": "Credit Limit",
+    "available": "Available",
+    "used": "Used",
+    "currentDebt": "Current debt",
+    "futureInstallments": "Future installments",
+    "notConfigured": "Limit not configured",
+    "configureHint": "Edit the account to set limit, closing day, and due day."
+  },
+  "cycle": {
+    "statement": "Statement",
+    "previous": "Previous cycle",
+    "next": "Next cycle",
+    "period": "Period",
+    "closingDate": "Closing date",
+    "dueDate": "Due date",
+    "bestPurchaseDate": "Best purchase day",
+    "futureBadge": "Future cycle",
+    "purchases": "Purchases",
+    "credits": "Credits / Refunds",
+    "total": "Statement total",
+    "projectedTotal": "Projected total",
+    "paid": "Paid",
+    "remaining": "Remaining"
+  },
+  "status": {
+    "OPEN": "Open",
+    "CLOSED": "Closed",
+    "PARTIALLY_PAID": "Partially paid",
+    "PAID": "Paid",
+    "OVERDUE": "Overdue"
+  },
+  "actions": {
+    "payStatement": "Pay statement",
+    "closeStatement": "Close statement",
+    "reopenStatement": "Reopen statement",
+    "unlinkPayment": "Unlink"
+  },
+  "transactions": {
+    "title": "Statement entries",
+    "empty": "No entries in this billing cycle yet.",
+    "date": "Date",
+    "description": "Description",
+    "category": "Category",
+    "installment": "Installment",
+    "amount": "Amount",
+    "projectedBadge": "Projected",
+    "parcelLabel": "Installment {{current}}/{{total}}"
+  },
+  "payments": {
+    "title": "Applied payments",
+    "empty": "No payments linked to this statement yet.",
+    "dialogTitle": "Pay statement {{month}}",
+    "tabNew": "New payment",
+    "tabLink": "Link existing transaction",
+    "sourceAccount": "Source account",
+    "selectSourceAccount": "Choose an account",
+    "amount": "Amount",
+    "fullAmount": "Full remaining",
+    "paymentDate": "Payment date",
+    "notes": "Notes (optional)",
+    "confirmPay": "Confirm payment",
+    "confirmLink": "Link payment",
+    "noCandidates": "No unlinked credit transactions found around this statement's due date.",
+    "cancel": "Cancel"
+  },
+  "commitments": {
+    "title": "Upcoming installment commitments",
+    "empty": "No future installments projected.",
+    "installmentsCount_one": "{{count}} installment",
+    "installmentsCount_other": "{{count}} installments"
+  }
+}

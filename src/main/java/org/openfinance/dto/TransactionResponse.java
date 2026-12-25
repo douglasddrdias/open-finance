@@ -307,4 +307,16 @@ public class TransactionResponse {
      * <p>Requirement REQ-9.1: isConverted flag semantics
      */
     private Boolean isConverted;
+
+    /** Optional linked credit card statement ID. */
+    private Long statementId;
+
+    /** Optional installment group identifier. */
+    private String installmentGroupId;
+
+    /** Current installment index (1-based). */
+    private Integer installmentNumber;
+
+    /** Total number of installments. */
+    private Integer installmentTotal;
 }

@@ -246,6 +246,15 @@ public class ImportedTransaction {
      */
     @Builder.Default private boolean openingBalance = false;
 
+    /** Billing reference month (YYYY-MM) for credit card statement imports. */
+    private String statementReferenceMonth;
+
+    /** Current installment number (1-based) for credit card installment purchases. */
+    private Integer installmentNumber;
+
+    /** Total installments for credit card installment purchases. */
+    private Integer installmentTotal;
+
     /**
      * Source operation ID grouping suboperations into a single logical operation (e.g., Skrooge CSV
      * "idtransaction" column). Used by the CSV parser to merge split suboperations before returning

@@ -621,4 +621,60 @@ public interface TransactionRepository
             "SELECT t FROM Transaction t WHERE t.userId = :userId AND t.isDeleted = false AND (t.accountId = :accountId OR t.toAccountId = :accountId)")
     List<Transaction> findActiveForAccountDeletion(
             @Param("accountId") Long accountId, @Param("userId") Long userId);
+
+    List<Transaction> findByUserIdAndStatementIdAndIsDeletedFalseOrderByDateDescIdDesc(
+            Long userId, Long statementId);
+
+    List<Transaction> findByUserIdAndStatementIdInAndIsDeletedFalse(
+            Long userId, List<Long> statementIds);
+
+    List<Transaction> findByUserIdAndTransferId(Long userId, String transferId);
+
+    @Query(
+            """
+            SELECT t FROM Transaction t
+            WHERE t.userId = :userId
+              AND t.accountId = :accountId
+              AND t.isDeleted = false
+              AND t.installmentNumber IS NOT NULL
+              AND t.installmentTotal IS NOT NULL
+              AND t.installmentTotal > 1
+            ORDER BY t.date DESC, t.id DESC
+            """)
+    List<Transaction> findInstallmentTransactionsForAccount(
+            @Param("userId") Long userId, @Param("accountId") Long accountId);
+
+    @Query(
+            """
+            SELECT t FROM Transaction t
+            WHERE t.userId = :userId
+              AND t.accountId = :accountId
+              AND t.isDeleted = false
+              AND t.statementId IS NULL
+              AND t.date >= :periodStart
+              AND t.date <= :periodEnd
+            ORDER BY t.date DESC, t.id DESC
+            """)
+    List<Transaction> findUnassignedForAccountInPeriod(
+            @Param("userId") Long userId,
+            @Param("accountId") Long accountId,
+            @Param("periodStart") LocalDate periodStart,
+            @Param("periodEnd") LocalDate periodEnd);
+
+    @Query(
+            """
+            SELECT t FROM Transaction t
+            WHERE t.userId = :userId
+              AND t.isDeleted = false
+              AND t.accountId = :accountId
+              AND t.type = org.openfinance.entity.TransactionType.INCOME
+              AND t.date >= :fromDate
+              AND t.date <= :toDate
+            ORDER BY t.date DESC, t.id DESC
+            """)
+    List<Transaction> findCardCreditsInWindow(
+            @Param("userId") Long userId,
+            @Param("accountId") Long accountId,
+            @Param("fromDate") LocalDate fromDate,
+            @Param("toDate") LocalDate toDate);
 }

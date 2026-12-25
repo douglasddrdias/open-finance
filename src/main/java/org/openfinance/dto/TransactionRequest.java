@@ -306,6 +306,21 @@ public class TransactionRequest {
      *
      * @return true when at most one of liabilityId / realEstateId / assetId is set
      */
+    /** Optional explicit credit card statement ID. */
+    private Long statementId;
+
+    /** Optional installment group identifier. */
+    @Size(max = 64)
+    private String installmentGroupId;
+
+    /** Optional current installment number (1-based). */
+    @jakarta.validation.constraints.Min(1)
+    private Integer installmentNumber;
+
+    /** Optional total number of installments. */
+    @jakarta.validation.constraints.Min(1)
+    private Integer installmentTotal;
+
     @AssertTrue(message = "{transaction.movement.singleInstrument}")
     private boolean isSingleInstrumentCoherent() {
         int linked = 0;

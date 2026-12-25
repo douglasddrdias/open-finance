@@ -16,6 +16,7 @@ import authEn from '../../public/locales/en/auth.json';
 import navigationEn from '../../public/locales/en/navigation.json';
 import dashboardEn from '../../public/locales/en/dashboard.json';
 import accountsEn from '../../public/locales/en/accounts.json';
+import creditCardsEn from '../../public/locales/en/creditCards.json';
 import bankEn from '../../public/locales/en/bank.json';
 import transactionsEn from '../../public/locales/en/transactions.json';
 import assetsEn from '../../public/locales/en/assets.json';
@@ -42,6 +43,7 @@ import authFr from '../../public/locales/fr/auth.json';
 import navigationFr from '../../public/locales/fr/navigation.json';
 import dashboardFr from '../../public/locales/fr/dashboard.json';
 import accountsFr from '../../public/locales/fr/accounts.json';
+import creditCardsFr from '../../public/locales/fr/creditCards.json';
 import bankFr from '../../public/locales/fr/bank.json';
 import transactionsFr from '../../public/locales/fr/transactions.json';
 import assetsFr from '../../public/locales/fr/assets.json';
@@ -69,6 +71,7 @@ import authPt from '../../public/locales/pt/auth.json';
 import navigationPt from '../../public/locales/pt/navigation.json';
 import dashboardPt from '../../public/locales/pt/dashboard.json';
 import accountsPt from '../../public/locales/pt/accounts.json';
+import creditCardsPt from '../../public/locales/pt/creditCards.json';
 import bankPt from '../../public/locales/pt/bank.json';
 import transactionsPt from '../../public/locales/pt/transactions.json';
 import assetsPt from '../../public/locales/pt/assets.json';
@@ -132,6 +135,7 @@ i18n.use(initReactI18next).init({
       navigation: navigationEn,
       dashboard: dashboardEn,
       accounts: accountsEn,
+      creditCards: creditCardsEn,
       bank: bankEn,
       transactions: transactionsEn,
       assets: assetsEn,
@@ -160,6 +164,7 @@ i18n.use(initReactI18next).init({
       navigation: navigationFr,
       dashboard: dashboardFr,
       accounts: accountsFr,
+      creditCards: creditCardsFr,
       bank: bankFr,
       transactions: transactionsFr,
       assets: assetsFr,
@@ -188,6 +193,7 @@ i18n.use(initReactI18next).init({
       navigation: navigationPt,
       dashboard: dashboardPt,
       accounts: accountsPt,
+      creditCards: creditCardsPt,
       bank: bankPt,
       transactions: transactionsPt,
       assets: assetsPt,

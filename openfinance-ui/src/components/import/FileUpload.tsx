@@ -22,7 +22,7 @@ interface FileUploadProps {
   acceptedFormats?: string[];
 }
 
-const DEFAULT_ACCEPTED_FORMATS = ['.qif', '.ofx', '.qfx', '.csv', '.json', '.pdf'];
+const DEFAULT_ACCEPTED_FORMATS = ['.qif', '.ofx', '.qfx', '.csv', '.json', '.pdf', '.xlsx'];
 const DEFAULT_MAX_SIZE_MB = 10;
 
 export function FileUpload({

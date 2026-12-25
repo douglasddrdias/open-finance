@@ -162,11 +162,20 @@ public class ImportService {
     private final OperationHistoryService operationHistoryService;
     private final ImportProgressTracker progressTracker;
     private org.openfinance.service.parser.pdf.PdfStatementParserService pdfStatementParserService;
+    private org.openfinance.service.parser.xlsx.XlsxStatementParserService xlsxStatementParserService;
+    private CreditCardStatementService creditCardStatementService;
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
-    public void setPdfStatementParserService(
-            org.openfinance.service.parser.pdf.PdfStatementParserService pdfStatementParserService) {
-        this.pdfStatementParserService = pdfStatementParserService;
+    public void setPdfStatementParserService(org.openfinance.service.parser.pdf.PdfStatementParserService s) { this.pdfStatementParserService = s; }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setXlsxStatementParserService(org.openfinance.service.parser.xlsx.XlsxStatementParserService s) { this.xlsxStatementParserService = s; }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setCreditCardStatementService(CreditCardStatementService s) { this.creditCardStatementService = s; }
+
+    private void linkStatement(Transaction tx, ImportedTransaction importedTx, ImportSession session, Long userId) {
+        ImportedStatementLinker.attachIfApplicable(creditCardStatementService, accountRepository, objectMapper, tx, importedTx, session, userId);
     }
 
     private List<ImportSourceFile> sourceFiles(ImportSession session) {
@@ -522,6 +531,7 @@ public class ImportService {
                         csvParser,
                         skroogeJsonParser,
                         pdfStatementParserService,
+                        xlsxStatementParserService,
                         userRepository,
                         userSettingsRepository,
                         accountRepository,
@@ -1143,6 +1153,7 @@ public class ImportService {
                                     transaction, importedTx, userId, categoryMappings, Map.of());
                     accountCurrencyService.book(transaction, userId);
                     investmentImportService.prepare(transaction, importedTx);
+                    linkStatement(transaction, importedTx, session, userId);
                     Transaction saved = transactionRepository.save(transaction);
                     if (importedTx.isSplitTransaction()) {
                         transactionSplitService.saveSplits(saved.getId(), splits);
@@ -1323,7 +1334,7 @@ public class ImportService {
                 fileName.substring(fileName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
 
         // Validate extension
-        if (!List.of("qif", "ofx", "qfx", "csv", "json", "pdf").contains(extension)) {
+        if (!List.of("qif", "ofx", "qfx", "csv", "json", "pdf", "xlsx").contains(extension)) {
             throw new IllegalArgumentException("Unsupported file extension: " + extension);
         }
 
@@ -1443,7 +1454,8 @@ public class ImportService {
         return BankImportReview.FORMAT.equals(fileFormat)
                 || "OFX".equalsIgnoreCase(fileFormat)
                 || "QFX".equalsIgnoreCase(fileFormat)
-                || "PDF".equalsIgnoreCase(fileFormat);
+                || "PDF".equalsIgnoreCase(fileFormat)
+                || "XLSX".equalsIgnoreCase(fileFormat);
     }
 
     /**
@@ -1830,6 +1842,7 @@ public class ImportService {
                                 categoryIdsBySource);
                 accountCurrencyService.book(transaction, userId);
                 investmentImportService.prepare(transaction, importedTx);
+                linkStatement(transaction, importedTx, session, userId);
                 Transaction saved = transactionRepository.save(transaction);
                 if (importedTx.isSplitTransaction()) {
                     transactionSplitService.saveSplits(saved.getId(), splits);
@@ -2184,6 +2197,7 @@ public class ImportService {
                                 transaction, importedTx, userId, categoryMappings, Map.of());
                 accountCurrencyService.book(transaction, userId);
                 investmentImportService.prepare(transaction, importedTx);
+                linkStatement(transaction, importedTx, session, userId);
                 Transaction saved = transactionRepository.save(transaction);
                 if (importedTx.isSplitTransaction()) {
                     transactionSplitService.saveSplits(saved.getId(), splits);
@@ -3244,6 +3258,8 @@ public class ImportService {
                                         ? null
                                         : importedTx.getReferenceNumber())
                         .paymentMethod(mapPaymentMethod(importedTx.getPaymentMethod()))
+                        .installmentNumber(importedTx.getInstallmentNumber())
+                        .installmentTotal(importedTx.getInstallmentTotal())
                         .isReconciled("reconciled".equalsIgnoreCase(importedTx.getClearedStatus()))
                         .isDeleted(false);
 
@@ -3408,80 +3424,10 @@ public class ImportService {
      * Unknown or null types default to CHECKING.
      */
     private AccountType mapQifAccountType(String qifAccountType) {
-        if (qifAccountType == null || qifAccountType.isBlank()) {
-            return AccountType.CHECKING;
-        }
-        String lower = qifAccountType.trim().toLowerCase(Locale.ROOT);
-        switch (lower) {
-            case "bank":
-                return AccountType.CHECKING;
-            case "ccard":
-                return AccountType.CREDIT_CARD;
-            case "cash":
-                return AccountType.CASH;
-            case "oth a":
-            case "invst":
-                return AccountType.INVESTMENT;
-            default:
-                return AccountType.OTHER;
-        }
+        return ImportedStatementLinker.mapQifAccountType(qifAccountType);
     }
 
-    /**
-     * Map a raw payment-method string from the import file (e.g., Skrooge "mode" column) to a
-     * {@link PaymentMethod} enum value.
-     *
-     * <p>Recognised values (case-insensitive, accent-tolerant):
-     *
-     * <ul>
-     *   <li>"Débit" / "debit" → {@link PaymentMethod#DEBIT_CARD}
-     *   <li>"Crédit" / "credit" → {@link PaymentMethod#CREDIT_CARD}
-     *   <li>"Virement" / "transfer" → {@link PaymentMethod#BANK_TRANSFER}
-     *   <li>"Prélèvement" / "direct debit" → {@link PaymentMethod#DIRECT_DEBIT}
-     *   <li>"Chèque" / "cheque" / "check" → {@link PaymentMethod#CHEQUE}
-     *   <li>"Espèces" / "cash" → {@link PaymentMethod#CASH}
-     *   <li>"Dépôt" / "deposit" → {@link PaymentMethod#DEPOSIT}
-     *   <li>"En ligne" / "online" → {@link PaymentMethod#ONLINE}
-     * </ul>
-     *
-     * @param rawMode raw payment method string, or null
-     * @return mapped PaymentMethod, or null when the input is blank or unrecognised
-     */
     private PaymentMethod mapPaymentMethod(String rawMode) {
-        if (rawMode == null || rawMode.isBlank()) {
-            return null;
-        }
-        // Normalise: lowercase, strip accents
-        String normalized =
-                java.text.Normalizer.normalize(rawMode, java.text.Normalizer.Form.NFD)
-                        .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
-                        .trim()
-                        .toLowerCase(Locale.ROOT);
-        switch (normalized) {
-            case "debit":
-                return PaymentMethod.DEBIT_CARD;
-            case "credit":
-                return PaymentMethod.CREDIT_CARD;
-            case "virement":
-            case "transfer":
-                return PaymentMethod.BANK_TRANSFER;
-            case "prelevement":
-            case "direct debit":
-                return PaymentMethod.DIRECT_DEBIT;
-            case "cheque":
-            case "check":
-                return PaymentMethod.CHEQUE;
-            case "especes":
-            case "cash":
-                return PaymentMethod.CASH;
-            case "depot":
-            case "deposit":
-                return PaymentMethod.DEPOSIT;
-            case "en ligne":
-            case "online":
-                return PaymentMethod.ONLINE;
-            default:
-                return null;
-        }
+        return ImportedStatementLinker.mapPaymentMethod(rawMode);
     }
 }

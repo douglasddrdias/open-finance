@@ -127,6 +127,9 @@ export interface Account {
   institution?: InstitutionInfo;
   isInterestEnabled?: boolean;
   interestPeriod?: InterestPeriod;
+  creditLimit?: number | null;
+  statementClosingDay?: number | null;
+  statementDueDay?: number | null;
   // Requirement REQ-2.1: Currency conversion fields
   balanceInBaseCurrency?: number;
   baseCurrency?: string;
@@ -155,4 +158,7 @@ export interface AccountRequest {
   interestPeriod?: InterestPeriod;
   interestRate?: number | string;
   taxRate?: number | string;
+  creditLimit?: number | string | null;
+  statementClosingDay?: number | null;
+  statementDueDay?: number | null;
 }

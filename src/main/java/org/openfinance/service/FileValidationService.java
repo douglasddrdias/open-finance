@@ -51,7 +51,7 @@ public class FileValidationService {
      * @param importProperties Import feature toggles (e.g. Skrooge JSON support)
      */
     public FileValidationService(
-            @Value("${application.import.allowed-extensions:.qif,.ofx,.qfx,.csv,.json,.pdf}")
+            @Value("${application.import.allowed-extensions:.qif,.ofx,.qfx,.csv,.json,.pdf,.xlsx}")
                     String allowedExtensions,
             @Value("${application.import.max-file-size:10MB}") String maxFileSizeString,
             ImportProperties importProperties) {
@@ -158,6 +158,10 @@ public class FileValidationService {
             return ValidationResult.error("File is not a valid PDF document");
         }
 
+        if (".xlsx".equalsIgnoreCase(extension) && !"xlsx".equalsIgnoreCase(detectedFormat)) {
+            return ValidationResult.error("File is not a valid XLSX spreadsheet");
+        }
+
         // Basic security check for malicious content
         if (containsMaliciousContent(file, detectedFormat)) {
             return ValidationResult.error("File contains potentially malicious content");
@@ -198,6 +202,14 @@ public class FileValidationService {
                     && header[3] == 'F'
                     && header[4] == '-') {
                 return "pdf";
+            }
+            if (header.length >= 4
+                    && header[0] == 'P'
+                    && header[1] == 'K'
+                    && header[2] == 3
+                    && header[3] == 4
+                    && isValidXlsxArchive(file)) {
+                return "xlsx";
             }
         }
 
@@ -263,6 +275,10 @@ public class FileValidationService {
      * @return true if potentially malicious content is detected
      */
     private boolean containsMaliciousContent(MultipartFile file, String detectedFormat) {
+        if ("xlsx".equalsIgnoreCase(detectedFormat)) {
+            return !isValidXlsxArchive(file);
+        }
+
         if ("pdf".equalsIgnoreCase(detectedFormat)) {
             try (java.io.InputStream raw = file.getInputStream()) {
                 byte[] header = raw.readNBytes(5);
@@ -319,6 +335,36 @@ public class FileValidationService {
             log.error("Error checking file content for malicious patterns", e);
             // On error, assume file is suspicious
             return true;
+        }
+    }
+
+    private boolean isValidXlsxArchive(MultipartFile file) {
+        boolean hasContentTypes = false;
+        boolean hasXlEntry = false;
+        try (java.util.zip.ZipInputStream zis =
+                new java.util.zip.ZipInputStream(file.getInputStream())) {
+            java.util.zip.ZipEntry entry;
+            int inspected = 0;
+            while ((entry = zis.getNextEntry()) != null && inspected < 200) {
+                inspected++;
+                String entryName = entry.getName();
+                if (entryName.contains("..")) {
+                    return false;
+                }
+                if ("[Content_Types].xml".equals(entryName)) {
+                    hasContentTypes = true;
+                }
+                if (entryName.startsWith("xl/")) {
+                    hasXlEntry = true;
+                }
+                if (hasContentTypes && hasXlEntry) {
+                    return true;
+                }
+            }
+            return hasContentTypes && hasXlEntry;
+        } catch (IOException e) {
+            log.warn("Failed to inspect XLSX zip archive", e);
+            return false;
         }
     }
 

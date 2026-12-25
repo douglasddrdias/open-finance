@@ -491,6 +491,22 @@ public class Transaction {
     @Column(name = "transfer_id", length = 36)
     private String transferId;
 
+    /** Optional link to a monthly credit card statement. */
+    @Column(name = "statement_id")
+    private Long statementId;
+
+    /** Optional group identifier linking installments of the same credit card purchase. */
+    @Column(name = "installment_group_id", length = 64)
+    private String installmentGroupId;
+
+    /** Current installment index (1-based, e.g. 2 in "2/10"). */
+    @Column(name = "installment_number")
+    private Integer installmentNumber;
+
+    /** Total number of installments (e.g. 10 in "2/10"). */
+    @Column(name = "installment_total")
+    private Integer installmentTotal;
+
     /**
      * Indicates if this transaction has been reconciled with bank statements.
      *

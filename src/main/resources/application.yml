@@ -176,7 +176,7 @@ application:
         - https://g1.globo.com/rss/g1/economia/
   import:
     max-file-size: 10MB
-    allowed-extensions: .qif,.ofx,.qfx,.csv,.json,.pdf
+    allowed-extensions: .qif,.ofx,.qfx,.csv,.json,.pdf,.xlsx
     temp-directory: ./temp/imports
     cleanup-after-hours: 24
     # Controls Skrooge JSON import and imported-property conversion via /api/v1/config/import

@@ -61,7 +61,7 @@ import type { FileUploadResponse, ImportWizardStep, ImportTransactionDTO } from 
 
 const STEPS: ImportWizardStep[] = ['upload', 'account', 'review', 'confirm', 'progress'];
 
-const BASE_ACCEPTED_FORMATS = ['.qif', '.ofx', '.qfx', '.csv', '.pdf'];
+const BASE_ACCEPTED_FORMATS = ['.qif', '.ofx', '.qfx', '.csv', '.pdf', '.xlsx'];
 const SKROOGE_JSON_FORMAT = '.json';
 
 const STEP_INFO: Record<

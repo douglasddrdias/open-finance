@@ -105,6 +105,10 @@
     "createAccount": "Créer le compte",
     "updateAccount": "Mettre à jour le compte",
     "cancel": "Annuler",
+    "creditCardSettings": "Paramètres de facturation de la carte",
+    "creditLimit": "Limite de crédit",
+    "statementClosingDay": "Jour de clôture",
+    "statementDueDay": "Jour d'échéance",
     "types": {
       "CHECKING": "Courant",
       "SAVINGS": "Épargne",
@@ -135,7 +139,9 @@
     "totalEarned": "Total gagné",
     "cash": "Liquidités",
     "holdings": "Placements",
-    "totalValue": "Valeur totale"
+    "totalValue": "Valeur totale",
+    "creditLimit": "Limite de crédit",
+    "viewStatement": "Voir le relevé"
   },
   "detail": {
     "currentBalance": "Solde actuel",
@@ -222,7 +228,8 @@
     "taxRateMustBePositive": "Le taux d'imposition doit être positif",
     "taxRateMax": "Le taux d'imposition ne peut pas dépasser 100",
     "effectiveDateRequired": "La date d'effet est obligatoire",
-    "duplicateName": "Un compte avec ce nom existe déjà"
+    "duplicateName": "Un compte avec ce nom existe déjà",
+    "statementDayRange": "Le jour doit être compris entre 1 et 31"
   },
   "allAccountsTotal": "Tous les comptes · {{currency}}",
   "totalUnavailable": "Total indisponible : certains soldes n’ont pas pu être convertis.",

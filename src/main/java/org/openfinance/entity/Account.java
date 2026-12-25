@@ -255,6 +255,19 @@ public class Account {
     @Column(name = "interest_period", length = 20)
     private InterestPeriod interestPeriod;
 
+    /** Credit limit for CREDIT_CARD accounts (encrypted, nullable). */
+    @Column(name = "credit_limit", length = 512)
+    @Convert(converter = EncryptedBigDecimalConverter.class)
+    private BigDecimal creditLimit;
+
+    /** Day of month (1-31) when the credit card billing cycle closes. */
+    @Column(name = "statement_closing_day")
+    private Integer statementClosingDay;
+
+    /** Day of month (1-31) when the credit card statement is due. */
+    @Column(name = "statement_due_day")
+    private Integer statementDueDay;
+
     /** Collection of interest rate variations over time for this account. */
     @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude

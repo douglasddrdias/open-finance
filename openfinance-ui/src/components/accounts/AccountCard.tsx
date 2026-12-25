@@ -14,6 +14,7 @@ import type { BankSyncStatus } from '@/utils/bank-status';
  * Displays account information in a card format
  */
 import React from 'react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/Card';
 import {
@@ -272,6 +273,49 @@ export function AccountCard({
             </div>
           )}
         </div>
+
+        {account.type === 'CREDIT_CARD' && account.isActive && (
+          <div className="mt-3 pt-3 border-t border-border/60 space-y-2">
+            {account.creditLimit != null && account.creditLimit > 0 && (
+              <div>
+                <div className="flex items-center justify-between text-xs text-text-secondary mb-1">
+                  <span>{t('card.creditLimit', { defaultValue: 'Credit limit' })}</span>
+                  <span className="font-mono">
+                    <CurrencyAmount
+                      amount={account.creditLimit}
+                      currency={account.currency}
+                      inline
+                    />
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-surface-elevated overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-primary transition-all"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.max(
+                          0,
+                          ((account.balance < 0 ? Math.abs(account.balance) : 0) /
+                            account.creditLimit) *
+                            100
+                        )
+                      )}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+            <Link
+              to={`/credit-cards?accountId=${account.id}`}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+              onClick={e => e.stopPropagation()}
+            >
+              <CreditCard className="h-3.5 w-3.5" />
+              {t('card.viewStatement', { defaultValue: 'View statement' })}
+            </Link>
+          </div>
+        )}
 
         {!account.isActive && (
           <div className="mt-3 rounded-md bg-surface-elevated px-2 py-1 text-xs font-medium text-text-muted">

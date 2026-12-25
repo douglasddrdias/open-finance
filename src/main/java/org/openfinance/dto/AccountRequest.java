@@ -124,4 +124,21 @@ public class AccountRequest {
 
     /** Initial tax rate when creating an account with interest enabled. */
     private BigDecimal taxRate;
+
+    /** Credit limit for CREDIT_CARD accounts (optional, >= 0). */
+    @jakarta.validation.constraints.DecimalMin(
+            value = "0",
+            message = "{account.creditLimit.nonNegative}")
+    @Digits(integer = 26, fraction = 18, message = "{account.balance.digits}")
+    private BigDecimal creditLimit;
+
+    /** Day of month (1-31) when the credit card statement closes. */
+    @jakarta.validation.constraints.Min(value = 1, message = "{account.statementDay.range}")
+    @jakarta.validation.constraints.Max(value = 31, message = "{account.statementDay.range}")
+    private Integer statementClosingDay;
+
+    /** Day of month (1-31) when the credit card statement is due. */
+    @jakarta.validation.constraints.Min(value = 1, message = "{account.statementDay.range}")
+    @jakarta.validation.constraints.Max(value = 31, message = "{account.statementDay.range}")
+    private Integer statementDueDay;
 }

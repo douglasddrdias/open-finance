@@ -115,6 +115,10 @@ export interface Transaction {
   bankSynced?: boolean;
   bankReviewPending?: boolean;
   pendingConfirmation?: boolean;
+  statementId?: number | null;
+  installmentGroupId?: string | null;
+  installmentNumber?: number | null;
+  installmentTotal?: number | null;
   exactValues?: Record<string, string>;
   id: number;
   userId: number;

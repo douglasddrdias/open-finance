@@ -70,6 +70,9 @@ type AccountFormData = {
   interestPeriod?: InterestPeriod;
   interestRate?: string;
   taxRate?: string;
+  creditLimit?: string;
+  statementClosingDay?: string;
+  statementDueDay?: string;
 };
 
 interface AccountFormProps {
@@ -116,6 +119,26 @@ export function AccountForm({
           interestPeriod: z
             .enum(['ANNUAL', 'HALF_YEARLY', 'QUARTERLY', 'MONTHLY', 'DAILY'])
             .optional(),
+          creditLimit: z
+            .string()
+            .optional()
+            .refine(v => !v || (isValidDecimalString(v) && Number(v) >= 0), {
+              message: t('validation.balanceInvalid'),
+            }),
+          statementClosingDay: z
+            .string()
+            .optional()
+            .refine(
+              v => !v || (/^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 31),
+              { message: t('validation.statementDayRange', { defaultValue: 'Day must be 1-31' }) }
+            ),
+          statementDueDay: z
+            .string()
+            .optional()
+            .refine(
+              v => !v || (/^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 31),
+              { message: t('validation.statementDayRange', { defaultValue: 'Day must be 1-31' }) }
+            ),
           interestRate: z
             .string()
             .refine(
@@ -171,6 +194,10 @@ export function AccountForm({
           interestPeriod: account.interestPeriod || 'ANNUAL',
           interestRate: '0',
           taxRate: '0',
+          creditLimit: account.creditLimit != null ? String(account.creditLimit) : '',
+          statementClosingDay:
+            account.statementClosingDay != null ? String(account.statementClosingDay) : '',
+          statementDueDay: account.statementDueDay != null ? String(account.statementDueDay) : '',
         }
       : {
           name: '',
@@ -185,10 +212,14 @@ export function AccountForm({
           interestPeriod: 'ANNUAL',
           interestRate: '0',
           taxRate: '0',
+          creditLimit: '',
+          statementClosingDay: '',
+          statementDueDay: '',
         },
   });
 
   const selectedCurrency = watch('currency');
+  const selectedType = watch('type');
   const balanceCurrency = account?.currency ?? selectedCurrency;
   const initialBalance = watch('initialBalance');
   const isInterestEnabled = watch('isInterestEnabled');
@@ -257,6 +288,15 @@ export function AccountForm({
       interestPeriod: data.interestPeriod,
       interestRate: data.interestRate,
       taxRate: data.taxRate,
+      ...(data.type === 'CREDIT_CARD' && {
+        creditLimit: data.creditLimit?.trim() ? data.creditLimit.trim() : null,
+        statementClosingDay: data.statementClosingDay?.trim()
+          ? parseInt(data.statementClosingDay, 10)
+          : null,
+        statementDueDay: data.statementDueDay?.trim()
+          ? parseInt(data.statementDueDay, 10)
+          : null,
+      }),
     });
   });
 
@@ -669,6 +709,42 @@ export function AccountForm({
           </div>
         )}
       </div>
+
+      {selectedType === 'CREDIT_CARD' && (
+        <div className="rounded-xl border border-border bg-surface-elevated/50 p-4 space-y-3">
+          <p className="text-sm font-semibold text-text-primary">
+            {t('form.creditCardSettings', { defaultValue: 'Credit card billing settings' })}
+          </p>
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-3">
+            <Input
+              label={t('form.creditLimit', { defaultValue: 'Credit limit' })}
+              type="text"
+              inputMode="decimal"
+              placeholder="0.00"
+              error={errors.creditLimit?.message}
+              {...register('creditLimit')}
+            />
+            <Input
+              label={t('form.statementClosingDay', { defaultValue: 'Closing day' })}
+              type="number"
+              min={1}
+              max={31}
+              placeholder="10"
+              error={errors.statementClosingDay?.message}
+              {...register('statementClosingDay')}
+            />
+            <Input
+              label={t('form.statementDueDay', { defaultValue: 'Due day' })}
+              type="number"
+              min={1}
+              max={31}
+              placeholder="17"
+              error={errors.statementDueDay?.message}
+              {...register('statementDueDay')}
+            />
+          </div>
+        </div>
+      )}
     </FinanceForm>
   );
 }

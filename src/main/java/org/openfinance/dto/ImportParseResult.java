@@ -27,4 +27,26 @@ public class ImportParseResult {
      * currency.
      */
     private String currency;
+
+    /** Optional credit card statement metadata extracted from PDF, XLSX, or OFX statements. */
+    private StatementMetadata statementMetadata;
+
+    @Data
+    @Builder
+    public static class StatementMetadata {
+        /** Billing reference month in YYYY-MM format. */
+        private String referenceMonth;
+
+        /** Statement closing date, if declared. */
+        private java.time.LocalDate closingDate;
+
+        /** Statement due date, if declared. */
+        private java.time.LocalDate dueDate;
+
+        /** Declared total amount of the statement (positive value). */
+        private BigDecimal declaredTotal;
+
+        /** True when the imported file explicitly represents an open (in-progress) statement. */
+        private Boolean openStatement;
+    }
 }

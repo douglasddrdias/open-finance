@@ -12,6 +12,7 @@ export const ROUTES = {
   ONBOARDING: '/onboarding',
   DASHBOARD: '/dashboard',
   ACCOUNTS: '/accounts',
+  CREDIT_CARDS: '/credit-cards',
   BANK_CONNECTIONS: '/bank-connections',
   TRANSACTIONS: '/transactions',
   RECURRING_TRANSACTIONS: '/recurring-transactions',

@@ -1,0 +1,81 @@
+{
+  "title": "Cartões de Crédito e Faturas",
+  "subtitle": "Acompanhe ciclos de fatura, limite disponível, pagamentos e parcelas futuras",
+  "emptyTitle": "Nenhum cartão de crédito cadastrado",
+  "emptyDescription": "Crie uma conta do tipo Cartão de Crédito para gerenciar faturas, limites e parcelamentos.",
+  "createCard": "Ir para Contas",
+  "importStatement": "Importar fatura",
+  "selectCard": "Selecionar cartão",
+  "limit": {
+    "title": "Limite do Cartão",
+    "available": "Disponível",
+    "used": "Comprometido",
+    "currentDebt": "Saldo atual",
+    "futureInstallments": "Parcelas futuras",
+    "notConfigured": "Limite não configurado",
+    "configureHint": "Edite a conta para definir limite, dia de fechamento e vencimento."
+  },
+  "cycle": {
+    "statement": "Fatura",
+    "previous": "Fatura anterior",
+    "next": "Próxima fatura",
+    "period": "Período",
+    "closingDate": "Fechamento",
+    "dueDate": "Vencimento",
+    "bestPurchaseDate": "Melhor dia de compra",
+    "futureBadge": "Fatura futura",
+    "purchases": "Compras",
+    "credits": "Créditos / Estornos",
+    "total": "Total da fatura",
+    "projectedTotal": "Total previsto",
+    "paid": "Pago",
+    "remaining": "Restante"
+  },
+  "status": {
+    "OPEN": "Aberta",
+    "CLOSED": "Fechada",
+    "PARTIALLY_PAID": "Paga parcialmente",
+    "PAID": "Paga",
+    "OVERDUE": "Vencida"
+  },
+  "actions": {
+    "payStatement": "Pagar fatura",
+    "closeStatement": "Fechar fatura",
+    "reopenStatement": "Reabrir fatura",
+    "unlinkPayment": "Desvincular"
+  },
+  "transactions": {
+    "title": "Lançamentos da fatura",
+    "empty": "Nenhum lançamento neste ciclo ainda.",
+    "date": "Data",
+    "description": "Descrição",
+    "category": "Categoria",
+    "installment": "Parcela",
+    "amount": "Valor",
+    "projectedBadge": "Previsto",
+    "parcelLabel": "Parcela {{current}}/{{total}}"
+  },
+  "payments": {
+    "title": "Pagamentos aplicados",
+    "empty": "Nenhum pagamento vinculado a esta fatura.",
+    "dialogTitle": "Pagar fatura {{month}}",
+    "tabNew": "Novo pagamento",
+    "tabLink": "Conciliar lançamento existente",
+    "sourceAccount": "Conta de origem",
+    "selectSourceAccount": "Escolha uma conta",
+    "amount": "Valor",
+    "fullAmount": "Valor restante",
+    "paymentDate": "Data do pagamento",
+    "notes": "Observações (opcional)",
+    "confirmPay": "Confirmar pagamento",
+    "confirmLink": "Vincular pagamento",
+    "noCandidates": "Nenhum crédito não vinculado encontrado próximo ao vencimento desta fatura.",
+    "cancel": "Cancelar"
+  },
+  "commitments": {
+    "title": "Comprometimento futuro (parcelas)",
+    "empty": "Nenhuma parcela futura projetada.",
+    "installmentsCount_one": "{{count}} parcela",
+    "installmentsCount_other": "{{count}} parcelas"
+  }
+}

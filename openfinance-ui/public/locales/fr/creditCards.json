@@ -1,0 +1,81 @@
+{
+  "title": "Cartes de crédit & Relevés",
+  "subtitle": "Suivez les cycles de facturation, limites de crédit, paiements et mensualités futures",
+  "emptyTitle": "Aucun compte de carte de crédit",
+  "emptyDescription": "Créez un compte de type Carte de crédit pour gérer les relevés, limites et paiements échelonnés.",
+  "createCard": "Aller aux Comptes",
+  "importStatement": "Importer un relevé",
+  "selectCard": "Choisir une carte",
+  "limit": {
+    "title": "Limite de crédit",
+    "available": "Disponible",
+    "used": "Utilisé",
+    "currentDebt": "Solde actuel",
+    "futureInstallments": "Mensualités futures",
+    "notConfigured": "Limite non configurée",
+    "configureHint": "Modifiez le compte pour définir la limite, le jour de clôture et d'échéance."
+  },
+  "cycle": {
+    "statement": "Relevé",
+    "previous": "Cycle précédent",
+    "next": "Cycle suivant",
+    "period": "Période",
+    "closingDate": "Date de clôture",
+    "dueDate": "Date d'échéance",
+    "bestPurchaseDate": "Meilleur jour d'achat",
+    "futureBadge": "Cycle futur",
+    "purchases": "Achats",
+    "credits": "Crédits / Remboursements",
+    "total": "Total du relevé",
+    "projectedTotal": "Total prévu",
+    "paid": "Payé",
+    "remaining": "Restant"
+  },
+  "status": {
+    "OPEN": "Ouvert",
+    "CLOSED": "Clôturé",
+    "PARTIALLY_PAID": "Partiellement payé",
+    "PAID": "Payé",
+    "OVERDUE": "En retard"
+  },
+  "actions": {
+    "payStatement": "Payer le relevé",
+    "closeStatement": "Clôturer le relevé",
+    "reopenStatement": "Rouvrir le relevé",
+    "unlinkPayment": "Dissocier"
+  },
+  "transactions": {
+    "title": "Opérations du relevé",
+    "empty": "Aucune opération sur ce cycle pour le moment.",
+    "date": "Date",
+    "description": "Description",
+    "category": "Catégorie",
+    "installment": "Mensualité",
+    "amount": "Montant",
+    "projectedBadge": "Prévu",
+    "parcelLabel": "Échéance {{current}}/{{total}}"
+  },
+  "payments": {
+    "title": "Paiements appliqués",
+    "empty": "Aucun paiement associé à ce relevé.",
+    "dialogTitle": "Payer le relevé {{month}}",
+    "tabNew": "Nouveau paiement",
+    "tabLink": "Associer une opération existante",
+    "sourceAccount": "Compte source",
+    "selectSourceAccount": "Choisir un compte",
+    "amount": "Montant",
+    "fullAmount": "Solde restant",
+    "paymentDate": "Date du paiement",
+    "notes": "Notes (optionnel)",
+    "confirmPay": "Confirmer le paiement",
+    "confirmLink": "Associer le paiement",
+    "noCandidates": "Aucun crédit non associé trouvé autour de la date d'échéance.",
+    "cancel": "Annuler"
+  },
+  "commitments": {
+    "title": "Engagements futurs (mensualités)",
+    "empty": "Aucune mensualité future prévue.",
+    "installmentsCount_one": "{{count}} mensualité",
+    "installmentsCount_other": "{{count}} mensualités"
+  }
+}
