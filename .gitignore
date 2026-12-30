@@ -140,6 +140,7 @@ attachments/
 temp/
 openfinance.db-wal
 openfinance.db-shm
+*.db.bak*
 skrooge_exports/
 remotion-demo/
 railway.toml

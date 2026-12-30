@@ -321,6 +321,12 @@ public class TransactionRequest {
     @jakarta.validation.constraints.Min(1)
     private Integer installmentTotal;
 
+    /** Optional link to the recurring transaction rule that generated this occurrence. */
+    private Long recurringTransactionId;
+
+    /** Optional expected date for a recurring transaction occurrence. */
+    private LocalDate recurringExpectedDate;
+
     @AssertTrue(message = "{transaction.movement.singleInstrument}")
     private boolean isSingleInstrumentCoherent() {
         int linked = 0;

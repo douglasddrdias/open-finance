@@ -11,7 +11,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Request payload to confirm pending transaction categories and optionally create a matching rule. */
+/**
+ * Request payload to confirm pending transaction categories and optionally create a matching rule.
+ */
 @Data
 @Builder
 @NoArgsConstructor
@@ -47,7 +49,9 @@ public class CategoryConfirmationRequest {
         @Size(max = 100)
         private String ruleName;
 
-        /** When true, also categorizes and confirms other pending transactions matching this rule. */
+        /**
+         * When true, also categorizes and confirms other pending transactions matching this rule.
+         */
         @Builder.Default private boolean applyToOtherPending = true;
     }
 }

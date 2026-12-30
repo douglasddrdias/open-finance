@@ -154,11 +154,14 @@
       "duplicates_other": "doublons",
       "errors_one": "erreur",
       "errors_other": "erreurs",
+      "recurring_one": "associée à une récurrente",
+      "recurring_other": "associées à des récurrentes",
       "transactions_one": "opération",
       "transactions_other": "opérations"
     },
     "filters": {
       "all": "Tout",
+      "recurring": "Récurrentes ({{count}})",
       "duplicates": "Doublons ({{count}})",
       "errors": "Erreurs ({{count}})",
       "uncategorized": "Non catégorisé ({{count}})",
@@ -228,8 +231,15 @@
       "ai": "IA",
       "skipped": "Ignorée",
       "split": "Ventilée",
+      "recurring": "Récurrente",
       "toCreate_one": "{{count}} à créer",
       "toCreate_other": "{{count}} à créer"
+    },
+    "recurring": {
+      "selectLabel": "Associer à une opération récurrente",
+      "importAsNew": "Importer comme nouvelle",
+      "linkedTooltip": "Associée à {{name}} (prévu le {{date}}, {{amount}})",
+      "expectedDiff": "Prévu {{amount}} ({{diff}})"
     },
     "actions": {
       "mapExisting": "Associer à une catégorie existante",

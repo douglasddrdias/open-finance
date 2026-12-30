@@ -63,6 +63,7 @@ import org.openfinance.repository.ImportSessionRepository;
 import org.openfinance.repository.InstitutionRepository;
 import org.openfinance.repository.NetWorthRepository;
 import org.openfinance.repository.PayeeRepository;
+import org.openfinance.repository.RecurringTransactionRepository;
 import org.openfinance.repository.TransactionRepository;
 import org.openfinance.repository.UserRepository;
 import org.openfinance.repository.UserSettingsRepository;
@@ -162,8 +163,10 @@ public class ImportService {
     private final OperationHistoryService operationHistoryService;
     private final ImportProgressTracker progressTracker;
     private org.openfinance.service.parser.pdf.PdfStatementParserService pdfStatementParserService;
-    private org.openfinance.service.parser.xlsx.XlsxStatementParserService xlsxStatementParserService;
+    private org.openfinance.service.parser.xlsx.XlsxStatementParserService
+            xlsxStatementParserService;
     private CreditCardStatementService creditCardStatementService;
+    private RecurringTransactionRepository recurringTransactionRepository;
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     public void setPdfStatementParserService(org.openfinance.service.parser.pdf.PdfStatementParserService s) { this.pdfStatementParserService = s; }
@@ -173,6 +176,13 @@ public class ImportService {
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     public void setCreditCardStatementService(CreditCardStatementService s) { this.creditCardStatementService = s; }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setRecurringTransactionRepository(RecurringTransactionRepository r) { this.recurringTransactionRepository = r; }
+
+    private void matchRecurringTransactions(List<ImportedTransaction> transactions, Long accountId, Long userId) {
+        if (recurringTransactionRepository != null) ImportedRecurringMatcher.match(transactions, duplicateAccountScopes(transactions, accountId, userId), accountId, userId, transactionRepository, recurringTransactionRepository);
+    }
 
     private void linkStatement(Transaction tx, ImportedTransaction importedTx, ImportSession session, Long userId) {
         ImportedStatementLinker.attachIfApplicable(creditCardStatementService, accountRepository, objectMapper, tx, importedTx, session, userId);
@@ -589,6 +599,7 @@ public class ImportService {
         prepareUnreviewedTransactions(session, transactions, userId, progress);
         progress.update(Phase.PREPARING, 0, transactions.size());
         validateImportedSplitAmounts(transactions, session.getAccountId(), userId);
+        matchRecurringTransactions(transactions, session.getAccountId(), userId);
         detectDuplicates(transactions, session.getAccountId(), session.getFileFormat(), userId);
         resolveReviewCurrencies(session, transactions, userId);
         ImportedTransferMatcher.identifyReviewPairs(transactions);
@@ -736,6 +747,7 @@ public class ImportService {
         BankImportReview.validate(session, transactions, objectMapper);
         // Detect duplicates with the currently selected account
         validateImportedSplitAmounts(transactions, session.getAccountId(), userId);
+        matchRecurringTransactions(transactions, session.getAccountId(), userId);
         detectDuplicates(transactions, session.getAccountId(), session.getFileFormat(), userId);
 
         // Preserve existing ledgerBalance and fileCurrency in metadata
@@ -974,6 +986,8 @@ public class ImportService {
         validateImportedSplitAmounts(
                 transactions, accountId != null ? accountId : session.getAccountId(), userId);
         validateImportCategoryMappings(transactions, userId, categoryMappings);
+        matchRecurringTransactions(
+                transactions, accountId != null ? accountId : session.getAccountId(), userId);
         detectDuplicates(
                 transactions,
                 accountId != null ? accountId : session.getAccountId(),
@@ -1141,9 +1155,20 @@ public class ImportService {
 
             int processed = transactions.size() - toImport.size();
             progress.update(Phase.IMPORTING, processed, transactions.size());
+            Set<String> claimedRecurringKeys = new java.util.HashSet<>();
 
             for (ImportedTransaction importedTx : toImport) {
                 try {
+                    if (importedTx.isRecurringLinked()
+                            && reconcileRecurringTransaction(
+                                    importedTx,
+                                    targetAccountId,
+                                    userId,
+                                    autoAdd,
+                                    claimedRecurringKeys)) {
+                        imported++;
+                        continue;
+                    }
                     Transaction transaction =
                             convertToTransaction(
                                     importedTx, targetAccountId, userId, categoryMappings);
@@ -1385,6 +1410,7 @@ public class ImportService {
                     tx.getValidationErrors().stream()
                             .filter(error -> !error.startsWith("DUPLICATE:"))
                             .collect(Collectors.toList()));
+            if (tx.isRecurringLinked()) continue;
             if (tx.getTransactionDate() == null || tx.getAmount() == null) continue;
             String importedKey =
                     ImportStatementPositions.accountKey(tx.getAccountName(), tx.getAccountNumber());
@@ -1795,6 +1821,7 @@ public class ImportService {
         int processed = transactions.size() - toImport.size();
         progress.update(Phase.IMPORTING, processed, transactions.size());
 
+        Set<String> claimedSkroogeRecurringKeys = new java.util.HashSet<>();
         for (ImportedTransaction importedTx : toImport) {
             try {
                 if (importedTx.isTransfer()) {
@@ -1825,6 +1852,17 @@ public class ImportService {
                     throw new IllegalStateException(
                             "Unable to resolve account for source account "
                                     + importedTx.getSourceAccountId());
+                }
+                if (importedTx.isRecurringLinked()
+                        && reconcileRecurringTransaction(
+                                importedTx,
+                                accountId,
+                                userId,
+                                false,
+                                claimedSkroogeRecurringKeys)) {
+                    affectedAccountIds.add(accountId);
+                    imported++;
+                    continue;
                 }
                 Transaction transaction =
                         convertToTransaction(
@@ -2053,6 +2091,7 @@ public class ImportService {
         int processed = transactions.size() - toImport.size();
         progress.update(Phase.IMPORTING, processed, transactions.size());
 
+        Set<String> claimedAccountRecurringKeys = new java.util.HashSet<>();
         for (ImportedTransaction importedTx : toImport) {
             try {
                 Long sourceAccountId =
@@ -2189,7 +2228,17 @@ public class ImportService {
                     throw new IllegalStateException(
                             "Unable to resolve account for imported transaction");
                 }
-
+                if (importedTx.isRecurringLinked()
+                        && reconcileRecurringTransaction(
+                                importedTx,
+                                sourceAccountId,
+                                userId,
+                                false,
+                                claimedAccountRecurringKeys)) {
+                    affectedAccountIds.add(sourceAccountId);
+                    imported++;
+                    continue;
+                }
                 Transaction transaction =
                         convertToTransaction(importedTx, sourceAccountId, userId, categoryMappings);
                 List<TransactionSplitRequest> splits =
@@ -3325,6 +3374,13 @@ public class ImportService {
                 PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
                         built, importedTx, categoryRepository));
         return built;
+    }
+
+    private boolean reconcileRecurringTransaction(ImportedTransaction importedTx, Long targetAccountId, Long userId, boolean autoAdd, Set<String> claimedKeys) {
+        String cc = resolveTransactionCurrency(importedTx, targetAccountId);
+        BigDecimal amt = normalizeAmount(resolveSignedAmount(importedTx, targetAccountId, cc));
+        String ref = Boolean.FALSE.equals(importedTx.getAuthoritativeReference()) ? null : importedTx.getReferenceNumber();
+        return ImportedRecurringMatcher.reconcile(importedTx, targetAccountId, userId, autoAdd, claimedKeys, cc, amt, ref, TRANSACTION_DESCRIPTION_MAX_LENGTH, TRANSACTION_NOTES_MAX_LENGTH, p -> truncate(p, TRANSACTION_PAYEE_MAX_LENGTH), this::resolveOrCreatePayeeId, currencyRepository, transactionRepository, recurringTransactionRepository, accountCurrencyService, transactionService, netWorthRepository);
     }
 
     private String transferTags(ImportedTransaction row) {

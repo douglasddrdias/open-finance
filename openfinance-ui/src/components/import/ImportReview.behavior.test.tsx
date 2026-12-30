@@ -766,4 +766,58 @@ describe('Import review decisions and selected-row edits', () => {
     expect(screen.getByLabelText('Category assignments')).toHaveTextContent('{}');
     expect(changed).not.toHaveBeenCalled();
   });
+
+  it('shows recurring badge and lets user switch candidates or import as new', () => {
+    const candidate = {
+      kind: 'UPCOMING_OCCURRENCE' as const,
+      transactionId: null,
+      recurringTransactionId: 7,
+      ruleDescription: 'Electricity',
+      expectedDate: '2026-12-11',
+      expectedAmount: '141.09',
+      amountDiff: '-32.10',
+      dateDiffDays: -3,
+    };
+    const rows: ImportTransactionDTO[] = [
+      {
+        ...row,
+        payee: 'PIX CEMIG',
+        amount: '-108.99',
+        recurringCandidates: [candidate],
+        recurringMatch: {
+          kind: 'UPCOMING_OCCURRENCE',
+          transactionId: null,
+          recurringTransactionId: 7,
+          ruleDescription: 'Electricity',
+          expectedDate: '2026-12-11',
+          expectedAmount: '141.09',
+          amountDiff: '-32.10',
+          autoMatched: true,
+          action: 'LINK',
+        },
+      },
+      {
+        ...row,
+        payee: 'PIX OTHER',
+        amount: '-120.00',
+        recurringCandidates: [{ ...candidate, amountDiff: '-21.09' }],
+        recurringMatch: null,
+      },
+    ];
+    renderRows(rows);
+    expect(screen.getByText(text('review.labels.recurring'))).toBeInTheDocument();
+    const selects = screen.getAllByRole('combobox', { name: text('review.recurring.selectLabel') });
+    expect(selects).toHaveLength(2);
+    expect(selects[0]).toHaveValue('REC:7:2026-12-11');
+    expect(selects[1]).toHaveValue('__NEW__');
+
+    // Reassigning candidate to second row clears it from first row (1-to-1 exclusivity)
+    fireEvent.change(selects[1], { target: { value: 'REC:7:2026-12-11' } });
+    expect(reviewed()[0].recurringMatch).toBeNull();
+    expect(reviewed()[1].recurringMatch?.action).toBe('LINK');
+
+    // Switching back to "Import as new" keeps explicit IMPORT_NEW override
+    fireEvent.change(selects[1], { target: { value: '__NEW__' } });
+    expect(reviewed()[1].recurringMatch?.action).toBe('IMPORT_NEW');
+  });
 });

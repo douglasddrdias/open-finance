@@ -154,11 +154,14 @@
       "duplicates_other": "duplicadas",
       "errors_one": "erro",
       "errors_other": "erros",
+      "recurring_one": "vinculada a recorrente",
+      "recurring_other": "vinculadas a recorrentes",
       "transactions_one": "transação",
       "transactions_other": "transações"
     },
     "filters": {
       "all": "Todas",
+      "recurring": "Recorrentes ({{count}})",
       "duplicates": "Duplicadas ({{count}})",
       "errors": "Erros ({{count}})",
       "uncategorized": "Sem categoria ({{count}})",
@@ -228,8 +231,15 @@
       "ai": "IA",
       "skipped": "Ignorada",
       "split": "Dividida",
+      "recurring": "Recorrente",
       "toCreate_one": "{{count}} a criar",
       "toCreate_other": "{{count}} a criar"
+    },
+    "recurring": {
+      "selectLabel": "Vincular à transação recorrente",
+      "importAsNew": "Importar como nova",
+      "linkedTooltip": "Vinculada a {{name}} (previsto em {{date}}, {{amount}})",
+      "expectedDiff": "Previsto {{amount}} ({{diff}})"
     },
     "actions": {
       "mapExisting": "Mapear para uma categoria existente",

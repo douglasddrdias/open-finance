@@ -52,7 +52,8 @@ class CreditCardStatementServiceTest {
     @InjectMocks private CreditCardStatementServiceImpl service;
 
     @Test
-    @DisplayName("computes credit card overview including limit utilization and future installments")
+    @DisplayName(
+            "computes credit card overview including limit utilization and future installments")
     void shouldComputeCardOverviewWithLimitAndFutureInstallments() {
         Account card =
                 Account.builder()
@@ -154,7 +155,8 @@ class CreditCardStatementServiceTest {
                 .thenReturn(TransactionResponse.builder().id(98L).transferId("xfer-1").build());
         when(transactionRepository.findByUserIdAndTransferId(1L, "xfer-1"))
                 .thenReturn(List.of(destLeg));
-        when(paymentRepository.save(any(CreditCardStatementPayment.class))).thenReturn(savedPayment);
+        when(paymentRepository.save(any(CreditCardStatementPayment.class)))
+                .thenReturn(savedPayment);
         when(paymentRepository.findByStatementIdOrderByCreatedAtAsc(50L))
                 .thenReturn(List.of(savedPayment));
         when(statementRepository.findByUserIdAndAccountIdAndReferenceMonth(1L, 2L, "2027-01"))

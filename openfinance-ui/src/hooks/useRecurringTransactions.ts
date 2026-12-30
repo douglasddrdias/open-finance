@@ -13,6 +13,7 @@ import type {
   RecurringTransactionFilters,
   ProcessingResult,
 } from '@/types/recurringTransaction';
+import type { Transaction } from '@/types/transaction';
 
 /**
  * Fetch all recurring transactions with optional filters
@@ -271,6 +272,142 @@ export function useProcessRecurringTransactions() {
       queryClient.invalidateQueries({ queryKey: ['accounts'] });
       queryClient.invalidateQueries({ queryKey: ['budgets'] });
       queryClient.invalidateQueries({ queryKey: ['categories', 'tree'] });
+      queryClient.invalidateQueries({ queryKey: ['history'] });
+      queryClient.invalidateQueries({ queryKey: ['session-history-exists'] });
+    },
+  });
+}
+
+/**
+ * Fetch occurrences generated for a recurring transaction rule
+ */
+export function useRecurringOccurrences(recurringId: number | null) {
+  return useQuery<Transaction[]>({
+    queryKey: ['recurringOccurrences', recurringId],
+    queryFn: async () => {
+      const response = await apiClient.get<Transaction[]>(
+        `/recurring-transactions/${recurringId}/occurrences`,
+        {
+          headers: buildEncryptionHeaders(),
+        }
+      );
+      return response.data;
+    },
+    enabled: recurringId !== null,
+  });
+}
+
+/**
+ * Fetch candidate transactions eligible to reconcile an unreconciled recurring occurrence
+ */
+export function useRecurringOccurrenceCandidates(
+  recurringId: number | null,
+  occurrenceId: number | null
+) {
+  return useQuery<Transaction[]>({
+    queryKey: ['recurringOccurrenceCandidates', recurringId, occurrenceId],
+    queryFn: async () => {
+      const response = await apiClient.get<Transaction[]>(
+        `/recurring-transactions/${recurringId}/occurrences/${occurrenceId}/candidates`,
+        {
+          headers: buildEncryptionHeaders(),
+        }
+      );
+      return response.data;
+    },
+    enabled: recurringId !== null && occurrenceId !== null,
+  });
+}
+
+/**
+ * Reconcile an unreconciled recurring occurrence with an existing transaction
+ */
+export function useReconcileRecurringOccurrence() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      recurringId,
+      occurrenceId,
+      transactionId,
+    }: {
+      recurringId: number;
+      occurrenceId: number;
+      transactionId: number;
+    }) => {
+      const response = await apiClient.post<Transaction>(
+        `/recurring-transactions/${recurringId}/occurrences/${occurrenceId}/reconcile`,
+        { transactionId },
+        {
+          headers: buildEncryptionHeaders(),
+        }
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['recurringOccurrences'] });
+      queryClient.invalidateQueries({ queryKey: ['recurringOccurrenceCandidates'] });
+      queryClient.invalidateQueries({ queryKey: ['recurringTransactions'] });
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['netWorth'] });
+      queryClient.invalidateQueries({ queryKey: ['history'] });
+      queryClient.invalidateQueries({ queryKey: ['session-history-exists'] });
+    },
+  });
+}
+
+/**
+ * Fetch candidate transactions eligible to reconcile a recurring rule's next scheduled occurrence
+ */
+export function useUpcomingRecurringCandidates(recurringId: number | null) {
+  return useQuery<Transaction[]>({
+    queryKey: ['upcomingRecurringCandidates', recurringId],
+    queryFn: async () => {
+      const response = await apiClient.get<Transaction[]>(
+        `/recurring-transactions/${recurringId}/upcoming/candidates`,
+        {
+          headers: buildEncryptionHeaders(),
+        }
+      );
+      return response.data;
+    },
+    enabled: recurringId !== null,
+  });
+}
+
+/**
+ * Directly link a recurring rule's next scheduled occurrence to an existing transaction
+ */
+export function useReconcileUpcomingOccurrence() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      recurringId,
+      transactionId,
+    }: {
+      recurringId: number;
+      transactionId: number;
+    }) => {
+      const response = await apiClient.post<Transaction>(
+        `/recurring-transactions/${recurringId}/upcoming/reconcile`,
+        { transactionId },
+        {
+          headers: buildEncryptionHeaders(),
+        }
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['recurringOccurrences'] });
+      queryClient.invalidateQueries({ queryKey: ['upcomingRecurringCandidates'] });
+      queryClient.invalidateQueries({ queryKey: ['recurringTransactions'] });
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['netWorth'] });
       queryClient.invalidateQueries({ queryKey: ['history'] });
       queryClient.invalidateQueries({ queryKey: ['session-history-exists'] });
     },

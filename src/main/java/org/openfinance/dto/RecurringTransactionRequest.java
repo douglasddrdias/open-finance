@@ -160,6 +160,14 @@ public class RecurringTransactionRequest {
      */
     private LocalDate endDate;
 
+    /**
+     * Date tolerance in days when reconciling imported bank statement rows with occurrences of this
+     * rule. Defaults to 5 days when omitted.
+     */
+    @Min(0)
+    @Max(31)
+    private Integer dateToleranceDays;
+
     /** Validates that TRANSFER transactions have a destination account. */
     @AssertTrue(message = "{recurring.transfer.destination}")
     private boolean isTransferValid() {

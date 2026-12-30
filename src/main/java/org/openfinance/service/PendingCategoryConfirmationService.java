@@ -77,7 +77,9 @@ public class PendingCategoryConfirmationService {
         CreateRuleOption ruleOption = request.getCreateRule();
         if (ruleOption != null) {
             Category ruleCategory = targetCategory;
-            if (ruleCategory == null && !selected.isEmpty() && selected.getFirst().getCategoryId() != null) {
+            if (ruleCategory == null
+                    && !selected.isEmpty()
+                    && selected.getFirst().getCategoryId() != null) {
                 ruleCategory =
                         categoryRepository
                                 .findByIdAndUserId(selected.getFirst().getCategoryId(), userId)
@@ -146,7 +148,10 @@ public class PendingCategoryConfirmationService {
         TransactionRuleRequest ruleRequest =
                 TransactionRuleRequest.builder()
                         .name(ruleName)
-                        .priority(exact ? EXACT_RULE_DEFAULT_PRIORITY : CONTAINS_RULE_DEFAULT_PRIORITY)
+                        .priority(
+                                exact
+                                        ? EXACT_RULE_DEFAULT_PRIORITY
+                                        : CONTAINS_RULE_DEFAULT_PRIORITY)
                         .isEnabled(true)
                         .conditionMatch("AND")
                         .conditions(List.of(condition))
@@ -164,7 +169,8 @@ public class PendingCategoryConfirmationService {
         if (remainingPending.isEmpty()) {
             return 0;
         }
-        String expected = PendingCategoryConfirmationHelper.normalizeForRuleMatch(option.getMatchText());
+        String expected =
+                PendingCategoryConfirmationHelper.normalizeForRuleMatch(option.getMatchText());
         boolean exact = option.getMode() == MatchMode.EXACT;
         List<Transaction> matched = new ArrayList<>();
 

@@ -6,7 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Detailed view of a credit card statement, including real transactions, projections, and payments. */
+/**
+ * Detailed view of a credit card statement, including real transactions, projections, and payments.
+ */
 @Data
 @Builder
 @NoArgsConstructor

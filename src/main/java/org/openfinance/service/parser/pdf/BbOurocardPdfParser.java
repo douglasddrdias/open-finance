@@ -51,7 +51,8 @@ public class BbOurocardPdfParser implements PdfStatementParser {
     private static final String CURRENCY_BRL = "BRL";
 
     private static final Pattern CARD_HEADER_PATTERN =
-            Pattern.compile("^(.+?)\\s*\\(\\s*Cart[aã]o\\s+(\\d{4})\\s*\\)\\s*$", Pattern.CASE_INSENSITIVE);
+            Pattern.compile(
+                    "^(.+?)\\s*\\(\\s*Cart[aã]o\\s+(\\d{4})\\s*\\)\\s*$", Pattern.CASE_INSENSITIVE);
 
     private static final Pattern TRANSACTION_LINE_PATTERN =
             Pattern.compile(
@@ -81,7 +82,8 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                     Pattern.CASE_INSENSITIVE);
 
     private static final Pattern INSTALLMENT_PATTERN =
-            Pattern.compile("\\bPARC\\s+(\\d{1,2})\\s*/\\s*(\\d{1,2})\\b", Pattern.CASE_INSENSITIVE);
+            Pattern.compile(
+                    "\\bPARC\\s+(\\d{1,2})\\s*/\\s*(\\d{1,2})\\b", Pattern.CASE_INSENSITIVE);
 
     private static final Map<String, Integer> PT_MONTHS =
             Map.ofEntries(
@@ -98,7 +100,10 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                     Map.entry("novembro", 11),
                     Map.entry("dezembro", 12));
 
-    /** Normalized BB statement section headers -> Open-Finance standard category (null = generic/unmapped). */
+    /**
+     * Normalized BB statement section headers -> Open-Finance standard category (null =
+     * generic/unmapped).
+     */
     private static final Map<String, String> SECTION_TO_CATEGORY = new HashMap<>();
 
     static {
@@ -130,8 +135,9 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                 normalized.contains("ourocard")
                         || normalized.contains("banco do brasil")
                         || normalized.contains("lancamentos nesta fatura");
-        boolean hasCardSection = CARD_HEADER_PATTERN.matcher(document.fullText()).find()
-                || normalized.contains("(cartao ");
+        boolean hasCardSection =
+                CARD_HEADER_PATTERN.matcher(document.fullText()).find()
+                        || normalized.contains("(cartao ");
         boolean hasTransactionLine =
                 document.pages().stream()
                         .flatMap(page -> page.lines())
@@ -160,7 +166,9 @@ public class BbOurocardPdfParser implements PdfStatementParser {
 
         int globalLineNumber = 0;
 
-        for (int pageIndex = 0; pageIndex < document.pages().size() && !reachedStatementEnd; pageIndex++) {
+        for (int pageIndex = 0;
+                pageIndex < document.pages().size() && !reachedStatementEnd;
+                pageIndex++) {
             String pageText = document.pages().get(pageIndex);
             if (pageText == null || pageText.isBlank()) {
                 continue;
@@ -201,7 +209,11 @@ public class BbOurocardPdfParser implements PdfStatementParser {
 
                 Matcher totalMatcher = TOTAL_FATURA_PATTERN.matcher(line);
                 if (totalMatcher.matches()) {
-                    totalFatura = parseSignedBrl(totalMatcher.group(1), totalMatcher.group(2), totalMatcher.group(3));
+                    totalFatura =
+                            parseSignedBrl(
+                                    totalMatcher.group(1),
+                                    totalMatcher.group(2),
+                                    totalMatcher.group(3));
                     reachedStatementEnd = true;
                     break;
                 }
@@ -242,14 +254,17 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                     String rawDescription = txMatcher.group(2).trim();
                     String countryCode = txMatcher.group(3).trim().toUpperCase(Locale.ROOT);
                     BigDecimal statementAmount =
-                            parseSignedBrl(txMatcher.group(4), txMatcher.group(5), txMatcher.group(6));
+                            parseSignedBrl(
+                                    txMatcher.group(4), txMatcher.group(5), txMatcher.group(6));
 
                     // Invert sign: BB purchase (+150.00) -> Open-Finance expense (-150.00);
-                    // BB refund/payment (-27.89 / -1000.00) -> Open-Finance credit (+27.89 / +1000.00).
+                    // BB refund/payment (-27.89 / -1000.00) -> Open-Finance credit (+27.89 /
+                    // +1000.00).
                     BigDecimal signedAmount = statementAmount.negate();
                     LocalDate txDate = resolveDate(dayMonth, referenceMonth);
 
-                    boolean isPaymentLine = isPaymentOrCreditLine(currentSection, rawDescription, statementAmount);
+                    boolean isPaymentLine =
+                            isPaymentOrCreditLine(currentSection, rawDescription, statementAmount);
                     currentCardAllSum = currentCardAllSum.add(statementAmount);
                     if (!isPaymentLine) {
                         currentCardPurchaseSum = currentCardPurchaseSum.add(statementAmount);
@@ -262,7 +277,11 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                         tags.add("cartao-" + currentCardLastFour);
                         memoParts.add(
                                 currentCardHolder != null && !currentCardHolder.isBlank()
-                                        ? "Cartão " + currentCardLastFour + " (" + currentCardHolder + ")"
+                                        ? "Cartão "
+                                                + currentCardLastFour
+                                                + " ("
+                                                + currentCardHolder
+                                                + ")"
                                         : "Cartão " + currentCardLastFour);
                     }
 
@@ -285,7 +304,8 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                         memoParts.add("Fatura BB: " + formatSectionDisplay(currentSection));
                     }
 
-                    String mappedCategory = currentSection != null ? SECTION_TO_CATEGORY.get(currentSection) : null;
+                    String mappedCategory =
+                            currentSection != null ? SECTION_TO_CATEGORY.get(currentSection) : null;
                     String referenceNumber =
                             buildReferenceHash(
                                     referenceMonth,
@@ -313,7 +333,9 @@ public class BbOurocardPdfParser implements PdfStatementParser {
                                     .institutionName(INSTITUTION_NAME)
                                     .paymentMethod("CREDIT_CARD")
                                     .statementReferenceMonth(
-                                            referenceMonth != null ? referenceMonth.toString() : null)
+                                            referenceMonth != null
+                                                    ? referenceMonth.toString()
+                                                    : null)
                                     .installmentNumber(currentParcel)
                                     .installmentTotal(totalParcels)
                                     .lineNumber(globalLineNumber)
@@ -403,7 +425,9 @@ public class BbOurocardPdfParser implements PdfStatementParser {
         }
         String norm = normalize(rawDescription);
         return statementAmount.signum() < 0
-                && (norm.startsWith("pgto") || norm.contains("pagamento") || norm.contains("debito conta"));
+                && (norm.startsWith("pgto")
+                        || norm.contains("pagamento")
+                        || norm.contains("debito conta"));
     }
 
     private YearMonth detectReferenceMonth(PdfDocumentText document) {

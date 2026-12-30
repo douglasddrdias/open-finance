@@ -73,7 +73,8 @@ class BbOurocardPdfParserTest {
                 01/12 OFERTA PROMOCIONAL NAO IMPORTAR BR R$ 999,99
                 """;
 
-        PdfDocumentText doc = new PdfDocumentText("fatura-bb.pdf", List.of(page1, page2, page6Promo));
+        PdfDocumentText doc =
+                new PdfDocumentText("fatura-bb.pdf", List.of(page1, page2, page6Promo));
         assertThat(parser.supports(doc)).isTrue();
 
         ImportParseResult result = parser.parse(doc, ImportParseContext.defaults());
@@ -113,7 +114,8 @@ class BbOurocardPdfParserTest {
         assertThat(tx4.getTags()).contains("cartao-0002");
         assertThat(tx4.getCategory()).isNull();
 
-        // 5. International installment on additional card -> internacional + parcelado + cartao-0002
+        // 5. International installment on additional card -> internacional + parcelado +
+        // cartao-0002
         ImportedTransaction tx5 = txs.get(4);
         assertThat(tx5.getTransactionDate()).isEqualTo(LocalDate.of(2025, 10, 2));
         assertThat(tx5.getAmount()).isEqualByComparingTo(new BigDecimal("-130.79"));
@@ -155,7 +157,8 @@ class BbOurocardPdfParserTest {
     }
 
     @Test
-    @DisplayName("Deduplication hash distinguishes identical same-day purchases and repeats cleanly")
+    @DisplayName(
+            "Deduplication hash distinguishes identical same-day purchases and repeats cleanly")
     void generatesDeterministicUniqueReferenceHashes() {
         String statement =
                 """
@@ -169,8 +172,10 @@ class BbOurocardPdfParserTest {
                 Subtotal R$ 25,00
                 """;
         PdfDocumentText doc = new PdfDocumentText("nov.pdf", List.of(statement));
-        List<ImportedTransaction> firstPass = parser.parse(doc, ImportParseContext.defaults()).getTransactions();
-        List<ImportedTransaction> secondPass = parser.parse(doc, ImportParseContext.defaults()).getTransactions();
+        List<ImportedTransaction> firstPass =
+                parser.parse(doc, ImportParseContext.defaults()).getTransactions();
+        List<ImportedTransaction> secondPass =
+                parser.parse(doc, ImportParseContext.defaults()).getTransactions();
 
         assertThat(firstPass).hasSize(2);
         assertThat(firstPass.get(0).getReferenceNumber()).startsWith("BBPDF:");
@@ -183,7 +188,8 @@ class BbOurocardPdfParserTest {
     }
 
     @Test
-    @DisplayName("Flags non-blocking reconciliation warning when subtotal disagrees with extracted sum")
+    @DisplayName(
+            "Flags non-blocking reconciliation warning when subtotal disagrees with extracted sum")
     void flagsSubtotalMismatchAsNonBlockingWarning() {
         String statement =
                 """
@@ -195,7 +201,9 @@ class BbOurocardPdfParserTest {
                 Subtotal R$ 99,00
                 """;
         List<ImportedTransaction> txs =
-                parser.parse(new PdfDocumentText("mismatch.pdf", List.of(statement)), ImportParseContext.defaults())
+                parser.parse(
+                                new PdfDocumentText("mismatch.pdf", List.of(statement)),
+                                ImportParseContext.defaults())
                         .getTransactions();
 
         assertThat(txs).hasSize(1);
@@ -299,7 +307,8 @@ class BbOurocardPdfParserTest {
             }
             if (ownerPassword != null) {
                 StandardProtectionPolicy policy =
-                        new StandardProtectionPolicy(ownerPassword, ownerPassword, new AccessPermission());
+                        new StandardProtectionPolicy(
+                                ownerPassword, ownerPassword, new AccessPermission());
                 policy.setEncryptionKeyLength(128);
                 document.protect(policy);
             }

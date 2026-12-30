@@ -118,8 +118,7 @@ public class ItauCardXlsxParser implements XlsxStatementParser {
     }
 
     @Override
-    public ImportParseResult parse(
-            Workbook workbook, String fileName, ImportParseContext context) {
+    public ImportParseResult parse(Workbook workbook, String fileName, ImportParseContext context) {
         Sheet sheet = workbook.getSheetAt(0);
         DataFormatter formatter = new DataFormatter(Locale.US);
 
@@ -182,8 +181,7 @@ public class ItauCardXlsxParser implements XlsxStatementParser {
                 if (norm.equals("titularidade"))
                     candidateCols.put("titularidade", cell.getColumnIndex());
                 if (norm.equals("nome")) candidateCols.put("nome", cell.getColumnIndex());
-                if (norm.equals("tipo do cartao"))
-                    candidateCols.put("tipo", cell.getColumnIndex());
+                if (norm.equals("tipo do cartao")) candidateCols.put("tipo", cell.getColumnIndex());
                 if (norm.equals("numero do cartao"))
                     candidateCols.put("numero", cell.getColumnIndex());
             }

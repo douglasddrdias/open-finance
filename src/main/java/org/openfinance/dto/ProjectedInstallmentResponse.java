@@ -7,7 +7,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Virtual projection of a future credit card installment (never persisted as a real transaction). */
+/**
+ * Virtual projection of a future credit card installment (never persisted as a real transaction).
+ */
 @Data
 @Builder
 @NoArgsConstructor

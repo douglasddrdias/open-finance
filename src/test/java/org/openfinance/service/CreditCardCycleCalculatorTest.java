@@ -21,9 +21,13 @@ class CreditCardCycleCalculatorTest {
         assertThat(bounds.closingDate()).isEqualTo(LocalDate.of(2027, 1, 10));
         assertThat(bounds.dueDate()).isEqualTo(LocalDate.of(2027, 1, 17));
 
-        assertThat(CreditCardCycleCalculator.referenceMonthForDate(LocalDate.of(2026, 12, 15), 10, 17))
+        assertThat(
+                        CreditCardCycleCalculator.referenceMonthForDate(
+                                LocalDate.of(2026, 12, 15), 10, 17))
                 .isEqualTo(YearMonth.of(2027, 1));
-        assertThat(CreditCardCycleCalculator.referenceMonthForDate(LocalDate.of(2026, 12, 10), 10, 17))
+        assertThat(
+                        CreditCardCycleCalculator.referenceMonthForDate(
+                                LocalDate.of(2026, 12, 10), 10, 17))
                 .isEqualTo(YearMonth.of(2026, 12));
     }
 
@@ -38,7 +42,9 @@ class CreditCardCycleCalculatorTest {
         assertThat(bounds.closingDate()).isEqualTo(LocalDate.of(2026, 12, 25));
         assertThat(bounds.dueDate()).isEqualTo(LocalDate.of(2027, 1, 5));
 
-        assertThat(CreditCardCycleCalculator.referenceMonthForDate(LocalDate.of(2026, 12, 26), 25, 5))
+        assertThat(
+                        CreditCardCycleCalculator.referenceMonthForDate(
+                                LocalDate.of(2026, 12, 26), 25, 5))
                 .isEqualTo(YearMonth.of(2027, 2));
     }
 

@@ -32,7 +32,10 @@ public class PdfTextExtractor {
         byte[] bytes = inputStream.readAllBytes();
         if (bytes.length == 0) {
             throw new IllegalArgumentException(
-                    message("error.import.pdf.noText", locale, "PDF file contains no readable text."));
+                    message(
+                            "error.import.pdf.noText",
+                            locale,
+                            "PDF file contains no readable text."));
         }
 
         try (PDDocument document = Loader.loadPDF(bytes)) {

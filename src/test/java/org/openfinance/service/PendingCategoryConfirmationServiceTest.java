@@ -133,34 +133,50 @@ class PendingCategoryConfirmationServiceTest {
             "Flags uncategorized or generic 'Other' imports as pending confirmation, unless rule-matched")
     void flagsPendingConfirmationCorrectly() {
         CategoryRepository categoryRepo = mock(CategoryRepository.class);
-        Category otherCategory = Category.builder().id(99L).name("Outros").nameKey("category.other").build();
+        Category otherCategory =
+                Category.builder().id(99L).name("Outros").nameKey("category.other").build();
         Category healthCategory = Category.builder().id(50L).name("Medicamentos").build();
         when(categoryRepo.findById(99L)).thenReturn(Optional.of(otherCategory));
         when(categoryRepo.findById(50L)).thenReturn(Optional.of(healthCategory));
 
-        Transaction uncategorized = Transaction.builder().type(TransactionType.EXPENSE).categoryId(null).build();
-        Transaction genericOther = Transaction.builder().type(TransactionType.EXPENSE).categoryId(99L).build();
-        Transaction specific = Transaction.builder().type(TransactionType.EXPENSE).categoryId(50L).build();
-        Transaction transfer = Transaction.builder().type(TransactionType.TRANSFER).categoryId(null).build();
+        Transaction uncategorized =
+                Transaction.builder().type(TransactionType.EXPENSE).categoryId(null).build();
+        Transaction genericOther =
+                Transaction.builder().type(TransactionType.EXPENSE).categoryId(99L).build();
+        Transaction specific =
+                Transaction.builder().type(TransactionType.EXPENSE).categoryId(50L).build();
+        Transaction transfer =
+                Transaction.builder().type(TransactionType.TRANSFER).categoryId(null).build();
 
         ImportedTransaction unmatched = ImportedTransaction.builder().build();
         ImportedTransaction ruleMatched = ImportedTransaction.builder().build();
         ruleMatched.addValidationError("RULE_MATCH: Rule 'Drogaria' matched");
 
-        assertThat(PendingCategoryConfirmationHelper.shouldFlagForConfirmation(uncategorized, unmatched, categoryRepo))
+        assertThat(
+                        PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                                uncategorized, unmatched, categoryRepo))
                 .isTrue();
-        assertThat(PendingCategoryConfirmationHelper.shouldFlagForConfirmation(genericOther, unmatched, categoryRepo))
+        assertThat(
+                        PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                                genericOther, unmatched, categoryRepo))
                 .isTrue();
-        assertThat(PendingCategoryConfirmationHelper.shouldFlagForConfirmation(specific, unmatched, categoryRepo))
+        assertThat(
+                        PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                                specific, unmatched, categoryRepo))
                 .isFalse();
-        assertThat(PendingCategoryConfirmationHelper.shouldFlagForConfirmation(transfer, unmatched, categoryRepo))
+        assertThat(
+                        PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                                transfer, unmatched, categoryRepo))
                 .isFalse();
-        assertThat(PendingCategoryConfirmationHelper.shouldFlagForConfirmation(genericOther, ruleMatched, categoryRepo))
+        assertThat(
+                        PendingCategoryConfirmationHelper.shouldFlagForConfirmation(
+                                genericOther, ruleMatched, categoryRepo))
                 .isFalse();
     }
 
     @Test
-    @DisplayName("Confirms category, creates hierarchical CONTAINS rule, and auto-confirms matching pending rows")
+    @DisplayName(
+            "Confirms category, creates hierarchical CONTAINS rule, and auto-confirms matching pending rows")
     void confirmsCategoryCreatesRuleAndAppliesToOtherPending() {
         TransactionRepository txRepo = mock(TransactionRepository.class);
         CategoryRepository catRepo = mock(CategoryRepository.class);
@@ -204,7 +220,11 @@ class PendingCategoryConfirmationServiceTest {
         when(txRepo.findByUserIdAndPendingConfirmationTrueAndIsDeletedFalse(7L))
                 .thenReturn(List.of(otherMatchingTx, otherUnrelatedTx));
         when(ruleService.createRule(eq(7L), any(TransactionRuleRequest.class)))
-                .thenReturn(TransactionRuleResponse.builder().id(55L).name("Drogaria -> Saúde:Medicamentos").build());
+                .thenReturn(
+                        TransactionRuleResponse.builder()
+                                .id(55L)
+                                .name("Drogaria -> Saúde:Medicamentos")
+                                .build());
 
         CategoryConfirmationRequest request =
                 CategoryConfirmationRequest.builder()
@@ -239,7 +259,8 @@ class PendingCategoryConfirmationServiceTest {
     }
 
     @Test
-    @DisplayName("NotificationService emits PENDING_CATEGORY_CONFIRMATION starting at 1 pending item")
+    @DisplayName(
+            "NotificationService emits PENDING_CATEGORY_CONFIRMATION starting at 1 pending item")
     void notificationServiceEmitsAlertForSinglePendingTransaction() {
         AssetRepository assets = mock(AssetRepository.class);
         TransactionRepository transactions = mock(TransactionRepository.class);
@@ -277,7 +298,8 @@ class PendingCategoryConfirmationServiceTest {
                                 assertThat(n.getCount()).isEqualTo(1);
                                 assertThat(n.getActionUrl())
                                         .isEqualTo("/transactions?pendingConfirmation=true");
-                                assertThat(n.getTitle()).isEqualTo("Confirmação de categoria pendente");
+                                assertThat(n.getTitle())
+                                        .isEqualTo("Confirmação de categoria pendente");
                             });
         } finally {
             LocaleContextHolder.setLocale(previous);

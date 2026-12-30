@@ -96,6 +96,33 @@ export interface ImportSplit {
   memo: string;
 }
 
+export type RecurringMatchKind = 'EXISTING_OCCURRENCE' | 'UPCOMING_OCCURRENCE';
+export type RecurringMatchAction = 'LINK' | 'IMPORT_NEW';
+
+export interface RecurringCandidate {
+  kind: RecurringMatchKind;
+  transactionId: number | null;
+  recurringTransactionId: number;
+  ruleDescription: string;
+  rulePayee?: string | null;
+  expectedDate: string;
+  expectedAmount: string | number;
+  amountDiff: string | number;
+  dateDiffDays: number;
+}
+
+export interface RecurringMatch {
+  kind: RecurringMatchKind;
+  transactionId: number | null;
+  recurringTransactionId: number;
+  ruleDescription: string;
+  expectedDate: string;
+  expectedAmount: string | number;
+  amountDiff: string | number;
+  autoMatched: boolean;
+  action: RecurringMatchAction;
+}
+
 /**
  * Import transaction DTO
  */
@@ -136,6 +163,8 @@ export interface ImportTransactionDTO {
   splits: ImportSplit[];
   validationErrors: string[];
   potentialDuplicate: boolean;
+  recurringMatch?: RecurringMatch | null;
+  recurringCandidates?: RecurringCandidate[];
   sourceFileName: string;
   sourceUploadId?: string;
   rawData: string | null;

@@ -24,6 +24,9 @@ import {
   Calendar,
   Paperclip,
   Edit,
+  Link2,
+  CheckCircle2,
+  Clock,
 } from 'lucide-react';
 import { parseISO, formatDistanceToNow } from 'date-fns';
 import { Button } from '@/components/ui/Button';
@@ -34,8 +37,16 @@ import { ConvertedAmount } from '@/components/ui/ConvertedAmount';
 import { useAuthContext } from '@/context/AuthContext';
 import { useLatestExchangeRate } from '@/hooks/useCurrency';
 import { useLocale } from '@/context/LocaleContext';
+import {
+  useRecurringOccurrences,
+  useRecurringOccurrenceCandidates,
+  useReconcileRecurringOccurrence,
+  useUpcomingRecurringCandidates,
+  useReconcileUpcomingOccurrence,
+} from '@/hooks/useRecurringTransactions';
 import { cn } from '@/lib/utils';
 import type { RecurringTransaction } from '@/types/recurringTransaction';
+import type { Transaction } from '@/types/transaction';
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -47,7 +58,7 @@ interface RecurringTransactionDetailModalProps {
 
 // ─── Tab type ─────────────────────────────────────────────────────────────────
 
-type Tab = 'overview' | 'attachments';
+type Tab = 'overview' | 'occurrences' | 'attachments';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -87,6 +98,28 @@ export function RecurringTransactionDetailModal({
   const { date: formatDate } = useDateFormatter();
   const { t: tr } = useTranslation('recurring');
   const [activeTab, setActiveTab] = useState<Tab>('overview');
+  const [linkingOccurrenceId, setLinkingOccurrenceId] = useState<number | null>(null);
+  const [linkingUpcoming, setLinkingUpcoming] = useState(false);
+  const [linkedUpcomingDate, setLinkedUpcomingDate] = useState<string | null>(null);
+  const { data: occurrences = [], isLoading: occurrencesLoading } = useRecurringOccurrences(
+    activeTab === 'occurrences' ? recurringTransaction.id : null
+  );
+  const { data: candidates = [], isLoading: candidatesLoading } = useRecurringOccurrenceCandidates(
+    activeTab === 'occurrences' && linkingOccurrenceId !== null ? recurringTransaction.id : null,
+    linkingOccurrenceId
+  );
+  const { data: upcomingCandidates = [], isLoading: upcomingCandidatesLoading } =
+    useUpcomingRecurringCandidates(
+      activeTab === 'occurrences' && linkingUpcoming ? recurringTransaction.id : null
+    );
+  const reconcileMutation = useReconcileRecurringOccurrence();
+  const reconcileUpcomingMutation = useReconcileUpcomingOccurrence();
+  const showUpcomingCard =
+    recurringTransaction.isActive &&
+    !recurringTransaction.isEnded &&
+    recurringTransaction.type !== 'TRANSFER' &&
+    Boolean(recurringTransaction.nextOccurrence) &&
+    linkedUpcomingDate !== recurringTransaction.nextOccurrence;
   const { baseCurrency } = useAuthContext();
   const { dateFnsLocale } = useLocale();
 
@@ -134,6 +167,7 @@ export function RecurringTransactionDetailModal({
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'overview', label: tr('detail.tabs.overview') },
+    { key: 'occurrences', label: tr('detail.tabs.occurrences') },
     { key: 'attachments', label: tr('detail.tabs.attachments') },
   ];
 
@@ -392,6 +426,285 @@ export function RecurringTransactionDetailModal({
                     <LinkedText text={recurringTransaction.notes} />
                   </p>
                 </div>
+              )}
+            </div>
+          )}
+
+          {/* ── Occurrences Tab ── */}
+          {activeTab === 'occurrences' && (
+            <div className="space-y-3">
+              {showUpcomingCard && (
+                <div className="bg-background border border-primary/30 rounded-lg p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-medium text-foreground">
+                          {formatDate(recurringTransaction.nextOccurrence)}
+                        </span>
+                        <Badge variant="info" size="sm">
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {tr('detail.occurrences.scheduled')}
+                          </span>
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className={cn('text-sm font-semibold font-mono', typeConfig.color)}>
+                        {typeConfig.sign}
+                        <ConvertedAmount
+                          amount={
+                            decimalValue(recurringTransaction, 'amount') ??
+                            recurringTransaction.amount
+                          }
+                          currency={recurringTransaction.currency}
+                          baseCurrency={baseCurrency}
+                        />
+                      </span>
+                      <Button
+                        type="button"
+                        variant={linkingUpcoming ? 'ghost' : 'secondary'}
+                        size="sm"
+                        onClick={() => setLinkingUpcoming(prev => !prev)}
+                      >
+                        <Link2 className="h-3.5 w-3.5 mr-1.5" />
+                        {linkingUpcoming
+                          ? tr('detail.occurrences.cancel')
+                          : tr('detail.occurrences.linkAction')}
+                      </Button>
+                    </div>
+                  </div>
+
+                  {linkingUpcoming && (
+                    <div className="border-t border-border pt-3 space-y-2">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        {tr('detail.occurrences.selectCandidate')}
+                      </p>
+                      {upcomingCandidatesLoading ? (
+                        <p className="text-xs text-muted-foreground">
+                          {tr('detail.occurrences.loading')}
+                        </p>
+                      ) : upcomingCandidates.length === 0 ? (
+                        <p className="text-xs text-muted-foreground">
+                          {tr('detail.occurrences.noCandidates')}
+                        </p>
+                      ) : (
+                        <div className="space-y-2 max-h-60 overflow-y-auto">
+                          {upcomingCandidates.map(candidate => (
+                            <div
+                              key={candidate.id}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-2"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-medium text-foreground truncate">
+                                  {candidate.description || candidate.payee}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  {formatDate(candidate.date)}
+                                  {candidate.payee && candidate.payee !== candidate.description
+                                    ? ` · ${candidate.payee}`
+                                    : ''}
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={cn(
+                                    'text-sm font-semibold font-mono',
+                                    typeConfig.color
+                                  )}
+                                >
+                                  {typeConfig.sign}
+                                  <ConvertedAmount
+                                    amount={decimalValue(candidate, 'amount') ?? candidate.amount}
+                                    currency={candidate.currency}
+                                    baseCurrency={baseCurrency}
+                                  />
+                                </span>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  disabled={reconcileUpcomingMutation.isPending}
+                                  onClick={() =>
+                                    reconcileUpcomingMutation.mutate(
+                                      {
+                                        recurringId: recurringTransaction.id,
+                                        transactionId: candidate.id,
+                                      },
+                                      {
+                                        onSuccess: () => {
+                                          setLinkingUpcoming(false);
+                                          setLinkedUpcomingDate(
+                                            recurringTransaction.nextOccurrence
+                                          );
+                                        },
+                                      }
+                                    )
+                                  }
+                                >
+                                  {reconcileUpcomingMutation.isPending
+                                    ? tr('detail.occurrences.linking')
+                                    : tr('detail.occurrences.confirmLink')}
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {occurrencesLoading ? (
+                <p className="text-sm text-muted-foreground py-6 text-center">
+                  {tr('detail.occurrences.loading')}
+                </p>
+              ) : occurrences.length === 0 && !showUpcomingCard ? (
+                <p className="text-sm text-muted-foreground py-6 text-center">
+                  {tr('detail.occurrences.empty')}
+                </p>
+              ) : (
+                occurrences.map((occ: Transaction) => {
+                  const isReconciled = Boolean(occ.isReconciled);
+                  const expectedDate = (occ as Transaction & { recurringExpectedDate?: string })
+                    .recurringExpectedDate;
+                  const isPicking = linkingOccurrenceId === occ.id;
+                  return (
+                    <div
+                      key={occ.id}
+                      className="bg-background border border-border rounded-lg p-4 space-y-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="space-y-0.5 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-sm font-medium text-foreground">
+                              {formatDate(occ.date)}
+                            </span>
+                            {isReconciled ? (
+                              <Badge variant="success" size="sm">
+                                <span className="inline-flex items-center gap-1">
+                                  <CheckCircle2 className="h-3 w-3" />
+                                  {tr('detail.occurrences.reconciled')}
+                                </span>
+                              </Badge>
+                            ) : (
+                              <Badge variant="warning" size="sm">
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock className="h-3 w-3" />
+                                  {tr('detail.occurrences.pending')}
+                                </span>
+                              </Badge>
+                            )}
+                          </div>
+                          {expectedDate && expectedDate !== occ.date && (
+                            <p className="text-xs text-muted-foreground">
+                              {tr('detail.occurrences.expectedDate', {
+                                date: formatDate(expectedDate),
+                              })}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className={cn('text-sm font-semibold font-mono', typeConfig.color)}>
+                            {typeConfig.sign}
+                            <ConvertedAmount
+                              amount={decimalValue(occ, 'amount') ?? occ.amount}
+                              currency={occ.currency}
+                              baseCurrency={baseCurrency}
+                            />
+                          </span>
+                          {!isReconciled && (
+                            <Button
+                              type="button"
+                              variant={isPicking ? 'ghost' : 'secondary'}
+                              size="sm"
+                              onClick={() => setLinkingOccurrenceId(isPicking ? null : occ.id)}
+                            >
+                              <Link2 className="h-3.5 w-3.5 mr-1.5" />
+                              {isPicking
+                                ? tr('detail.occurrences.cancel')
+                                : tr('detail.occurrences.linkAction')}
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+
+                      {isPicking && (
+                        <div className="border-t border-border pt-3 space-y-2">
+                          <p className="text-xs font-medium text-muted-foreground">
+                            {tr('detail.occurrences.selectCandidate')}
+                          </p>
+                          {candidatesLoading ? (
+                            <p className="text-xs text-muted-foreground">
+                              {tr('detail.occurrences.loading')}
+                            </p>
+                          ) : candidates.length === 0 ? (
+                            <p className="text-xs text-muted-foreground">
+                              {tr('detail.occurrences.noCandidates')}
+                            </p>
+                          ) : (
+                            <div className="space-y-2 max-h-60 overflow-y-auto">
+                              {candidates.map(candidate => (
+                                <div
+                                  key={candidate.id}
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-2"
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-sm font-medium text-foreground truncate">
+                                      {candidate.description || candidate.payee}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                      {formatDate(candidate.date)}
+                                      {candidate.payee && candidate.payee !== candidate.description
+                                        ? ` · ${candidate.payee}`
+                                        : ''}
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <span
+                                      className={cn(
+                                        'text-sm font-semibold font-mono',
+                                        typeConfig.color
+                                      )}
+                                    >
+                                      {typeConfig.sign}
+                                      <ConvertedAmount
+                                        amount={
+                                          decimalValue(candidate, 'amount') ?? candidate.amount
+                                        }
+                                        currency={candidate.currency}
+                                        baseCurrency={baseCurrency}
+                                      />
+                                    </span>
+                                    <Button
+                                      type="button"
+                                      size="sm"
+                                      disabled={reconcileMutation.isPending}
+                                      onClick={() =>
+                                        reconcileMutation.mutate(
+                                          {
+                                            recurringId: recurringTransaction.id,
+                                            occurrenceId: occ.id,
+                                            transactionId: candidate.id,
+                                          },
+                                          { onSuccess: () => setLinkingOccurrenceId(null) }
+                                        )
+                                      }
+                                    >
+                                      {reconcileMutation.isPending
+                                        ? tr('detail.occurrences.linking')
+                                        : tr('detail.occurrences.confirmLink')}
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
               )}
             </div>
           )}

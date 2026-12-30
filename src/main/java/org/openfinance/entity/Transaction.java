@@ -507,6 +507,16 @@ public class Transaction {
     @Column(name = "installment_total")
     private Integer installmentTotal;
 
+    /** Optional link to the recurring transaction rule that generated this occurrence. */
+    @Column(name = "recurring_transaction_id")
+    private Long recurringTransactionId;
+
+    /**
+     * Originally scheduled date of the recurring occurrence (preserved after bank reconciliation).
+     */
+    @Column(name = "recurring_expected_date")
+    private LocalDate recurringExpectedDate;
+
     /**
      * Indicates if this transaction has been reconciled with bank statements.
      *

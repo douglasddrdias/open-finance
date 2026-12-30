@@ -351,10 +351,23 @@ public class RecurringTransaction {
     @Column(name = "anchor_day", nullable = false)
     private Integer anchorDay;
 
+    /** Date tolerance in days when matching bank statement entries to occurrences. */
+    @Min(0)
+    @Max(31)
+    @Builder.Default
+    @Column(name = "date_tolerance_days", nullable = false)
+    private Integer dateToleranceDays = 5;
+
+    /** Returns the configured date tolerance in days, falling back to 5 if null. */
+    public int effectiveDateToleranceDays() {
+        return dateToleranceDays != null ? dateToleranceDays : 5;
+    }
+
     @PrePersist
     @PreUpdate
     private void initializeAnchor() {
         if (anchorDay == null && nextOccurrence != null) anchorDay = nextOccurrence.getDayOfMonth();
+        if (dateToleranceDays == null) dateToleranceDays = 5;
     }
 
     /**

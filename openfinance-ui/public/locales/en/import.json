@@ -154,11 +154,14 @@
       "duplicates_other": "duplicates",
       "errors_one": "error",
       "errors_other": "errors",
+      "recurring_one": "linked to recurring",
+      "recurring_other": "linked to recurring",
       "transactions_one": "transaction",
       "transactions_other": "transactions"
     },
     "filters": {
       "all": "All",
+      "recurring": "Recurring ({{count}})",
       "duplicates": "Duplicates ({{count}})",
       "errors": "Errors ({{count}})",
       "uncategorized": "Uncategorized ({{count}})",
@@ -228,8 +231,15 @@
       "ai": "AI",
       "skipped": "Skipped",
       "split": "Split",
+      "recurring": "Recurring",
       "toCreate_one": "{{count}} to create",
       "toCreate_other": "{{count}} to create"
+    },
+    "recurring": {
+      "selectLabel": "Link to recurring transaction",
+      "importAsNew": "Import as new",
+      "linkedTooltip": "Linked to {{name}} (expected {{date}}, {{amount}})",
+      "expectedDiff": "Expected {{amount}} ({{diff}})"
     },
     "actions": {
       "mapExisting": "Map to existing category instead",

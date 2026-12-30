@@ -19,7 +19,8 @@ class ItauCardXlsxParserTest {
     private final ItauCardXlsxParser parser = new ItauCardXlsxParser();
 
     @Test
-    @DisplayName("parses Itaú open credit card XLSX statement with installments, virtual card, and payment line")
+    @DisplayName(
+            "parses Itaú open credit card XLSX statement with installments, virtual card, and payment line")
     void shouldParseItauCardXlsxStatement() throws Exception {
         try (Workbook wb = new XSSFWorkbook()) {
             Sheet sheet = wb.createSheet("Fatura 01-27");

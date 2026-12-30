@@ -40,8 +40,7 @@ public interface CreditCardStatementService {
     CreditCardStatementDetailResponse linkPayment(
             Long userId, Long statementId, LinkStatementPaymentRequest request);
 
-    CreditCardStatementDetailResponse unlinkPayment(
-            Long userId, Long statementId, Long paymentId);
+    CreditCardStatementDetailResponse unlinkPayment(Long userId, Long statementId, Long paymentId);
 
     List<TransactionResponse> findCandidatePayments(Long userId, Long statementId);
 

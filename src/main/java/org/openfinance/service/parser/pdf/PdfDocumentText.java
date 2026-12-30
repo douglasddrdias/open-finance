@@ -9,7 +9,9 @@ public record PdfDocumentText(String fileName, List<String> pages) {
         pages = pages == null ? List.of() : List.copyOf(pages);
     }
 
-    /** Concatenates all pages separated by line breaks for signature detection and metadata search. */
+    /**
+     * Concatenates all pages separated by line breaks for signature detection and metadata search.
+     */
     public String fullText() {
         return String.join("\n", pages);
     }

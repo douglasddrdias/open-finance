@@ -319,4 +319,10 @@ public class TransactionResponse {
 
     /** Total number of installments. */
     private Integer installmentTotal;
+
+    /** Optional link to the recurring transaction rule that generated this occurrence. */
+    private Long recurringTransactionId;
+
+    /** Originally scheduled date of the recurring occurrence. */
+    private LocalDate recurringExpectedDate;
 }

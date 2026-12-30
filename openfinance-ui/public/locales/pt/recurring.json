@@ -116,7 +116,22 @@
     "amountLabel": "Valor por ocorrência",
     "tabs": {
       "overview": "Visão geral",
+      "occurrences": "Ocorrências",
       "attachments": "Anexos"
+    },
+    "occurrences": {
+      "loading": "Carregando…",
+      "empty": "Nenhuma ocorrência gerada para esta regra ainda.",
+      "reconciled": "Conciliada",
+      "pending": "Pendente",
+      "scheduled": "Agendada",
+      "expectedDate": "Prevista em {{date}}",
+      "linkAction": "Associar transação",
+      "selectCandidate": "Selecione a transação correspondente nesta conta (±15 dias):",
+      "noCandidates": "Nenhuma transação elegível encontrada em ±15 dias.",
+      "confirmLink": "Associar",
+      "linking": "Associando…",
+      "cancel": "Cancelar"
     },
     "sections": {
       "schedule": "Agendamento",

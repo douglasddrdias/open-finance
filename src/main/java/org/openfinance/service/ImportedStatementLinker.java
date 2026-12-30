@@ -36,7 +36,9 @@ final class ImportedStatementLinker {
             return;
         }
         Account account =
-                accountRepository.findByIdAndUserId(transaction.getAccountId(), userId).orElse(null);
+                accountRepository
+                        .findByIdAndUserId(transaction.getAccountId(), userId)
+                        .orElse(null);
         if (account == null || account.getType() != AccountType.CREDIT_CARD) {
             return;
         }
@@ -91,7 +93,10 @@ final class ImportedStatementLinker {
             }
             return objectMapper.treeToValue(node, ImportParseResult.StatementMetadata.class);
         } catch (Exception ex) {
-            log.warn("Failed to parse statementMetadata from import session {}", session.getId(), ex);
+            log.warn(
+                    "Failed to parse statementMetadata from import session {}",
+                    session.getId(),
+                    ex);
             return null;
         }
     }

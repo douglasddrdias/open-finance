@@ -110,7 +110,8 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
         int horizon = Math.max(0, Math.min(futureMonths, 24));
         Map<YearMonth, List<ProjectedInstallmentResponse>> futureProjections =
                 horizon > 0
-                        ? projectionService.projectFutureByMonth(userId, card, currentMonth, horizon)
+                        ? projectionService.projectFutureByMonth(
+                                userId, card, currentMonth, horizon)
                         : Map.of();
 
         Set<YearMonth> monthsToInclude = new LinkedHashSet<>(persistedByMonth.keySet());
@@ -135,7 +136,8 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
                     futureProjections.containsKey(month)
                             ? futureProjections.get(month)
                             : projectionService.projectForMonth(userId, card, month);
-            summaries.add(buildSummary(userId, card, month, persisted, projected, today, currentMonth));
+            summaries.add(
+                    buildSummary(userId, card, month, persisted, projected, today, currentMonth));
         }
         return summaries;
     }
@@ -177,8 +179,7 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
                         currentMonth);
 
         List<TransactionResponse> txResponses = mapTransactions(userId, card, cycleTransactions);
-        List<CreditCardStatementPaymentResponse> paymentResponses =
-                mapPayments(userId, payments);
+        List<CreditCardStatementPaymentResponse> paymentResponses = mapPayments(userId, payments);
 
         return CreditCardStatementDetailResponse.builder()
                 .summary(summary)
@@ -239,7 +240,11 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
         String description =
                 request.getNotes() != null && !request.getNotes().isBlank()
                         ? request.getNotes().trim()
-                        : "Pagamento fatura " + card.getName() + " (" + statement.getReferenceMonth() + ")";
+                        : "Pagamento fatura "
+                                + card.getName()
+                                + " ("
+                                + statement.getReferenceMonth()
+                                + ")";
 
         TransactionRequest transferRequest =
                 TransactionRequest.builder()
@@ -460,8 +465,7 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
                         today,
                         currentMonth);
 
-        BigDecimal currentBalance =
-                card.getBalance() != null ? card.getBalance() : BigDecimal.ZERO;
+        BigDecimal currentBalance = card.getBalance() != null ? card.getBalance() : BigDecimal.ZERO;
         BigDecimal currentDebt =
                 currentBalance.signum() < 0 ? currentBalance.negate() : BigDecimal.ZERO;
         BigDecimal committedFuture =
@@ -540,9 +544,11 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
                 CreditCardCycleCalculator.cycleForMonth(
                         month, card.getStatementClosingDay(), card.getStatementDueDay());
 
-        LocalDate periodStart = persisted != null ? persisted.getPeriodStart() : bounds.periodStart();
+        LocalDate periodStart =
+                persisted != null ? persisted.getPeriodStart() : bounds.periodStart();
         LocalDate periodEnd = persisted != null ? persisted.getPeriodEnd() : bounds.periodEnd();
-        LocalDate closingDate = persisted != null ? persisted.getClosingDate() : bounds.closingDate();
+        LocalDate closingDate =
+                persisted != null ? persisted.getClosingDate() : bounds.closingDate();
         LocalDate dueDate = persisted != null ? persisted.getDueDate() : bounds.dueDate();
 
         Set<Long> linkedPaymentTxIds = new LinkedHashSet<>();
@@ -553,7 +559,8 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
         BigDecimal purchases = BigDecimal.ZERO;
         BigDecimal credits = BigDecimal.ZERO;
         for (Transaction tx : cycleTxs) {
-            BigDecimal amount = tx.getBalanceAmount() != null ? tx.getBalanceAmount() : BigDecimal.ZERO;
+            BigDecimal amount =
+                    tx.getBalanceAmount() != null ? tx.getBalanceAmount() : BigDecimal.ZERO;
             if (tx.getType() == TransactionType.EXPENSE) {
                 purchases = purchases.add(amount);
             } else if (tx.getType() == TransactionType.INCOME) {
@@ -588,7 +595,8 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
         BigDecimal projectedTotal = statementTotal.add(projectedInstallmentsTotal);
 
         CreditCardStatementStatus effectiveStatus =
-                computeEffectiveStatus(persisted, closingDate, dueDate, statementTotal, paidAmount, today);
+                computeEffectiveStatus(
+                        persisted, closingDate, dueDate, statementTotal, paidAmount, today);
 
         return CreditCardStatementSummaryResponse.builder()
                 .id(persisted != null ? persisted.getId() : null)
@@ -627,8 +635,7 @@ public class CreditCardStatementServiceImpl implements CreditCardStatementServic
             return CreditCardStatementStatus.PARTIALLY_PAID;
         }
         boolean closed =
-                (persisted != null
-                                && persisted.getStatus() != CreditCardStatementStatus.OPEN)
+                (persisted != null && persisted.getStatus() != CreditCardStatementStatus.OPEN)
                         || today.isAfter(closingDate);
         if (!closed) {
             return CreditCardStatementStatus.OPEN;

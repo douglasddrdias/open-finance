@@ -11,7 +11,9 @@ import org.openfinance.service.parser.ImportParseContext;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
-/** Routes uploaded PDF statements to the first registered {@link PdfStatementParser} that matches. */
+/**
+ * Routes uploaded PDF statements to the first registered {@link PdfStatementParser} that matches.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j

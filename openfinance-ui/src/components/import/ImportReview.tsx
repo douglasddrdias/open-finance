@@ -40,6 +40,7 @@ import {
   Tag,
   Info,
   ListTree,
+  Repeat,
 } from 'lucide-react';
 import { useCategories } from '@/hooks/useCategories';
 import { useActivePayees } from '@/hooks/usePayees';
@@ -60,7 +61,11 @@ import {
 import { categoryPath, matchingCategories, type CategoryPathNode } from '@/utils/category-path';
 import { ImportReviewDetails } from '@/components/import/ImportReviewDetails';
 import { ImportReviewBulkEdit } from '@/components/import/ImportReviewBulkEdit';
-import type { ImportTransactionDTO } from '@/types/import';
+import type {
+  ImportTransactionDTO,
+  RecurringCandidate,
+  RecurringMatch,
+} from '@/types/import';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -85,7 +90,21 @@ export interface ImportReviewProps {
   onNewCategoryNamesChange: (names: string[]) => void;
 }
 
-type FilterType = 'all' | 'duplicates' | 'errors' | 'uncategorized' | 'auto_assigned';
+type FilterType = 'all' | 'duplicates' | 'errors' | 'uncategorized' | 'auto_assigned' | 'recurring';
+
+const recurringKey = (
+  item: Pick<RecurringCandidate, 'kind' | 'transactionId' | 'recurringTransactionId' | 'expectedDate'>
+): string =>
+  item.kind === 'EXISTING_OCCURRENCE' && item.transactionId != null
+    ? `TX:${item.transactionId}`
+    : `REC:${item.recurringTransactionId}:${item.expectedDate}`;
+
+const formatDiff = (diff: string | number, currency: string): string => {
+  const num = Number(diff);
+  if (!Number.isFinite(num) || num === 0) return '';
+  const sign = num > 0 ? '+' : '-';
+  return `${sign}${getCurrencySymbol(currency)} ${Math.abs(num).toFixed(2)}`;
+};
 
 interface EditState {
   transactionDate: string;
@@ -363,6 +382,11 @@ export function ImportReview({
         return transactionsWithIndex.filter(t => !isCategorized(t));
       case 'auto_assigned':
         return transactionsWithIndex.filter(t => autoAssignedIndices.has(t.originalIndex));
+      case 'recurring':
+        return transactionsWithIndex.filter(
+          t =>
+            t.recurringMatch?.action === 'LINK' || (t.recurringCandidates?.length ?? 0) > 0
+        );
       default:
         return transactionsWithIndex;
     }
@@ -378,8 +402,75 @@ export function ImportReview({
       duplicates: transactions.filter(t => t.potentialDuplicate).length,
       errors: errorCount,
       categorized: transactions.filter(isCategorized).length,
+      recurringLinked: transactions.filter(t => t.recurringMatch?.action === 'LINK').length,
+      recurringWithCandidates: transactions.filter(
+        t => t.recurringMatch?.action === 'LINK' || (t.recurringCandidates?.length ?? 0) > 0
+      ).length,
     };
   }, [transactions, isCategorized]);
+
+  const handleRecurringChange = useCallback(
+    (rowIndex: number, value: string) => {
+      const target = transactions[rowIndex];
+      if (!target) return;
+      if (value === '__NEW__') {
+        const base = target.recurringMatch ?? target.recurringCandidates?.[0];
+        const nextMatch: RecurringMatch | null = base
+          ? {
+              kind: base.kind,
+              transactionId: base.transactionId,
+              recurringTransactionId: base.recurringTransactionId,
+              ruleDescription: base.ruleDescription,
+              expectedDate: base.expectedDate,
+              expectedAmount: base.expectedAmount,
+              amountDiff: base.amountDiff,
+              autoMatched: false,
+              action: 'IMPORT_NEW',
+            }
+          : null;
+        onTransactionsChange(
+          transactions.map((row, idx) =>
+            idx === rowIndex ? { ...row, recurringMatch: nextMatch } : row
+          )
+        );
+        return;
+      }
+      const chosen = target.recurringCandidates?.find(c => recurringKey(c) === value);
+      if (!chosen) return;
+      const chosenKey = recurringKey(chosen);
+      const nextMatch: RecurringMatch = {
+        kind: chosen.kind,
+        transactionId: chosen.transactionId,
+        recurringTransactionId: chosen.recurringTransactionId,
+        ruleDescription: chosen.ruleDescription,
+        expectedDate: chosen.expectedDate,
+        expectedAmount: chosen.expectedAmount,
+        amountDiff: chosen.amountDiff,
+        autoMatched: false,
+        action: 'LINK',
+      };
+      onTransactionsChange(
+        transactions.map((row, idx) => {
+          if (idx === rowIndex) {
+            return {
+              ...row,
+              recurringMatch: nextMatch,
+              potentialDuplicate: false,
+              validationErrors: row.validationErrors.filter(e => !e.startsWith('DUPLICATE:')),
+            };
+          }
+          if (
+            row.recurringMatch?.action === 'LINK' &&
+            recurringKey(row.recurringMatch) === chosenKey
+          ) {
+            return { ...row, recurringMatch: null };
+          }
+          return row;
+        })
+      );
+    },
+    [transactions, onTransactionsChange]
+  );
 
   const allSelected =
     filteredTransactions.length > 0 &&
@@ -537,6 +628,16 @@ export function ImportReview({
               {t('review.stats.categorized')}
             </span>
           </span>
+          {stats.recurringLinked > 0 && (
+            <>
+              <span className="text-text-tertiary">·</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+                <Repeat className="h-3.5 w-3.5" />
+                {stats.recurringLinked}{' '}
+                {t('review.stats.recurring', { count: stats.recurringLinked })}
+              </span>
+            </>
+          )}
           {stats.duplicates > 0 && (
             <>
               <span className="text-text-tertiary">·</span>
@@ -556,15 +657,17 @@ export function ImportReview({
         </div>
 
         <div className="flex flex-wrap gap-1">
-          {(['all', 'duplicates', 'errors', 'uncategorized'] as FilterType[]).map(f => {
+          {(['all', 'recurring', 'duplicates', 'errors', 'uncategorized'] as FilterType[]).map(f => {
             const count =
-              f === 'duplicates'
-                ? stats.duplicates
-                : f === 'errors'
-                  ? stats.errors
-                  : f === 'uncategorized'
-                    ? stats.total - stats.categorized
-                    : null;
+              f === 'recurring'
+                ? stats.recurringWithCandidates
+                : f === 'duplicates'
+                  ? stats.duplicates
+                  : f === 'errors'
+                    ? stats.errors
+                    : f === 'uncategorized'
+                      ? stats.total - stats.categorized
+                      : null;
             if (f !== 'all' && count === 0) return null;
             return (
               <FilterChoice
@@ -577,13 +680,15 @@ export function ImportReview({
               >
                 {f === 'all'
                   ? t('review.filters.all')
-                  : f === 'duplicates'
-                    ? t('review.filters.duplicates', { count: stats.duplicates })
-                    : f === 'errors'
-                      ? t('review.filters.errors', { count: stats.errors })
-                      : t('review.filters.uncategorized', {
-                          count: stats.total - stats.categorized,
-                        })}
+                  : f === 'recurring'
+                    ? t('review.filters.recurring', { count: stats.recurringWithCandidates })
+                    : f === 'duplicates'
+                      ? t('review.filters.duplicates', { count: stats.duplicates })
+                      : f === 'errors'
+                        ? t('review.filters.errors', { count: stats.errors })
+                        : t('review.filters.uncategorized', {
+                            count: stats.total - stats.categorized,
+                          })}
               </FilterChoice>
             );
           })}
@@ -1219,7 +1324,70 @@ export function ImportReview({
                                 {t('review.labels.split')}
                               </Badge>
                             )}
+                            {transaction.recurringMatch?.action === 'LINK' && (
+                              <Badge
+                                variant="success"
+                                size="sm"
+                                className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                                title={t('review.recurring.linkedTooltip', {
+                                  name: transaction.recurringMatch.ruleDescription,
+                                  date: formatDate(transaction.recurringMatch.expectedDate),
+                                  amount: `${getCurrencySymbol(currency)} ${Number(
+                                    transaction.recurringMatch.expectedAmount
+                                  ).toFixed(2)}`,
+                                })}
+                              >
+                                <span className="inline-flex items-center gap-1">
+                                  <Repeat className="h-3 w-3" />
+                                  <span>{t('review.labels.recurring')}</span>
+                                </span>
+                              </Badge>
+                            )}
                           </div>
+                          {(transaction.recurringMatch?.action === 'LINK' ||
+                            (transaction.recurringCandidates?.length ?? 0) > 0) && (
+                            <div className="mt-1.5 flex flex-col gap-1">
+                              <select
+                                aria-label={t('review.recurring.selectLabel')}
+                                value={
+                                  transaction.recurringMatch?.action === 'LINK'
+                                    ? recurringKey(transaction.recurringMatch)
+                                    : '__NEW__'
+                                }
+                                onChange={e => handleRecurringChange(idx, e.target.value)}
+                                className="max-w-[220px] rounded border border-border bg-surface px-1.5 py-0.5 text-xs text-text-primary focus:border-primary focus:outline-none"
+                              >
+                                <option value="__NEW__">{t('review.recurring.importAsNew')}</option>
+                                {transaction.recurringCandidates?.map(candidate => {
+                                  const key = recurringKey(candidate);
+                                  const diff = formatDiff(candidate.amountDiff, currency);
+                                  return (
+                                    <option key={key} value={key}>
+                                      {candidate.ruleDescription} (
+                                      {formatDate(candidate.expectedDate)} ·{' '}
+                                      {getCurrencySymbol(currency)}{' '}
+                                      {Number(candidate.expectedAmount).toFixed(2)}
+                                      {diff ? ` / ${diff}` : ''})
+                                    </option>
+                                  );
+                                })}
+                              </select>
+                              {transaction.recurringMatch?.action === 'LINK' &&
+                                Number(transaction.recurringMatch.amountDiff) !== 0 && (
+                                  <span className="text-[11px] text-text-secondary">
+                                    {t('review.recurring.expectedDiff', {
+                                      amount: `${getCurrencySymbol(currency)} ${Number(
+                                        transaction.recurringMatch.expectedAmount
+                                      ).toFixed(2)}`,
+                                      diff: formatDiff(
+                                        transaction.recurringMatch.amountDiff,
+                                        currency
+                                      ),
+                                    })}
+                                  </span>
+                                )}
+                            </div>
+                          )}
                         </td>
 
                         {/* Row actions */}

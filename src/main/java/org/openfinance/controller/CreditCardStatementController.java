@@ -107,8 +107,7 @@ public class CreditCardStatementController {
             @Valid @RequestBody PayCreditCardStatementRequest request,
             Authentication authentication) {
         User user = (User) authentication.getPrincipal();
-        return ResponseEntity.ok(
-                statementService.payStatement(user.getId(), statementId, request));
+        return ResponseEntity.ok(statementService.payStatement(user.getId(), statementId, request));
     }
 
     @PostMapping("/statements/{statementId}/link-payment")
@@ -117,8 +116,7 @@ public class CreditCardStatementController {
             @Valid @RequestBody LinkStatementPaymentRequest request,
             Authentication authentication) {
         User user = (User) authentication.getPrincipal();
-        return ResponseEntity.ok(
-                statementService.linkPayment(user.getId(), statementId, request));
+        return ResponseEntity.ok(statementService.linkPayment(user.getId(), statementId, request));
     }
 
     @DeleteMapping("/statements/{statementId}/payments/{paymentId}")

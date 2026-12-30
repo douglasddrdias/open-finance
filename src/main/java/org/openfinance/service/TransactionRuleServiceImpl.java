@@ -221,7 +221,8 @@ public class TransactionRuleServiceImpl implements TransactionRuleService {
         // Tie-break equal-priority rules by specificity: exact match (EQUALS) before CONTAINS.
         enabledRules.sort(
                 java.util.Comparator.comparingInt(
-                                (TransactionRule r) -> r.getPriority() != null ? r.getPriority() : 0)
+                                (TransactionRule r) ->
+                                        r.getPriority() != null ? r.getPriority() : 0)
                         .thenComparingInt(this::specificityRank));
 
         log.debug(

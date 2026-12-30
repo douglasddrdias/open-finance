@@ -166,6 +166,10 @@ public class RecurringTransactionService {
                         .frequency(request.getFrequency())
                         .nextOccurrence(request.getNextOccurrence())
                         .endDate(request.getEndDate())
+                        .dateToleranceDays(
+                                request.getDateToleranceDays() != null
+                                        ? request.getDateToleranceDays()
+                                        : 5)
                         .isActive(true) // Always active on creation
                         .build();
 
@@ -262,6 +266,9 @@ public class RecurringTransactionService {
         recurringTransaction.setFrequency(request.getFrequency());
         recurringTransaction.setNextOccurrence(request.getNextOccurrence());
         recurringTransaction.setEndDate(request.getEndDate());
+        if (request.getDateToleranceDays() != null) {
+            recurringTransaction.setDateToleranceDays(request.getDateToleranceDays());
+        }
 
         // Re-encrypt sensitive fields
         encryptSensitiveFields(recurringTransaction, request);
@@ -1009,6 +1016,7 @@ public class RecurringTransactionService {
                         .frequencyDisplayName(entity.getFrequency().getDisplayName())
                         .nextOccurrence(entity.getNextOccurrence())
                         .anchorDay(entity.getAnchorDay())
+                        .dateToleranceDays(entity.effectiveDateToleranceDays())
                         .endDate(entity.getEndDate())
                         .isActive(entity.getIsActive())
                         .createdAt(entity.getCreatedAt())

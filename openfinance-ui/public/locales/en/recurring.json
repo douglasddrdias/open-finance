@@ -116,7 +116,22 @@
     "amountLabel": "Amount per occurrence",
     "tabs": {
       "overview": "Overview",
+      "occurrences": "Occurrences",
       "attachments": "Attachments"
+    },
+    "occurrences": {
+      "loading": "Loading…",
+      "empty": "No occurrences generated for this rule yet.",
+      "reconciled": "Reconciled",
+      "pending": "Pending",
+      "scheduled": "Scheduled",
+      "expectedDate": "Expected on {{date}}",
+      "linkAction": "Link transaction",
+      "selectCandidate": "Select the matching transaction from this account (±15 days):",
+      "noCandidates": "No eligible transactions found within ±15 days.",
+      "confirmLink": "Link",
+      "linking": "Linking…",
+      "cancel": "Cancel"
     },
     "sections": {
       "schedule": "Schedule",

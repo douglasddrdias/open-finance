@@ -61,6 +61,8 @@ public class RecurringOccurrenceServiceImpl implements RecurringOccurrenceServic
                         .description(template.getDescription())
                         .notes(template.getNotes())
                         .payee(template.getPayee())
+                        .recurringTransactionId(template.getId())
+                        .recurringExpectedDate(expectedDate)
                         .isReconciled(false)
                         .build();
         if (template.getType() == TransactionType.TRANSFER) {

@@ -12,6 +12,7 @@ import React from 'react';
 import { renderWithProviders, screen, fireEvent } from '@/test/test-utils';
 import { RecurringTransactionDetailModal } from './RecurringTransactionDetailModal';
 import * as useCurrencyModule from '@/hooks/useCurrency';
+import * as useRecurringModule from '@/hooks/useRecurringTransactions';
 import type { RecurringTransaction } from '@/types/recurringTransaction';
 
 // ─── Context mocks ────────────────────────────────────────────────────────────
@@ -33,6 +34,26 @@ vi.mock('@/hooks/useCurrency', async importOriginal => {
   return {
     ...actual,
     useLatestExchangeRate: vi.fn(() => ({ data: undefined, isLoading: false })),
+  };
+});
+
+const mockReconcileMutate = vi.fn();
+const mockReconcileUpcomingMutate = vi.fn();
+vi.mock('@/hooks/useRecurringTransactions', async importOriginal => {
+  const actual = await importOriginal<typeof useRecurringModule>();
+  return {
+    ...actual,
+    useRecurringOccurrences: vi.fn(() => ({ data: [], isLoading: false })),
+    useRecurringOccurrenceCandidates: vi.fn(() => ({ data: [], isLoading: false })),
+    useReconcileRecurringOccurrence: vi.fn(() => ({
+      mutate: mockReconcileMutate,
+      isPending: false,
+    })),
+    useUpcomingRecurringCandidates: vi.fn(() => ({ data: [], isLoading: false })),
+    useReconcileUpcomingOccurrence: vi.fn(() => ({
+      mutate: mockReconcileUpcomingMutate,
+      isPending: false,
+    })),
   };
 });
 
@@ -452,6 +473,102 @@ describe('RecurringTransactionDetailModal', () => {
 
       // ConvertedAmount should receive the EUR amount
       expect(screen.getByTestId('converted-amount')).toBeInTheDocument();
+    });
+  });
+
+  // ── Occurrences reconciliation ─────────────────────────────────────────────
+
+  describe('Occurrences tab', () => {
+    it('lists occurrences and links a candidate transaction', () => {
+      vi.mocked(useRecurringModule.useRecurringOccurrences).mockReturnValue({
+        data: [
+          {
+            id: 1929,
+            date: '2026-12-11',
+            amount: 141.09,
+            currency: 'BRL',
+            description: 'Pagamento de luz',
+            isReconciled: false,
+          },
+        ],
+        isLoading: false,
+      } as any);
+      vi.mocked(useRecurringModule.useRecurringOccurrenceCandidates).mockReturnValue({
+        data: [
+          {
+            id: 1944,
+            date: '2026-12-08',
+            amount: 108.99,
+            currency: 'BRL',
+            description: 'PIX QRS CEMIG D08 12',
+            payee: 'PIX QRS CEMIG D08 12',
+            isReconciled: false,
+          },
+        ],
+        isLoading: false,
+      } as any);
+
+      renderWithProviders(
+        <RecurringTransactionDetailModal recurringTransaction={activeExpense} onClose={onClose} />
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Occurrences' }));
+      expect(screen.getByText('Pending')).toBeInTheDocument();
+
+      const linkButtons = screen.getAllByRole('button', { name: /Link transaction/i });
+      fireEvent.click(linkButtons[linkButtons.length - 1]);
+      expect(screen.getByText('PIX QRS CEMIG D08 12')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Link' }));
+      expect(mockReconcileMutate).toHaveBeenCalledWith(
+        {
+          recurringId: activeExpense.id,
+          occurrenceId: 1929,
+          transactionId: 1944,
+        },
+        expect.any(Object)
+      );
+    });
+
+    it('shows scheduled upcoming occurrence and links it directly when no occurrences exist', () => {
+      vi.mocked(useRecurringModule.useRecurringOccurrences).mockReturnValue({
+        data: [],
+        isLoading: false,
+      } as any);
+      vi.mocked(useRecurringModule.useUpcomingRecurringCandidates).mockReturnValue({
+        data: [
+          {
+            id: 1936,
+            date: '2026-12-04',
+            amount: 9989.25,
+            currency: 'BRL',
+            description: 'REMUNERACAO SALARIO',
+            payee: 'REMUNERACAO SALARIO',
+            isReconciled: false,
+          },
+        ],
+        isLoading: false,
+      } as any);
+
+      renderWithProviders(
+        <RecurringTransactionDetailModal recurringTransaction={incomeRecurring} onClose={onClose} />
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Occurrences' }));
+      expect(screen.getByText('Scheduled')).toBeInTheDocument();
+
+      const linkButtons = screen.getAllByRole('button', { name: /Link transaction/i });
+      fireEvent.click(linkButtons[linkButtons.length - 1]);
+      expect(screen.getByText('REMUNERACAO SALARIO')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Link' }));
+      expect(mockReconcileUpcomingMutate).toHaveBeenCalledWith(
+        {
+          recurringId: incomeRecurring.id,
+          transactionId: 1936,
+        },
+        expect.any(Object)
+      );
     });
   });
 });

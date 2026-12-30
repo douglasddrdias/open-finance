@@ -400,6 +400,9 @@ public interface TransactionRepository
     @Query("SELECT t FROM Transaction t WHERE t.accountId = :accountId AND t.isDeleted = false")
     List<Transaction> findActiveByAccountId(@Param("accountId") Long accountId);
 
+    List<Transaction> findByUserIdAndRecurringTransactionIdAndIsDeletedFalseOrderByDateDesc(
+            Long userId, Long recurringTransactionId);
+
     @Query(
             "SELECT t FROM Transaction t WHERE t.assetId = :assetId AND t.userId = :userId AND t.isDeleted = false")
     List<Transaction> findByAssetIdAndUserId(

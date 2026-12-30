@@ -136,6 +136,9 @@ public class RecurringTransactionResponse {
 
     @com.fasterxml.jackson.annotation.JsonIgnore private Integer anchorDay;
 
+    /** Date tolerance in days used when reconciling bank statement entries. */
+    private Integer dateToleranceDays;
+
     /**
      * Optional end date after which the recurring transaction stops.
      *

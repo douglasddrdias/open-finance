@@ -34,8 +34,7 @@ public class CreditCardInstallmentProjectionServiceImpl
 
     private static final int MAX_PROJECTION_MONTHS = 36;
     private static final Pattern PARCEL_SUFFIX_PATTERN =
-            Pattern.compile(
-                    "(?i)\\b(?:parc(?:ela)?\\s*)?\\d{1,2}\\s*(?:/|de)\\s*\\d{1,2}\\b");
+            Pattern.compile("(?i)\\b(?:parc(?:ela)?\\s*)?\\d{1,2}\\s*(?:/|de)\\s*\\d{1,2}\\b");
 
     private final TransactionRepository transactionRepository;
     private final CreditCardStatementRepository statementRepository;
@@ -124,7 +123,8 @@ public class CreditCardInstallmentProjectionServiceImpl
         for (CreditCardStatement statement :
                 statementRepository.findByUserIdAndAccountIdOrderByReferenceMonthDesc(
                         userId, cardAccount.getId())) {
-            statementMonthsById.put(statement.getId(), YearMonth.parse(statement.getReferenceMonth()));
+            statementMonthsById.put(
+                    statement.getId(), YearMonth.parse(statement.getReferenceMonth()));
         }
 
         Map<Long, String> categoryNamesById = new HashMap<>();
@@ -166,7 +166,8 @@ public class CreditCardInstallmentProjectionServiceImpl
                 continue;
             }
 
-            YearMonth latestMonth = resolveTransactionMonth(latest, cardAccount, statementMonthsById);
+            YearMonth latestMonth =
+                    resolveTransactionMonth(latest, cardAccount, statementMonthsById);
             java.util.Set<Integer> existingNumbers = new java.util.HashSet<>();
             for (Transaction tx : groupTxs) {
                 existingNumbers.add(tx.getInstallmentNumber());

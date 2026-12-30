@@ -4,11 +4,14 @@ import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.openfinance.dto.ReconcileRecurringOccurrenceRequest;
 import org.openfinance.dto.RecurringTransactionRequest;
 import org.openfinance.dto.RecurringTransactionResponse;
+import org.openfinance.dto.TransactionResponse;
 import org.openfinance.entity.RecurringFrequency;
 import org.openfinance.entity.TransactionType;
 import org.openfinance.entity.User;
+import org.openfinance.service.RecurringReconciliationService;
 import org.openfinance.service.RecurringTransactionService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -82,6 +85,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class RecurringTransactionController {
     private final RecurringTransactionService recurringTransactionService;
+    private final RecurringReconciliationService recurringReconciliationService;
 
     /**
      * Creates a new recurring transaction for the authenticated user.
@@ -713,6 +717,54 @@ public class RecurringTransactionController {
                         result.getErrors());
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}/occurrences")
+    public ResponseEntity<List<TransactionResponse>> listOccurrences(
+            @PathVariable("id") Long id, Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(recurringReconciliationService.listOccurrences(user.getId(), id));
+    }
+
+    @GetMapping("/{id}/occurrences/{occurrenceId}/candidates")
+    public ResponseEntity<List<TransactionResponse>> findOccurrenceCandidates(
+            @PathVariable("id") Long id,
+            @PathVariable("occurrenceId") Long occurrenceId,
+            Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(
+                recurringReconciliationService.findCandidates(user.getId(), id, occurrenceId));
+    }
+
+    @PostMapping("/{id}/occurrences/{occurrenceId}/reconcile")
+    public ResponseEntity<TransactionResponse> reconcileOccurrence(
+            @PathVariable("id") Long id,
+            @PathVariable("occurrenceId") Long occurrenceId,
+            @Valid @RequestBody ReconcileRecurringOccurrenceRequest request,
+            Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(
+                recurringReconciliationService.reconcileOccurrence(
+                        user.getId(), id, occurrenceId, request.getTransactionId()));
+    }
+
+    @GetMapping("/{id}/upcoming/candidates")
+    public ResponseEntity<List<TransactionResponse>> findUpcomingCandidates(
+            @PathVariable("id") Long id, Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(
+                recurringReconciliationService.findUpcomingCandidates(user.getId(), id));
+    }
+
+    @PostMapping("/{id}/upcoming/reconcile")
+    public ResponseEntity<TransactionResponse> reconcileUpcomingOccurrence(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody ReconcileRecurringOccurrenceRequest request,
+            Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(
+                recurringReconciliationService.reconcileUpcomingOccurrence(
+                        user.getId(), id, request.getTransactionId()));
     }
 
     /**

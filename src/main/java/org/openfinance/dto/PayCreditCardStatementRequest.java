@@ -22,10 +22,7 @@ public class PayCreditCardStatementRequest {
     private Long sourceAccountId;
 
     @NotNull(message = "{creditCard.payment.amount.positive}")
-    @DecimalMin(
-            value = "0",
-            inclusive = false,
-            message = "{creditCard.payment.amount.positive}")
+    @DecimalMin(value = "0", inclusive = false, message = "{creditCard.payment.amount.positive}")
     @Digits(integer = 26, fraction = 18, message = "{transaction.amount.digits}")
     private BigDecimal amount;
 

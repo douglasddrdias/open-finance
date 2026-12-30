@@ -255,6 +255,12 @@ public class ImportedTransaction {
     /** Total installments for credit card installment purchases. */
     private Integer installmentTotal;
 
+    /** Selected reconciliation link to an existing or upcoming recurring occurrence. */
+    private RecurringMatch recurringMatch;
+
+    /** Eligible recurring occurrence candidates within the rule's date tolerance window. */
+    @Builder.Default private List<RecurringCandidate> recurringCandidates = new ArrayList<>();
+
     /**
      * Source operation ID grouping suboperations into a single logical operation (e.g., Skrooge CSV
      * "idtransaction" column). Used by the CSV parser to merge split suboperations before returning
@@ -318,6 +324,73 @@ public class ImportedTransaction {
     @JsonIgnore
     public boolean isSplitTransaction() {
         return splits != null && !splits.isEmpty();
+    }
+
+    /** Check if this imported row is configured to link to a recurring occurrence on confirm. */
+    @JsonIgnore
+    public boolean isRecurringLinked() {
+        return recurringMatch != null && recurringMatch.getAction() == RecurringMatchAction.LINK;
+    }
+
+    /**
+     * Whether a recurring match refers to an already-posted occurrence or the next scheduled one.
+     */
+    public enum RecurringMatchKind {
+        EXISTING_OCCURRENCE,
+        UPCOMING_OCCURRENCE
+    }
+
+    /** Action to take on import confirmation for a row matched to a recurring occurrence. */
+    public enum RecurringMatchAction {
+        LINK,
+        IMPORT_NEW
+    }
+
+    /** Candidate recurring occurrence (existing or upcoming) eligible to link to this row. */
+    @Data
+    @Builder(toBuilder = true)
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RecurringCandidate {
+        private RecurringMatchKind kind;
+        private Long transactionId;
+        private Long recurringTransactionId;
+        private String ruleDescription;
+        private String rulePayee;
+        private LocalDate expectedDate;
+
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
+        private BigDecimal expectedAmount;
+
+        /** Bank absolute amount minus expected absolute amount. */
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
+        private BigDecimal amountDiff;
+
+        /** Signed day difference (bank date minus expected date). */
+        private long dateDiffDays;
+    }
+
+    /** Selected reconciliation choice linking an imported row to a recurring occurrence. */
+    @Data
+    @Builder(toBuilder = true)
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RecurringMatch {
+        private RecurringMatchKind kind;
+        private Long transactionId;
+        private Long recurringTransactionId;
+        private String ruleDescription;
+        private LocalDate expectedDate;
+
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
+        private BigDecimal expectedAmount;
+
+        /** Bank absolute amount minus expected absolute amount. */
+        @JsonFormat(shape = JsonFormat.Shape.STRING)
+        private BigDecimal amountDiff;
+
+        private boolean autoMatched;
+        private RecurringMatchAction action;
     }
 
     /** Represents a split entry in a split transaction */

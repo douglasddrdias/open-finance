@@ -116,7 +116,22 @@
     "amountLabel": "Montant par occurrence",
     "tabs": {
       "overview": "Vue d'ensemble",
+      "occurrences": "Occurrences",
       "attachments": "Pièces jointes"
+    },
+    "occurrences": {
+      "loading": "Chargement…",
+      "empty": "Aucune occurrence générée pour cette règle pour le moment.",
+      "reconciled": "Rapprochée",
+      "pending": "En attente",
+      "scheduled": "Planifiée",
+      "expectedDate": "Prévue le {{date}}",
+      "linkAction": "Associer une transaction",
+      "selectCandidate": "Sélectionnez la transaction correspondante sur ce compte (±15 jours) :",
+      "noCandidates": "Aucune transaction éligible trouvée dans ±15 jours.",
+      "confirmLink": "Associer",
+      "linking": "Association…",
+      "cancel": "Annuler"
     },
     "sections": {
       "schedule": "Calendrier",

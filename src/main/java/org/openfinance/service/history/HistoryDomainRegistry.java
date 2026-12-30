@@ -24,12 +24,12 @@ public final class HistoryDomainRegistry {
                     "payees",
                     "budgets",
                     "import_sessions",
+                    "recurring_transactions",
                     "transactions",
                     "transactions_archive",
                     "transaction_splits",
                     "liability_principal_allocations",
                     "liability_asset_links",
-                    "recurring_transactions",
                     "interest_rate_variations",
                     "real_estate_value_history",
                     "budget_alerts",
@@ -85,6 +85,7 @@ public final class HistoryDomainRegistry {
                     Map.entry("budget_id", "budgets"),
                     Map.entry("transaction_id", "transactions"),
                     Map.entry("import_session_id", "import_sessions"),
+                    Map.entry("recurring_transaction_id", "recurring_transactions"),
                     Map.entry("rule_id", "transaction_rules"),
                     Map.entry("payee_id", "payees"));
 

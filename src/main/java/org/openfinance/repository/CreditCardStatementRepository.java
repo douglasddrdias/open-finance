@@ -17,6 +17,7 @@ public interface CreditCardStatementRepository extends JpaRepository<CreditCardS
 
     Optional<CreditCardStatement> findByIdAndUserId(Long id, Long userId);
 
-    List<CreditCardStatement> findByUserIdAndAccountIdAndReferenceMonthBetweenOrderByReferenceMonthAsc(
-            Long userId, Long accountId, String fromMonth, String toMonth);
+    List<CreditCardStatement>
+            findByUserIdAndAccountIdAndReferenceMonthBetweenOrderByReferenceMonthAsc(
+                    Long userId, Long accountId, String fromMonth, String toMonth);
 }
