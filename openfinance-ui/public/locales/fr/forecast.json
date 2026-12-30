@@ -1,0 +1,78 @@
+{
+  "title": "Prévision des soldes",
+  "subtitle": "Projection virtuelle de vos soldes de trésorerie basée sur les transactions récurrentes actives et les factures de carte à venir.",
+  "filters": {
+    "horizon": "Horizon",
+    "horizons": {
+      "30": "30 j",
+      "90": "90 j",
+      "180": "6 mois",
+      "365": "12 mois"
+    },
+    "account": "Compte",
+    "allCashAccounts": "Tous les comptes de trésorerie",
+    "includeCreditCards": "Inclure les factures de carte",
+    "creditCardSingleAccountNotice": "Les factures de carte de crédit sont incluses uniquement dans la vue consolidée car aucune banque de paiement par défaut n'est configurée par carte."
+  },
+  "kpi": {
+    "currentBalance": "Solde actuel",
+    "today": "Aujourd'hui",
+    "projectedBalance": "Solde projeté",
+    "lowestBalance": "Plus bas projeté",
+    "lowestOnDate": "Le {{date}}",
+    "inflowsOutflows": "Entrées vs sorties",
+    "inflows": "Entrées",
+    "outflows": "Sorties",
+    "creditCards": "Cartes de crédit"
+  },
+  "alert": {
+    "negativeBalanceTitle": "Solde négatif prévu",
+    "negativeBalanceDescription": "Votre solde projeté descend à {{amount}} le {{date}} sur l'horizon sélectionné."
+  },
+  "chart": {
+    "title": "Courbe du solde projeté",
+    "balance": "Solde projeté",
+    "inflows": "Entrées du jour",
+    "outflows": "Sorties du jour",
+    "creditCards": "Factures de carte",
+    "events": "Événements"
+  },
+  "events": {
+    "title": "Événements prévus à venir",
+    "count": "{{count}} événement",
+    "count_other": "{{count}} événements",
+    "filters": {
+      "all": "Tous",
+      "income": "Revenus",
+      "expense": "Dépenses",
+      "creditCards": "Cartes"
+    },
+    "columns": {
+      "date": "Date",
+      "description": "Description",
+      "account": "Compte",
+      "source": "Source",
+      "amount": "Montant",
+      "balanceAfter": "Solde après"
+    },
+    "sources": {
+      "RECURRING_INCOME": "Revenu récurrent",
+      "RECURRING_EXPENSE": "Dépense récurrente",
+      "RECURRING_TRANSFER_IN": "Virement entrant",
+      "RECURRING_TRANSFER_OUT": "Virement sortant",
+      "CREDIT_CARD_STATEMENT": "Facture de carte"
+    },
+    "emptyFiltered": "Aucun événement projeté ne correspond à ce filtre."
+  },
+  "empty": {
+    "title": "Aucun événement à venir projeté",
+    "description": "Votre solde reste stable car il n'y a aucune transaction récurrente active ni facture de carte à venir sur cette période.",
+    "manageRecurring": "Gérer les récurrences",
+    "viewCreditCards": "Voir les cartes"
+  },
+  "error": {
+    "title": "Impossible de charger la prévision des soldes",
+    "retry": "Réessayer"
+  },
+  "loading": "Calcul de la prévision des soldes..."
+}

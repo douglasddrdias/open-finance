@@ -56,6 +56,7 @@ import {
 import BudgetProgressCard from '../components/dashboard/BudgetProgressCard';
 import RssFeedCard from '../components/dashboard/RssFeedCard';
 import BalanceVariationCard from '../components/dashboard/BalanceVariationCard';
+import BalanceForecastCard from '../components/dashboard/BalanceForecastCard';
 import FinancialMap from '../components/dashboard/FinancialMap';
 import { ConvertedAmount } from '@/components/ui/ConvertedAmount';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
@@ -86,7 +87,8 @@ type DashboardCardId =
   | 'budgetProgress'
   | 'financeNews'
   | 'financialMap'
-  | 'balanceVariation';
+  | 'balanceVariation'
+  | 'balanceForecast';
 
 interface DashboardCardConfig {
   id: DashboardCardId;
@@ -117,6 +119,7 @@ const DEFAULT_CARD_ORDER: DashboardCardId[] = [
   'netWorthAllocation',
   'estimatedInterest',
   'balanceVariation',
+  'balanceForecast',
 ];
 
 const STORAGE_KEY = 'open_finance_dashboard_layouts';
@@ -153,6 +156,7 @@ const generateDefaultLayouts = (): Record<string, any> => ({
     { i: 'estimatedInterest', x: 8, y: 65, w: 4, h: 9, minW: 3, minH: 6 },
 
     { i: 'balanceVariation', x: 0, y: 74, w: 12, h: 10, minW: 6, minH: 7 },
+    { i: 'balanceForecast', x: 0, y: 84, w: 12, h: 8, minW: 4, minH: 6 },
   ],
   // md (10 cols, containers 996–1200px — the common desktop width once the
   // sidebar takes its 240px): two-column rack, full-width charts below
@@ -176,6 +180,7 @@ const generateDefaultLayouts = (): Record<string, any> => ({
     { i: 'netWorthAllocation', x: 5, y: 71, w: 5, h: 9, minW: 3, minH: 6 },
     { i: 'estimatedInterest', x: 0, y: 80, w: 10, h: 9, minW: 3, minH: 6 },
     { i: 'balanceVariation', x: 0, y: 89, w: 10, h: 10, minW: 6, minH: 7 },
+    { i: 'balanceForecast', x: 0, y: 99, w: 10, h: 8, minW: 4, minH: 6 },
   ],
   // sm (6 cols): single rack, no side-by-side holes
   sm: [
@@ -198,6 +203,7 @@ const generateDefaultLayouts = (): Record<string, any> => ({
     { i: 'netWorthAllocation', x: 0, y: 120, w: 6, h: 9, minW: 3, minH: 6 },
     { i: 'estimatedInterest', x: 0, y: 129, w: 6, h: 9, minW: 3, minH: 6 },
     { i: 'balanceVariation', x: 0, y: 138, w: 6, h: 10, minW: 6, minH: 7 },
+    { i: 'balanceForecast', x: 0, y: 148, w: 6, h: 8, minW: 4, minH: 6 },
   ],
 });
 
@@ -784,6 +790,13 @@ export default function DashboardPage() {
         description: t('cards.balanceVariation.description'),
         isAvailable: true,
         render: () => <BalanceVariationCard currency={summary.baseCurrency} />,
+      },
+      {
+        id: 'balanceForecast',
+        label: t('cards.balanceForecast.label'),
+        description: t('cards.balanceForecast.description'),
+        isAvailable: true,
+        render: () => <BalanceForecastCard currency={summary.baseCurrency} />,
       },
     ];
   }, [

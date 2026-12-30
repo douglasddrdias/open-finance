@@ -41,7 +41,11 @@ class RecurringReconciliationServiceTest {
     @InjectMocks private RecurringReconciliationServiceImpl service;
 
     private RecurringTransaction rule() {
-        return RecurringTransaction.builder().id(RULE_ID).userId(USER_ID).accountId(ACCOUNT_ID).build();
+        return RecurringTransaction.builder()
+                .id(RULE_ID)
+                .userId(USER_ID)
+                .accountId(ACCOUNT_ID)
+                .build();
     }
 
     private Transaction occurrence() {
@@ -61,7 +65,8 @@ class RecurringReconciliationServiceTest {
                 .build();
     }
 
-    private Transaction candidate(Long id, LocalDate date, String amount, Long recId, String transferId) {
+    private Transaction candidate(
+            Long id, LocalDate date, String amount, Long recId, String transferId) {
         return Transaction.builder()
                 .id(id)
                 .userId(USER_ID)
@@ -89,14 +94,20 @@ class RecurringReconciliationServiceTest {
 
         Transaction cemig = candidate(1944L, LocalDate.of(2026, 12, 8), "108.99", null, null);
         Transaction closer = candidate(2000L, LocalDate.of(2026, 12, 10), "50.00", null, null);
-        Transaction linkedToOtherRule = candidate(2001L, LocalDate.of(2026, 12, 11), "141.09", 99L, null);
+        Transaction linkedToOtherRule =
+                candidate(2001L, LocalDate.of(2026, 12, 11), "141.09", 99L, null);
         Transaction transfer = candidate(2002L, LocalDate.of(2026, 12, 11), "141.09", null, "tr-1");
         Transaction tooFar = candidate(2003L, LocalDate.of(2026, 11, 20), "141.09", null, null);
 
         when(transactionRepository.findActiveByAccountId(ACCOUNT_ID))
-                .thenReturn(List.of(occurrence(), cemig, closer, linkedToOtherRule, transfer, tooFar));
+                .thenReturn(
+                        List.of(occurrence(), cemig, closer, linkedToOtherRule, transfer, tooFar));
         when(transactionMapper.toResponse(any(Transaction.class)))
-                .thenAnswer(inv -> TransactionResponse.builder().id(((Transaction) inv.getArgument(0)).getId()).build());
+                .thenAnswer(
+                        inv ->
+                                TransactionResponse.builder()
+                                        .id(((Transaction) inv.getArgument(0)).getId())
+                                        .build());
 
         List<TransactionResponse> results = service.findCandidates(USER_ID, RULE_ID, 1929L);
 
@@ -104,7 +115,8 @@ class RecurringReconciliationServiceTest {
     }
 
     @Test
-    @DisplayName("Reconciles occurrence with bank transaction, soft-deletes duplicate, recalculates balance")
+    @DisplayName(
+            "Reconciles occurrence with bank transaction, soft-deletes duplicate, recalculates balance")
     void reconcilesOccurrenceSuccessfully() {
         Transaction occ = occurrence();
         Transaction bankTx = candidate(1944L, LocalDate.of(2026, 12, 8), "108.99", null, null);
@@ -113,18 +125,21 @@ class RecurringReconciliationServiceTest {
         when(recurringTransactionRepository.findByIdAndUserId(RULE_ID, USER_ID))
                 .thenReturn(Optional.of(rule()));
         when(transactionRepository.findByIdAndUserId(1929L, USER_ID)).thenReturn(Optional.of(occ));
-        when(transactionRepository.findByIdAndUserId(1944L, USER_ID)).thenReturn(Optional.of(bankTx));
-        when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(transactionRepository.findByIdAndUserId(1944L, USER_ID))
+                .thenReturn(Optional.of(bankTx));
+        when(transactionRepository.save(any(Transaction.class)))
+                .thenAnswer(inv -> inv.getArgument(0));
         when(transactionMapper.toResponse(any(Transaction.class)))
-                .thenAnswer(inv -> {
-                    Transaction t = inv.getArgument(0);
-                    return TransactionResponse.builder()
-                            .id(t.getId())
-                            .amount(t.getAmount())
-                            .date(t.getDate())
-                            .isReconciled(t.getIsReconciled())
-                            .build();
-                });
+                .thenAnswer(
+                        inv -> {
+                            Transaction t = inv.getArgument(0);
+                            return TransactionResponse.builder()
+                                    .id(t.getId())
+                                    .amount(t.getAmount())
+                                    .date(t.getDate())
+                                    .isReconciled(t.getIsReconciled())
+                                    .build();
+                        });
 
         TransactionResponse response = service.reconcileOccurrence(USER_ID, RULE_ID, 1929L, 1944L);
 

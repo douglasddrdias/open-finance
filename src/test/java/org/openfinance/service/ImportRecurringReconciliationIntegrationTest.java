@@ -386,7 +386,8 @@ class ImportRecurringReconciliationIntegrationTest {
     }
 
     @Test
-    @DisplayName("Reconciles upcoming INCOME occurrence directly without changing balance, with undo")
+    @DisplayName(
+            "Reconciles upcoming INCOME occurrence directly without changing balance, with undo")
     void reconcilesUpcomingIncomeOccurrenceDirectlyAndSupportsUndo() {
         Long salaryRuleId =
                 recurringService

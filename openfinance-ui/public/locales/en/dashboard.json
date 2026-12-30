@@ -138,6 +138,10 @@
     "balanceVariation": {
       "label": "Yearly Balance",
       "description": "Year-over-year balance variations"
+    },
+    "balanceForecast": {
+      "label": "Balance Forecast",
+      "description": "Projected cash balances over the next 90 days"
     }
   },
   "stats": {
@@ -493,5 +497,16 @@
     "chartLine": "Line Chart",
     "averageIncrease": "Avg. yearly change",
     "perYear": "per year"
+  },
+  "balanceForecast": {
+    "title": "Balance Forecast",
+    "tooltip": "Projects your cash balance over the next 90 days based on active recurring transactions and upcoming credit card bills.",
+    "projectedIn90Days": "Projected (90d)",
+    "lowestBalance": "Lowest projected",
+    "onDate": "on {{date}}",
+    "negativeAlert": "Negative balance risk",
+    "viewDetails": "View full forecast",
+    "noData": "No forecast data available",
+    "error": "Could not load balance forecast"
   }
 }

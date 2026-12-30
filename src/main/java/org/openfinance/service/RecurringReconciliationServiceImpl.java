@@ -169,7 +169,8 @@ public class RecurringReconciliationServiceImpl implements RecurringReconciliati
         if (!Boolean.TRUE.equals(rule.getIsActive())
                 || rule.getNextOccurrence() == null
                 || rule.getType() == TransactionType.TRANSFER
-                || (rule.getEndDate() != null && rule.getNextOccurrence().isAfter(rule.getEndDate()))) {
+                || (rule.getEndDate() != null
+                        && rule.getNextOccurrence().isAfter(rule.getEndDate()))) {
             return List.of();
         }
         LocalDate expectedDate = rule.getNextOccurrence();
@@ -212,7 +213,8 @@ public class RecurringReconciliationServiceImpl implements RecurringReconciliati
         if (!Boolean.TRUE.equals(rule.getIsActive())
                 || rule.getNextOccurrence() == null
                 || rule.getType() == TransactionType.TRANSFER
-                || (rule.getEndDate() != null && rule.getNextOccurrence().isAfter(rule.getEndDate()))) {
+                || (rule.getEndDate() != null
+                        && rule.getNextOccurrence().isAfter(rule.getEndDate()))) {
             throw new IllegalStateException(
                     "Recurring rule does not have an eligible upcoming occurrence");
         }

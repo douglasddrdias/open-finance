@@ -138,6 +138,10 @@
     "balanceVariation": {
       "label": "Solde annuel",
       "description": "Variations du solde d'année en année"
+    },
+    "balanceForecast": {
+      "label": "Prévision des soldes",
+      "description": "Soldes de trésorerie projetés sur les 90 prochains jours"
     }
   },
   "stats": {
@@ -493,5 +497,16 @@
     "chartLine": "Courbe",
     "averageIncrease": "Variation moyenne annuelle",
     "perYear": "par an"
+  },
+  "balanceForecast": {
+    "title": "Prévision des soldes",
+    "tooltip": "Projette votre solde de trésorerie sur les 90 prochains jours à partir des transactions récurrentes actives et des factures de carte à venir.",
+    "projectedIn90Days": "Projeté (90 j)",
+    "lowestBalance": "Plus bas projeté",
+    "onDate": "le {{date}}",
+    "negativeAlert": "Risque de solde négatif",
+    "viewDetails": "Voir la prévision complète",
+    "noData": "Aucune donnée de prévision disponible",
+    "error": "Impossible de charger la prévision des soldes"
   }
 }

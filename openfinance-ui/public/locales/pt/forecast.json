@@ -1,0 +1,78 @@
+{
+  "title": "Projeção de Saldos",
+  "subtitle": "Projeção virtual dos seus saldos de caixa com base nas transações recorrentes ativas e faturas futuras de cartão de crédito.",
+  "filters": {
+    "horizon": "Horizonte",
+    "horizons": {
+      "30": "30d",
+      "90": "90d",
+      "180": "6m",
+      "365": "12m"
+    },
+    "account": "Conta",
+    "allCashAccounts": "Todas as contas de caixa",
+    "includeCreditCards": "Incluir faturas de cartão",
+    "creditCardSingleAccountNotice": "As faturas de cartão de crédito entram apenas na visão consolidada porque os cartões ainda não possuem uma conta pagadora padrão configurada."
+  },
+  "kpi": {
+    "currentBalance": "Saldo atual",
+    "today": "Hoje",
+    "projectedBalance": "Saldo projetado",
+    "lowestBalance": "Menor saldo previsto",
+    "lowestOnDate": "Em {{date}}",
+    "inflowsOutflows": "Entradas vs. saídas",
+    "inflows": "Entradas",
+    "outflows": "Saídas",
+    "creditCards": "Cartões"
+  },
+  "alert": {
+    "negativeBalanceTitle": "Risco de saldo negativo",
+    "negativeBalanceDescription": "Seu saldo projetado cai para {{amount}} em {{date}} dentro do horizonte selecionado."
+  },
+  "chart": {
+    "title": "Curva de saldo projetado",
+    "balance": "Saldo projetado",
+    "inflows": "Entradas do dia",
+    "outflows": "Saídas do dia",
+    "creditCards": "Faturas de cartão",
+    "events": "Eventos"
+  },
+  "events": {
+    "title": "Próximos eventos previstos",
+    "count": "{{count}} evento",
+    "count_other": "{{count}} eventos",
+    "filters": {
+      "all": "Todos",
+      "income": "Receitas",
+      "expense": "Despesas",
+      "creditCards": "Cartões"
+    },
+    "columns": {
+      "date": "Data",
+      "description": "Descrição",
+      "account": "Conta",
+      "source": "Origem",
+      "amount": "Valor",
+      "balanceAfter": "Saldo após"
+    },
+    "sources": {
+      "RECURRING_INCOME": "Receita recorrente",
+      "RECURRING_EXPENSE": "Despesa recorrente",
+      "RECURRING_TRANSFER_IN": "Transferência recebida",
+      "RECURRING_TRANSFER_OUT": "Transferência enviada",
+      "CREDIT_CARD_STATEMENT": "Fatura de cartão"
+    },
+    "emptyFiltered": "Nenhum evento previsto corresponde a este filtro."
+  },
+  "empty": {
+    "title": "Nenhum evento futuro previsto",
+    "description": "Seu saldo permanece estável porque não há transações recorrentes ativas nem faturas de cartão neste período.",
+    "manageRecurring": "Gerenciar recorrentes",
+    "viewCreditCards": "Ver cartões"
+  },
+  "error": {
+    "title": "Não foi possível carregar a projeção de saldos",
+    "retry": "Tentar novamente"
+  },
+  "loading": "Calculando projeção de saldos..."
+}

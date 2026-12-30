@@ -1,0 +1,78 @@
+{
+  "title": "Balance Forecast",
+  "subtitle": "Virtual projection of your cash balances based on active recurring transactions and upcoming credit card bills.",
+  "filters": {
+    "horizon": "Horizon",
+    "horizons": {
+      "30": "30d",
+      "90": "90d",
+      "180": "6m",
+      "365": "12m"
+    },
+    "account": "Account",
+    "allCashAccounts": "All cash accounts",
+    "includeCreditCards": "Include credit card bills",
+    "creditCardSingleAccountNotice": "Credit card bills are included only in the consolidated cash view because cards do not have a default paying account configured."
+  },
+  "kpi": {
+    "currentBalance": "Current balance",
+    "today": "Today",
+    "projectedBalance": "Projected balance",
+    "lowestBalance": "Lowest projected",
+    "lowestOnDate": "On {{date}}",
+    "inflowsOutflows": "Inflows vs. outflows",
+    "inflows": "Inflows",
+    "outflows": "Outflows",
+    "creditCards": "Credit cards"
+  },
+  "alert": {
+    "negativeBalanceTitle": "Projected negative balance",
+    "negativeBalanceDescription": "Your projected balance drops to {{amount}} on {{date}} within the selected horizon."
+  },
+  "chart": {
+    "title": "Projected balance curve",
+    "balance": "Projected balance",
+    "inflows": "Day inflows",
+    "outflows": "Day outflows",
+    "creditCards": "Credit card bills",
+    "events": "Events"
+  },
+  "events": {
+    "title": "Upcoming scheduled events",
+    "count": "{{count}} event",
+    "count_other": "{{count}} events",
+    "filters": {
+      "all": "All",
+      "income": "Income",
+      "expense": "Expenses",
+      "creditCards": "Credit cards"
+    },
+    "columns": {
+      "date": "Date",
+      "description": "Description",
+      "account": "Account",
+      "source": "Source",
+      "amount": "Amount",
+      "balanceAfter": "Balance after"
+    },
+    "sources": {
+      "RECURRING_INCOME": "Recurring income",
+      "RECURRING_EXPENSE": "Recurring expense",
+      "RECURRING_TRANSFER_IN": "Transfer in",
+      "RECURRING_TRANSFER_OUT": "Transfer out",
+      "CREDIT_CARD_STATEMENT": "Credit card bill"
+    },
+    "emptyFiltered": "No projected events match this filter."
+  },
+  "empty": {
+    "title": "No upcoming events projected",
+    "description": "Your balance stays flat because there are no active recurring transactions or upcoming credit card bills in this period.",
+    "manageRecurring": "Manage recurring transactions",
+    "viewCreditCards": "View credit cards"
+  },
+  "error": {
+    "title": "Failed to load balance forecast",
+    "retry": "Try again"
+  },
+  "loading": "Calculating balance forecast..."
+}

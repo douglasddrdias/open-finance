@@ -169,23 +169,49 @@ public class ImportService {
     private RecurringTransactionRepository recurringTransactionRepository;
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
-    public void setPdfStatementParserService(org.openfinance.service.parser.pdf.PdfStatementParserService s) { this.pdfStatementParserService = s; }
-
-    @org.springframework.beans.factory.annotation.Autowired(required = false)
-    public void setXlsxStatementParserService(org.openfinance.service.parser.xlsx.XlsxStatementParserService s) { this.xlsxStatementParserService = s; }
-
-    @org.springframework.beans.factory.annotation.Autowired(required = false)
-    public void setCreditCardStatementService(CreditCardStatementService s) { this.creditCardStatementService = s; }
-
-    @org.springframework.beans.factory.annotation.Autowired(required = false)
-    public void setRecurringTransactionRepository(RecurringTransactionRepository r) { this.recurringTransactionRepository = r; }
-
-    private void matchRecurringTransactions(List<ImportedTransaction> transactions, Long accountId, Long userId) {
-        if (recurringTransactionRepository != null) ImportedRecurringMatcher.match(transactions, duplicateAccountScopes(transactions, accountId, userId), accountId, userId, transactionRepository, recurringTransactionRepository);
+    public void setPdfStatementParserService(
+            org.openfinance.service.parser.pdf.PdfStatementParserService s) {
+        this.pdfStatementParserService = s;
     }
 
-    private void linkStatement(Transaction tx, ImportedTransaction importedTx, ImportSession session, Long userId) {
-        ImportedStatementLinker.attachIfApplicable(creditCardStatementService, accountRepository, objectMapper, tx, importedTx, session, userId);
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setXlsxStatementParserService(
+            org.openfinance.service.parser.xlsx.XlsxStatementParserService s) {
+        this.xlsxStatementParserService = s;
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setCreditCardStatementService(CreditCardStatementService s) {
+        this.creditCardStatementService = s;
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setRecurringTransactionRepository(RecurringTransactionRepository r) {
+        this.recurringTransactionRepository = r;
+    }
+
+    private void matchRecurringTransactions(
+            List<ImportedTransaction> transactions, Long accountId, Long userId) {
+        if (recurringTransactionRepository != null)
+            ImportedRecurringMatcher.match(
+                    transactions,
+                    duplicateAccountScopes(transactions, accountId, userId),
+                    accountId,
+                    userId,
+                    transactionRepository,
+                    recurringTransactionRepository);
+    }
+
+    private void linkStatement(
+            Transaction tx, ImportedTransaction importedTx, ImportSession session, Long userId) {
+        ImportedStatementLinker.attachIfApplicable(
+                creditCardStatementService,
+                accountRepository,
+                objectMapper,
+                tx,
+                importedTx,
+                session,
+                userId);
     }
 
     private List<ImportSourceFile> sourceFiles(ImportSession session) {
@@ -3376,11 +3402,37 @@ public class ImportService {
         return built;
     }
 
-    private boolean reconcileRecurringTransaction(ImportedTransaction importedTx, Long targetAccountId, Long userId, boolean autoAdd, Set<String> claimedKeys) {
+    private boolean reconcileRecurringTransaction(
+            ImportedTransaction importedTx,
+            Long targetAccountId,
+            Long userId,
+            boolean autoAdd,
+            Set<String> claimedKeys) {
         String cc = resolveTransactionCurrency(importedTx, targetAccountId);
         BigDecimal amt = normalizeAmount(resolveSignedAmount(importedTx, targetAccountId, cc));
-        String ref = Boolean.FALSE.equals(importedTx.getAuthoritativeReference()) ? null : importedTx.getReferenceNumber();
-        return ImportedRecurringMatcher.reconcile(importedTx, targetAccountId, userId, autoAdd, claimedKeys, cc, amt, ref, TRANSACTION_DESCRIPTION_MAX_LENGTH, TRANSACTION_NOTES_MAX_LENGTH, p -> truncate(p, TRANSACTION_PAYEE_MAX_LENGTH), this::resolveOrCreatePayeeId, currencyRepository, transactionRepository, recurringTransactionRepository, accountCurrencyService, transactionService, netWorthRepository);
+        String ref =
+                Boolean.FALSE.equals(importedTx.getAuthoritativeReference())
+                        ? null
+                        : importedTx.getReferenceNumber();
+        return ImportedRecurringMatcher.reconcile(
+                importedTx,
+                targetAccountId,
+                userId,
+                autoAdd,
+                claimedKeys,
+                cc,
+                amt,
+                ref,
+                TRANSACTION_DESCRIPTION_MAX_LENGTH,
+                TRANSACTION_NOTES_MAX_LENGTH,
+                p -> truncate(p, TRANSACTION_PAYEE_MAX_LENGTH),
+                this::resolveOrCreatePayeeId,
+                currencyRepository,
+                transactionRepository,
+                recurringTransactionRepository,
+                accountCurrencyService,
+                transactionService,
+                netWorthRepository);
     }
 
     private String transferTags(ImportedTransaction row) {

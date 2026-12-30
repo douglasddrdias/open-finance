@@ -26,6 +26,7 @@ export const ROUTES = {
   CATEGORIES: '/categories',
   TRANSACTION_RULES: '/transaction-rules',
   BUDGET: '/budget',
+  FORECAST: '/forecast',
   HISTORY: '/history',
   REAL_ESTATE: '/real-estate',
   REAL_ESTATE_TOOLS: '/real-estate/tools',

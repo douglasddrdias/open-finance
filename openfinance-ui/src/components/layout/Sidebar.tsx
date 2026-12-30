@@ -27,6 +27,7 @@ import {
   FolderTree,
   Sliders,
   History,
+  LineChart,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BankSyncIcon, InstitutionIcon } from '@/components/icons/financial-icons';
@@ -76,6 +77,7 @@ const BASE_NAV_ITEMS: NavItem[] = [
     children: [{ labelKey: 'bankSync', icon: BankSyncIcon, href: ROUTES.BANK_CONNECTIONS }],
   },
   { labelKey: 'budget', icon: Receipt, href: '/budget' },
+  { labelKey: 'forecast', icon: LineChart, href: ROUTES.FORECAST },
   { labelKey: 'history', icon: History, href: '/history' },
   {
     labelKey: 'tools',

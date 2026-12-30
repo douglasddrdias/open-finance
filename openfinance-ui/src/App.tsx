@@ -26,6 +26,7 @@ const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
 const AssetsPage = lazy(() => import('./pages/AssetsPage'));
 const LiabilitiesPage = lazy(() => import('./pages/LiabilitiesPage'));
 const BudgetsPage = lazy(() => import('./pages/BudgetsPage'));
+const BalanceForecastPage = lazy(() => import('./pages/BalanceForecastPage'));
 const RealEstatePage = lazy(() => import('./pages/RealEstatePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const HistoryPage = lazy(() => import('./pages/HistoryPage'));
@@ -261,6 +262,14 @@ function App() {
                             <Route
                               path={ROUTE_PATTERNS.BUDGET_DETAIL}
                               element={<Navigate to={ROUTES.BUDGET} replace />}
+                            />
+                            <Route
+                              path={ROUTES.FORECAST}
+                              element={
+                                <ProtectedRoute>
+                                  <BalanceForecastPage />
+                                </ProtectedRoute>
+                              }
                             />
                             <Route
                               path={ROUTES.HISTORY}

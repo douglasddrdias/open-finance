@@ -31,6 +31,7 @@ export const i18nReady = i18n.isInitialized
           'assets',
           'liabilities',
           'budgets',
+          'forecast',
           'categories',
           'currencies',
           'import',

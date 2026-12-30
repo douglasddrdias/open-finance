@@ -6,7 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Request payload to reconcile an unreconciled recurring occurrence with an existing transaction. */
+/**
+ * Request payload to reconcile an unreconciled recurring occurrence with an existing transaction.
+ */
 @Data
 @Builder
 @NoArgsConstructor

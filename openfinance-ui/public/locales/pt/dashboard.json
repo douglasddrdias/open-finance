@@ -138,6 +138,10 @@
     "balanceVariation": {
       "label": "Saldo anual",
       "description": "Variações de saldo ano a ano"
+    },
+    "balanceForecast": {
+      "label": "Projeção de Saldos",
+      "description": "Saldos de caixa projetados para os próximos 90 dias"
     }
   },
   "stats": {
@@ -493,5 +497,16 @@
     "chartLine": "Gráfico de linhas",
     "averageIncrease": "Variação média anual",
     "perYear": "por ano"
+  },
+  "balanceForecast": {
+    "title": "Projeção de Saldos",
+    "tooltip": "Projeta seu saldo de caixa para os próximos 90 dias com base nas transações recorrentes ativas e faturas futuras de cartão de crédito.",
+    "projectedIn90Days": "Projetado (90d)",
+    "lowestBalance": "Menor saldo previsto",
+    "onDate": "em {{date}}",
+    "negativeAlert": "Risco de saldo negativo",
+    "viewDetails": "Ver projeção completa",
+    "noData": "Nenhum dado de projeção disponível",
+    "error": "Não foi possível carregar a projeção de saldos"
   }
 }

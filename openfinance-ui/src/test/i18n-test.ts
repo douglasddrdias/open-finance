@@ -22,6 +22,7 @@ import transactionsEn from '../../public/locales/en/transactions.json';
 import assetsEn from '../../public/locales/en/assets.json';
 import liabilitiesEn from '../../public/locales/en/liabilities.json';
 import budgetsEn from '../../public/locales/en/budgets.json';
+import forecastEn from '../../public/locales/en/forecast.json';
 import categoriesEn from '../../public/locales/en/categories.json';
 import currenciesEn from '../../public/locales/en/currencies.json';
 import importEn from '../../public/locales/en/import.json';
@@ -49,6 +50,7 @@ import transactionsFr from '../../public/locales/fr/transactions.json';
 import assetsFr from '../../public/locales/fr/assets.json';
 import liabilitiesFr from '../../public/locales/fr/liabilities.json';
 import budgetsFr from '../../public/locales/fr/budgets.json';
+import forecastFr from '../../public/locales/fr/forecast.json';
 import categoriesFr from '../../public/locales/fr/categories.json';
 import currenciesFr from '../../public/locales/fr/currencies.json';
 import importFr from '../../public/locales/fr/import.json';
@@ -77,6 +79,7 @@ import transactionsPt from '../../public/locales/pt/transactions.json';
 import assetsPt from '../../public/locales/pt/assets.json';
 import liabilitiesPt from '../../public/locales/pt/liabilities.json';
 import budgetsPt from '../../public/locales/pt/budgets.json';
+import forecastPt from '../../public/locales/pt/forecast.json';
 import categoriesPt from '../../public/locales/pt/categories.json';
 import currenciesPt from '../../public/locales/pt/currencies.json';
 import importPt from '../../public/locales/pt/import.json';
@@ -111,6 +114,7 @@ i18n.use(initReactI18next).init({
     'assets',
     'liabilities',
     'budgets',
+    'forecast',
     'categories',
     'currencies',
     'import',
@@ -141,6 +145,7 @@ i18n.use(initReactI18next).init({
       assets: assetsEn,
       liabilities: liabilitiesEn,
       budgets: budgetsEn,
+      forecast: forecastEn,
       categories: categoriesEn,
       currencies: currenciesEn,
       import: importEn,
@@ -170,6 +175,7 @@ i18n.use(initReactI18next).init({
       assets: assetsFr,
       liabilities: liabilitiesFr,
       budgets: budgetsFr,
+      forecast: forecastFr,
       categories: categoriesFr,
       currencies: currenciesFr,
       import: importFr,
@@ -199,6 +205,7 @@ i18n.use(initReactI18next).init({
       assets: assetsPt,
       liabilities: liabilitiesPt,
       budgets: budgetsPt,
+      forecast: forecastPt,
       categories: categoriesPt,
       currencies: currenciesPt,
       import: importPt,
